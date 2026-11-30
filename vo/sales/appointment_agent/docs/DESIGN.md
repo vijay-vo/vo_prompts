@@ -591,9 +591,9 @@ want", said about the value line while the ask was cut off ("Would it make..."),
 today/tomorrow afternoon the prospect never said; the prospect then asked "what for?". An offered one o'clock was
 re-checked twice before booking. After the booking, a WhatsApp question got an answer with CLOSING LINE D attached as
 text, then the same line again in callhangup's preToolMessage (heard twice). Decided by the user, done in the prompt:
-- Calendar gate (line 1): the previous turn was THE ASK spoken in full and the reply is a clear yes to the meeting; a
-  cut-off ask was not asked; words about their problem are never a yes. NO TOOL CALL WITHOUT THE PROSPECT'S ANSWER in
-  TOOLS was removed (merged into line 1).
+- Calendar gate (line 1), one general rule: getAvailableSlots only after the agent clearly asked for the meeting with
+  Ruchika and the prospect answered that question with a clear yes. NO TOOL CALL WITHOUT THE PROSPECT'S ANSWER in TOOLS
+  was removed (merged into line 1). Speech cut-off is being fixed on the platform, so the prompt has no cut-off rule.
 - preferredDay/preferredTime are required on the platform, so an unnamed value is sent as "not available" (the service's
   clean() treats it as absent); never a guessed value or their own busy hours.
 - After "nothing is free" the agent asks the prospect; it never re-checks with a day it chose.
@@ -601,4 +601,7 @@ text, then the same line again in callhangup's preToolMessage (heard twice). Dec
 - Answers never end the call or carry a goodbye; the agent stays in the conversation while they are curious, before
   and after the booking. The Success turn ends by asking if there is anything they'd like to know before the demo.
 - CLOSING: close only when they are done; the goodbye is said once, only in preToolMessage.
-Open: the agent said VoiceOwl provides WhatsApp agents; the knowledge base has no such fact (awaiting the user).
+Knowledge base (user's decision): the agent said VoiceOwl provides WhatsApp services, which the knowledge base does not
+state. Anything not in the knowledge base is never confirmed or denied; Ruchika covers it on the demo (ANSWERING
+QUESTIONS, TWO, the knowledge base header and the pre-output check). Rules are written for every kind of prospect and
+conversation, never around one transcript.
