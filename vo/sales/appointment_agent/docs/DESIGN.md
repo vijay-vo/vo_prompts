@@ -633,3 +633,12 @@ LINE D and hung up. Designed with the user from a customer-experience view (cert
 - CLOSING LINE D: "Thank you for your time, [first name]. Ruchika's looking forward to it. Have a great day." (the
   thank-you is said once, at the end). Silence after a booking closes with D.
 - PCA summary now includes anything they asked Ruchika to cover.
+
+## 23. No lines to read: every spoken line is a direction (2026-11-30)
+Decided by the user: the prompt gives the agent context, never exact lines, so it can speak naturally in any language.
+Every quoted agent line (about fifty: call screening, instructions, listening, AI answers, greeting fallback,
+receptionist, wrong number, openers, thirty-second ask, value line, objections, stops, calendar, booking confirmation and
+after-booking replies, booking failure, links, silence, closing lines A to D) is now a direction: what she says, the
+facts it must carry and why, in her own words and the language of the prospect's latest words. QUOTED LINES became YOUR
+OWN WORDS. Quotes remain only for examples of what a prospect might say, styles to avoid, and English notes for
+appointmentNotes. Closing lines A to D are now short goodbyes described by content.
