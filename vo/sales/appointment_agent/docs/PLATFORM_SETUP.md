@@ -77,7 +77,7 @@ asking which day suits them.
 No preToolMessage (2026-11-24): the turn is the call alone, as with bookAppointment. Leave the field empty on the platform.
 
 Examples the service receives:
-- On the prospect's yes, no preference yet: `{"timezone":"Asia/Kolkata"}`
+- On the prospect's yes, no preference yet: `{"timezone":"Asia/Kolkata","preferredDay":"not available","preferredTime":"not available"}`
 - "Tomorrow at 4 PM?": `{"timezone":"Asia/Kolkata","preferredDay":"tomorrow","preferredTime":"16:00"}`
   When 4:00 PM is free, the reply offers that one time and Ruchika AI asks "Shall I book it?". When it is not
   available for any reason (taken, outside hours, passed), the reply says so and offers the two nearest free times.
