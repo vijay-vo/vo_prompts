@@ -555,3 +555,14 @@ Decided by the user:
 - Service: header value `ruchika-ai` (old `tanya` still accepted), labels `RuchikaAI-*` (rename the old Gmail labels
   before restarting), gate reasons `not_agent_thread` / `agent_off`.
 Earlier sections of this file keep the name Tanya as history.
+
+## 18. Language: quoted lines are illustrations, checked every turn (2026-11-30)
+Test call 2026-11-30: the prospect switched to Hindi and the agent answered with THE ASK's quoted English line copied
+word for word. The reference rule (section 16) was already in; what pulled the model to English was "FIXED LINES ... say
+its meaning exactly", a single language mention at the top of a long prompt, and an all-English history.
+Decided by the user (still one universal rule, no per-language or per-script rules):
+- LANGUAGE block: the prompt is English instructions only; before every turn the agent looks again at what it just
+  received and speaks that language; its own earlier turns and the opening language never decide it.
+- FIXED LINES renamed QUOTED LINES: a quoted line is the meaning to give, never the words to say.
+- The pre-output check now asks whether every sentence is in the prospect's latest language.
+- LAST CHECK — LANGUAGE is again the final line of the prompt (generic, no script rules).
