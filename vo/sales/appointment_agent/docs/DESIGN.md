@@ -619,3 +619,17 @@ Decided by the user: keep a real date-time as startTime (no opaque slot code), a
   question about fifteen minutes with the real Ruchika, in her own words and the prospect's language.
 Note: the format change does not by itself stop the model writing its own date; the prompt rule STARTTIME IS COPIED,
 NEVER WRITTEN stays the guard, and the service refuses any startTime that is not a free slot.
+
+## 22. After the booking: confirmation and a short, warm wrap-up (2026-11-30)
+Test call 2026-11-30: tools and language worked, but after the Success toolResponse the agent went straight to CLOSING
+LINE D and hung up. Designed with the user from a customer-experience view (certainty, no worry, control, warm exit):
+- The turn after Success is always THE BOOKING CONFIRMATION, speech, never callhangup: "All set, your call with Ruchika
+  is booked for [day and time], on Google Meet. The invite and all the details are on your email and WhatsApp. Is there
+  anything you'd like to know, or anything specific you'd like Ruchika to cover?" (may run to four short sentences).
+- AFTER THE BOOKING CONFIRMATION: a topic for Ruchika gets "I'll make sure Ruchika knows..." (the PCA summary carries it
+  to her; confirmed by the user); a new time is suggested from the invite (the booking calendar is Ruchika's); a
+  colleague is added by forwarding the invite; a missing email is sorted on WhatsApp; "anything else" at most once; no
+  pitching; a goodbye closes at once.
+- CLOSING LINE D: "Thank you for your time, [first name]. Ruchika's looking forward to it. Have a great day." (the
+  thank-you is said once, at the end). Silence after a booking closes with D.
+- PCA summary now includes anything they asked Ruchika to cover.
