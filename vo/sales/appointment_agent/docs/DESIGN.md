@@ -642,3 +642,17 @@ after-booking replies, booking failure, links, silence, closing lines A to D) is
 facts it must carry and why, in her own words and the language of the prospect's latest words. QUOTED LINES became YOUR
 OWN WORDS. Quotes remain only for examples of what a prospect might say, styles to avoid, and English notes for
 appointmentNotes. Closing lines A to D are now short goodbyes described by content.
+
+## 24. One demo per call (2026-11-30)
+Test call 2026-11-30: after a successful booking, the prospect said they wanted to see the demo for another industry;
+the agent read it as a new booking and ran getAvailableSlots and bookAppointment again (with self-written dates, refused
+by the service). Decided by the user: prompt only, no service change.
+- ONE DEMO PER CALL (line 1): after a bookAppointment Success, neither calendar tool runs again on the call; anything
+  about a demo, meeting, something to see or a time is about the booked demo (AFTER THE BOOKING CONFIRMATION).
+- STEP TWO: once booked, THE ASK, THE TIME and THE BOOKING are done for the rest of the call.
+- WHEN THE CALENDAR IS CHECKED and THREE ASKS: only while nothing is booked.
+- AFTER THE BOOKING CONFIRMATION: decide what they mean each turn; wanting to see something (an industry, a use case, a
+  language) is a topic for Ruchika; no tool except callhangup.
+- Pre-output check: a booking tool after a Success never goes out.
+Not done (user's call): a service guard against duplicate bookings, and a time-of-day based offer when the startTime
+date is unusable.
