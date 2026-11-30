@@ -11,7 +11,7 @@ await new Promise(r => srv.listen(0, r));
 const base = `http://127.0.0.1:${srv.address().port}`;
 const call = async (path, body, key = 'k') => { const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key }, body: JSON.stringify(body) }); return { s: r.status, j: await r.json() }; };
 
-const starts = (tr) => [...tr.matchAll(/startTime (\d{4}-\d\d-\d\dT\d\d:\d\d)/g)].map(m => m[1]);
+const starts = (tr) => [...tr.matchAll(/startTime (\d{4}-\d\d-\d\dT\d\d:\d\d:00)/g)].map(m => m[1]);
 const unauth = await call('/getAvailableSlots', { timezone: 'Asia/Kolkata' }, 'bad');
 assert.equal(unauth.s, 401); assert.equal(unauth.j.returnCode, 500, 'returnCode is only 200 or 500');
 const badTz = await call('/getAvailableSlots', { timezone: 'Nope/Zone' });
@@ -42,7 +42,7 @@ for (const st of starts((await call('/getAvailableSlots', { timezone: 'Asia/Kolk
 
 const lead = { timezone: 'Asia/Kolkata', email: 'priya@brightloans.com', fname: 'Priya', lname: 'Not Available', company: 'BrightLoans', appointmentNotes: 'weekend leads' };
 assert.equal((await call('/bookAppointment', { ...lead, startTime: a[0], email: 'not-an-email' })).j.reason, 'error');
-const odd = (await call('/bookAppointment', { ...lead, startTime: a[0].replace(/:\d\d$/, ':07') })).j;
+const odd = (await call('/bookAppointment', { ...lead, startTime: a[0].replace(/:\d\d:00$/, ':07:00') })).j;
 assert.equal(odd.booked, false); assert.equal(odd.reason, 'not_offered'); assert.match(odd.toolResponse, /^Failure: That startTime is not a free time\. Option 1: /);
 const garbled = (await call('/bookAppointment', { ...lead, startTime: 'tomorrow 4 PM' })).j;
 assert.equal(garbled.reason, 'not_offered'); assert.equal(starts(garbled.toolResponse).length, 2, 'a garbled startTime gets two real options');
@@ -309,28 +309,46 @@ assert.equal(parseStartTime('2026-11-25T11:00', 'America/New_York'), Date.parse(
 assert.equal(parseStartTime('2026-11-25T11:00:00', 'Asia/Kolkata'), Date.parse('2026-11-25T05:30:00Z'));
 assert.equal(parseStartTime('2026-03-08T02:30', 'America/New_York'), null, 'a time skipped by daylight saving');
 assert.equal(parseStartTime('2026-11-25T11:00Z', 'Asia/Kolkata'), null);
-assert.equal(localStartTime(Date.parse('2026-11-25T16:00:00Z'), 'America/New_York'), '2026-11-25T11:00');
+assert.equal(localStartTime(Date.parse('2026-11-25T16:00:00Z'), 'America/New_York'), '2026-11-25T11:00:00');
 
 const g2 = makeGoogle({ GOOGLE_MOCK: '1' });
 const ask = async (body, now = mon3) => (await getAvailableSlots({ google: g2, cfg: cfgT, body: { timezone: 'Asia/Kolkata', ...body }, now })).toolResponse;
 const at4 = await ask({ preferredDay: 'tomorrow', preferredTime: '16:00' });
-assert.equal(at4, 'Success: That time is free: tomorrow, four in the evening, startTime 2026-11-24T16:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.', 'a free exact time is offered alone');
+assert.equal(at4, 'Success: That time is free: tomorrow, four in the evening, startTime 2026-11-24T16:00:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.', 'a free exact time is offered alone');
 g2.seedBusy(Date.parse('2026-11-25T10:30:00Z'), Date.parse('2026-11-25T10:45:00Z'));
-assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '16:00' }), /^Failure: That time is not available\. Option 1: Wednesday the twenty-fifth of November, three forty-five in the afternoon, startTime 2026-11-25T15:45\. Option 2: .+startTime 2026-11-25T16:15\./, 'a taken exact time gets the two nearest');
-assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '21:00' }), /^Failure: That time is not available\. Option 1: .+T18:30\. Option 2: .+T18:45\./, 'outside hours gets the same reply');
+assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '16:00' }), /^Failure: That time is not available\. Option 1: Wednesday the twenty-fifth of November, three forty-five in the afternoon, startTime 2026-11-25T15:45:00\. Option 2: .+startTime 2026-11-25T16:15:00\./, 'a taken exact time gets the two nearest');
+assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '21:00' }), /^Failure: That time is not available\. Option 1: .+T18:30:00\. Option 2: .+T18:45:00\./, 'outside hours gets the same reply');
 assert.equal(await ask({ preferredDay: 'next week' }), 'Failure: That day was not understood. Ask which day suits them.');
 assert.equal(await ask({ preferredDay: '20' }), 'Failure: That day has passed. Ask which day suits them.');
 assert.match(await ask({ preferredDay: 'saturday' }), /^Failure: Calls are Monday to Friday/);
 assert.match(await ask({ preferredDay: '28' }), /^Failure: Calls are Monday to Friday/, 'the 28th is a Saturday');
 assert.equal(await ask({ preferredDay: '31' }), 'Failure: That day is more than 15 days away. Ask for a day in the next 15 days.');
 assert.match(await ask({ preferredDay: '27' }), /Option 1: Friday the twenty-seventh of November, .+startTime 2026-11-27T/);
-assert.match(await ask({ preferredDay: '4' }), /Option 1: Friday the fourth of December, ten in the morning, startTime 2026-12-04T10:00\./, 'beyond a week the label names the date');
+assert.match(await ask({ preferredDay: '4' }), /Option 1: Friday the fourth of December, ten in the morning, startTime 2026-12-04T10:00:00\./, 'beyond a week the label names the date');
 assert.equal(SAY.none, 'Failure: No time is free for that request. Ask which other day suits them.');
 
 // Japan: Ruchika's 10 AM IST is 1:30 PM in Tokyo, so the earliest Tokyo slot is 1:30 PM.
 const tokyo = await getAvailableSlots({ google: g2, cfg: cfgT, body: { timezone: 'Asia/Tokyo', preferredDay: 'tomorrow' }, now: mon3 });
-assert.match(tokyo.toolResponse, /Option 1: tomorrow, one thirty in the afternoon, startTime 2026-11-24T13:30\./);
+assert.match(tokyo.toolResponse, /Option 1: tomorrow, one thirty in the afternoon, startTime 2026-11-24T13:30:00\./);
 const bt = await bookAppointment({ google: g2, cfg: cfgT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', startTime: '2026-11-24T13:30' }, now: mon3 });
 assert.equal(bt.out.prospectTime, 'Tuesday, 24 November 2026, 1:30 PM (Asia/Tokyo)');
 assert.equal(bt.out.salesTime, 'Tuesday, 24 November 2026, 10:00 AM (Asia/Kolkata)');
 console.log('day and time tests passed');
+
+// events.insert gets Google's own form: the prospect's local dateTime plus their IANA timeZone; Google converts it.
+{
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (/token/.test(String(url))) return new Response(JSON.stringify({ access_token: 't', expires_in: 3600 }), { status: 200 });
+    sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: 'x', hangoutLink: 'https://meet.google.com/x' }), { status: 200 });
+  };
+  try {
+    const gl = makeGoogle({ GOOGLE_ACCESS_TOKEN: 't', CALENDAR_ID: 'c' });
+    await gl.insert({ id: 'abc', summary: 's', description: 'd', startLocal: '2026-11-25T13:00:00', endLocal: '2026-11-25T13:15:00', timeZone: 'America/New_York', email: 'a@b.com', requestId: 'abc' });
+    const ev = sent.find(b => b.start);
+    assert.deepEqual(ev.start, { dateTime: '2026-11-25T13:00:00', timeZone: 'America/New_York' });
+    assert.deepEqual(ev.end, { dateTime: '2026-11-25T13:15:00', timeZone: 'America/New_York' });
+  console.log('insert body tests passed');
+  } finally { globalThis.fetch = realFetch; }
+}

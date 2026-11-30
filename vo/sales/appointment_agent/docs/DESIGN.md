@@ -605,3 +605,17 @@ Knowledge base (user's decision): the agent said VoiceOwl provides WhatsApp serv
 state. Anything not in the knowledge base is never confirmed or denied; Ruchika covers it on the demo (ANSWERING
 QUESTIONS, TWO, the knowledge base header and the pre-output check). Rules are written for every kind of prospect and
 conversation, never around one transcript.
+
+## 21. Google Calendar's own dateTime form; THE ASK in her own words (2026-11-30)
+Test call 2026-11-30: three bookAppointment calls carried a self-written date (2025-02-17T17:30:00, 2025-11-25T16:45:00Z,
+2024-11-20T16:30:00Z) while the hour and minute were right; the fourth copied 2026-11-30T16:30 and booked. The
+English-after-Hindi turn was again THE ASK's quoted English line copied.
+Decided by the user: keep a real date-time as startTime (no opaque slot code), and use Google Calendar's own format.
+- startTime is now `YYYY-MM-DDTHH:MM:SS` in the prospect's local time (Google's `dateTime` with no offset; the service
+  still accepts it without seconds). events.insert sends `start/end: { dateTime, timeZone: <prospect IANA> }` and Google
+  converts it for Ruchika's IST calendar (was: the service converted to UTC itself). freeBusy still answers in UTC, so the
+  free-slot check still converts the startTime to a moment first. `Z` or an offset is still refused.
+- THE ASK is no longer a quoted English line: one sentence tying their problem to what VoiceOwl builds and one clear
+  question about fifteen minutes with the real Ruchika, in her own words and the prospect's language.
+Note: the format change does not by itself stop the model writing its own date; the prompt rule STARTTIME IS COPIED,
+NEVER WRITTEN stays the guard, and the service refuses any startTime that is not a free slot.

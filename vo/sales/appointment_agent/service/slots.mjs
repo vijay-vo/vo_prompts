@@ -199,7 +199,8 @@ export async function bookAppointment({ google, cfg, body, now = Date.now() }) {
   const name = [clean(body.fname), clean(body.lname)].filter(Boolean).join(' ');
   const who = name || String(body.email).split('@')[0];
   const res = await google.insert({
-    id, startMs, endMs, email: body.email, displayName: name || undefined,
+    id, startMs, endMs, startLocal: localStartTime(startMs, tz), endLocal: localStartTime(endMs, tz), timeZone: tz,
+    email: body.email, displayName: name || undefined,
     summary: `VoiceOwl demo: ${who}${company ? `, ${company}` : ''}`,
     description: [company ? `Company: ${company}` : '', notes && notes.toLowerCase() !== 'none' ? `Notes: ${notes}` : ''].filter(Boolean).join('\n'),
     requestId: id,

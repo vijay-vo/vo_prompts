@@ -60,7 +60,7 @@ export function writtenTime(ms, tz) {
 // startTime: the prospect's local wall-clock time, "2026-11-25T11:00", the form the model copies.
 export function localStartTime(ms, tz) {
   const p = parts(ms, tz);
-  return `${localDateString(ms, tz)}T${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}`;
+  return `${localDateString(ms, tz)}T${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}:00`;
 }
 // Back to a moment: null when the text is not that form or the time does not exist in tz.
 export function parseStartTime(v, tz) {

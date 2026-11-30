@@ -88,7 +88,7 @@ Result: `returnCode`, then the toolResponse. Each option has its time in words (
 bookAppointment, never spoken), the prospect's local time:
 
 ```json
-{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: tomorrow, four in the evening, startTime 2026-11-25T16:00. Option 2: tomorrow, five in the evening, startTime 2026-11-25T17:00. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose."}
+{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: tomorrow, four in the evening, startTime 2026-11-25T16:00:00. Option 2: tomorrow, five in the evening, startTime 2026-11-25T17:00:00. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose."}
 ```
 
 Platform field for this reply: **toolResponse** (changed 2026-11-27: the prompt reads only this field for both tools and ignores every other field, including Agent Message).
@@ -100,9 +100,9 @@ Every toolResponse starts with `Success:` or `Failure:`. All of them:
 | Case | toolResponse |
 |---|---|
 | Two free | `Success: Two times are free. Option 1: …, startTime …. Option 2: …, startTime …. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose.` |
-| One free | `Success: One time is free. The one free time is Wednesday, twelve noon, startTime 2026-11-25T12:00. Offer it in words, never the startTime, and ask if it works. To book, pass this startTime.` |
+| One free | `Success: One time is free. The one free time is Wednesday, twelve noon, startTime 2026-11-25T12:00:00. Offer it in words, never the startTime, and ask if it works. To book, pass this startTime.` |
 | Nothing free | `Failure: No time is free for that request. Ask which other day suits them.` |
-| Exact time asked, free | `Success: That time is free: tomorrow, four in the evening, startTime 2026-11-25T16:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.` |
+| Exact time asked, free | `Success: That time is free: tomorrow, four in the evening, startTime 2026-11-25T16:00:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.` |
 | Exact time asked, not available | `Failure: That time is not available. Option 1: …, startTime …. Option 2: …, startTime …. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose.` |
 | Weekend asked (Saturday, Sunday, or a date that falls on one) | `Failure: Calls are Monday to Friday only. Ask which weekday suits them.` |
 | Day already passed (yesterday, or a date earlier this month) | `Failure: That day has passed. Ask which day suits them.` |
@@ -118,7 +118,7 @@ Every toolResponse starts with `Success:` or `Failure:`. All of them:
 
 | Body key | Set by | Value | Required |
 |---|---|---|---|
-| startTime | model | copied from the chosen option, e.g. `2026-11-25T16:00` (prospect's local time) | yes |
+| startTime | model | copied from the chosen option, e.g. `2026-11-25T16:00:00` (prospect's local time) | yes |
 | appointmentNotes | model | one English line: their problem, any colleague, any email request, or "none" | no |
 | email | platform, from the contact | priya@brightloans.com | yes |
 | timezone | platform, from the contact | Asia/Kolkata | yes |
@@ -129,13 +129,16 @@ Every toolResponse starts with `Success:` or `Failure:`. All of them:
 Example the service receives:
 
 ```json
-{"startTime":"2026-11-25T16:00","appointmentNotes":"weekend leads wait until Monday, half are lost",
+{"startTime":"2026-11-25T16:00:00","appointmentNotes":"weekend leads wait until Monday, half are lost",
  "email":"priya@brightloans.com","timezone":"Asia/Kolkata","fname":"Priya","lname":"Sharma",
  "company":"BrightLoans Financial Services Pvt Ltd"}
 ```
 
 The service books the startTime only when it is still one of the free slots (15-minute grid, both working hours,
-within 15 days, free in Google). Result when booked:
+within 15 days, free in Google).
+startTime is Google Calendar's own `dateTime` form with no offset (`YYYY-MM-DDTHH:MM:SS`, prospect's local time). The
+event is created with `start: { dateTime: startTime, timeZone: <prospect's IANA timezone> }` (same for end), and Google
+shows it in Ruchika's calendar in IST. A startTime ending in `Z` or an offset is a different moment and is refused. Result when booked:
 
 ```json
 {"returnCode":200,"booked":true,"reason":"booked",

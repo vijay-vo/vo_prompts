@@ -46,9 +46,9 @@ export function makeGoogle(env) {
       if (c.errors?.length) throw new Error(`freeBusy calendar error: ${JSON.stringify(c.errors)}`);
       return (c.busy || []).map(b => ({ start: Date.parse(b.start), end: Date.parse(b.end) }));
     },
-    async insert({ id, summary, description, startMs, endMs, email, displayName, requestId }) {
+    async insert({ id, summary, description, startLocal, endLocal, timeZone, email, displayName, requestId }) {
       const attendees = [{ email, displayName }, ...(env.EXTRA_ATTENDEES || '').split(',').map(s => s.trim()).filter(Boolean).map(e => ({ email: e }))];
-      const body = { id, summary, description, start: { dateTime: new Date(startMs).toISOString() }, end: { dateTime: new Date(endMs).toISOString() }, attendees, conferenceData: { createRequest: { requestId, conferenceSolutionKey: { type: 'hangoutsMeet' } } } };
+      const body = { id, summary, description, start: { dateTime: startLocal, timeZone }, end: { dateTime: endLocal, timeZone }, attendees, conferenceData: { createRequest: { requestId, conferenceSolutionKey: { type: 'hangoutsMeet' } } } };
       const r = await gfetch(env, `/calendars/${cal}/events?conferenceDataVersion=1&sendUpdates=all`, { method: 'POST', body: JSON.stringify(body) });
       if (r.status === 409) { const g = await gfetch(env, `/calendars/${cal}/events/${id}`); return { duplicate: true, event: g.body }; }
       if (r.status !== 200) throw new Error(`events.insert ${r.status}: ${JSON.stringify(r.body)}`);
