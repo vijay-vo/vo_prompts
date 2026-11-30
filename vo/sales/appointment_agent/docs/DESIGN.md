@@ -566,3 +566,21 @@ Decided by the user (still one universal rule, no per-language or per-script rul
 - FIXED LINES renamed QUOTED LINES: a quoted line is the meaning to give, never the words to say.
 - The pre-output check now asks whether every sentence is in the prospect's latest language.
 - LAST CHECK — LANGUAGE is again the final line of the prompt (generic, no script rules).
+
+## 19. startTime copied, never written; tool rules in one place (2026-11-30)
+Test call 2026-11-30: getAvailableSlots offered startTime 2026-12-01T13:00, and bookAppointment was called with
+2025-02-17T13:00:00Z, then 2025-02-14T15:00:00Z, then 2025-02-21T15:00:00: the model wrote its own dates (year from its
+training, seconds and Z added) instead of copying. The service rejected them as not_offered and offered the times nearest
+to now, so the loop went on; bookAppointment ran a third time, and getAvailableSlots got "tomorrow, afternoon" that the
+prospect never said (their 2 to 5 PM peak hours). Decided by the user: keep the service and the startTime format as they
+are, and fix it in the prompt, removing as well as adding. Done:
+- BOOKING TOOLS (line 1) is now the one place for the tool rules: toolResponse only, the call alone, YOU DO NOT KNOW
+  TODAY'S DATE OR THE YEAR, STARTTIME IS COPIED NEVER WRITTEN, both values, one call then talk, TWO BOOKING FAILURES
+  END THE BOOKING, times stay valid.
+- Removed the repeats from TOOLS (READ ONLY toolResponse, THE TOOL CALL IS THE ACTION, EVERY OUTPUT IS EITHER,
+  INVOKE SILENTLY, ONLY THE LATEST RESULT) and THE BOOKING (YOU NEVER GUESS A BOOKING VALUE); they point to line 1.
+- THE BOOKING: the first Failure offers its times; WHEN BOOKING FAILS TWICE sends the link and closes, with no third call.
+- getAvailableSlots parameters only for a day or time named for the demo itself; their own busy or peak hours never are.
+- The pre-output check asks whether startTime is identical, character for character, and whether booking already
+  failed twice.
+- The startTime description in the platform tool was left as it is (the user's call).
