@@ -69,8 +69,10 @@ Everything is in the **prospect's own time**: the model never sees IST or UTC.
 | preferredDay | model, only when the prospect named a day | exactly one of: `today`, `tomorrow`, `day after tomorrow`, `monday` ... `sunday`, `in N days` (digits, e.g. `in 4 days`), or the date of the month as digits `1` to `31` (e.g. `30`) |
 | preferredTime | model, only when the prospect named a time | `morning` (before 12), `afternoon` (12 to 4 PM), `evening` (4 PM on), or an exact 24-hour time `HH:MM` such as `16:00`. The model confirms an hour like "at four" (morning or afternoon?) before passing it |
 
-Both model parameters are text. Leave them out when the prospect named nothing: the service offers the earliest
-free times. A value it does not understand is ignored the same way.
+Both model parameters are text. They are marked required on the platform, so the model always sends them: a day or
+time the prospect did not name is sent as `not available`, which the service treats as absent (offers the earliest
+free times). A preferredTime it does not understand is ignored the same way; an unknown preferredDay gets a reply
+asking which day suits them.
 
 No preToolMessage (2026-11-24): the turn is the call alone, as with bookAppointment. Leave the field empty on the platform.
 

@@ -584,3 +584,21 @@ are, and fix it in the prompt, removing as well as adding. Done:
 - The pre-output check asks whether startTime is identical, character for character, and whether booking already
   failed twice.
 - The startTime description in the platform tool was left as it is (the user's call).
+
+## 20. Calendar only after a full ask, "not available" params, no closing on an answer (2026-11-30)
+Test call 2026-11-30 (startTime now copied correctly, demo booked): getAvailableSlots ran on "That's exactly what I
+want", said about the value line while the ask was cut off ("Would it make..."), then twice more in a row with
+today/tomorrow afternoon the prospect never said; the prospect then asked "what for?". An offered one o'clock was
+re-checked twice before booking. After the booking, a WhatsApp question got an answer with CLOSING LINE D attached as
+text, then the same line again in callhangup's preToolMessage (heard twice). Decided by the user, done in the prompt:
+- Calendar gate (line 1): the previous turn was THE ASK spoken in full and the reply is a clear yes to the meeting; a
+  cut-off ask was not asked; words about their problem are never a yes. NO TOOL CALL WITHOUT THE PROSPECT'S ANSWER in
+  TOOLS was removed (merged into line 1).
+- preferredDay/preferredTime are required on the platform, so an unnamed value is sent as "not available" (the service's
+  clean() treats it as absent); never a guessed value or their own busy hours.
+- After "nothing is free" the agent asks the prospect; it never re-checks with a day it chose.
+- AN OFFERED TIME IS BOOKED, NEVER CHECKED AGAIN.
+- Answers never end the call or carry a goodbye; the agent stays in the conversation while they are curious, before
+  and after the booking. The Success turn ends by asking if there is anything they'd like to know before the demo.
+- CLOSING: close only when they are done; the goodbye is said once, only in preToolMessage.
+Open: the agent said VoiceOwl provides WhatsApp agents; the knowledge base has no such fact (awaiting the user).
