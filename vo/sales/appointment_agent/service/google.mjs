@@ -26,12 +26,18 @@ async function gfetch(env, path, init = {}, tries = 3, base = 'https://www.googl
 
 const oneLine = (v) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim();
 const b64 = (v) => Buffer.from(v, 'utf8').toString('base64');
-export function mimeMessage({ to, subject, body, inReplyTo, references }) {
+const part = (type, v) => [`Content-Type: ${type}; charset=UTF-8`, 'Content-Transfer-Encoding: base64', '', b64(v).replace(/.{76}/g, '$&\r\n')];
+// html is optional: with it the mail is multipart/alternative (the plain text plus the HTML), so mail apps show the HTML
+// and spam filters see a text version too.
+export function mimeMessage({ to, subject, body, html, inReplyTo, references }) {
   const text = String(body).replace(/\\n/g, '\n').replace(/\r?\n/g, '\r\n');
   // In-Reply-To and References put a reply in the prospect's existing conversation.
   const thread = inReplyTo ? [`In-Reply-To: ${oneLine(inReplyTo)}`, `References: ${oneLine(references || inReplyTo)}`] : [];
-  return [`To: ${oneLine(to)}`, `Subject: =?UTF-8?B?${b64(oneLine(subject))}?=`, ...thread, `${AGENT_HEADER}: ruchika-ai`, 'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(text).replace(/.{76}/g, '$&\r\n')].join('\r\n');
+  const head = [`To: ${oneLine(to)}`, `Subject: =?UTF-8?B?${b64(oneLine(subject))}?=`, ...thread, `${AGENT_HEADER}: ruchika-ai`, 'MIME-Version: 1.0'];
+  if (!html) return [...head, ...part('text/plain', text)].join('\r\n');
+  const b = `vo_${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
+  return [...head, `Content-Type: multipart/alternative; boundary="${b}"`, '', `--${b}`, ...part('text/plain', text), `--${b}`,
+    ...part('text/html', String(html).replace(/\r?\n/g, '\r\n')), `--${b}--`, ''].join('\r\n');
 }
 
 const GMAIL = 'https://gmail.googleapis.com/gmail/v1';

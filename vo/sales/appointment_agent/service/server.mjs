@@ -33,7 +33,8 @@ async function sendGmail({ google, body }) {
   const to = clean(body.to), subject = clean(body.subject), text = clean(body.body);
   if (/^none$/i.test(subject) || /^none$/i.test(text) || !subject || !text) return MAIL.skipped;
   if (!EMAIL_RE.test(to)) return MAIL.badTo;
-  const { messageId, threadId } = await google.sendMail({ to, subject, body: text });
+  const html = typeof body.html === 'string' ? body.html.trim() : '';
+  const { messageId, threadId } = await google.sendMail({ to, subject, body: text, html });
   return { ...MAIL.sent, messageId, threadId };
 }
 

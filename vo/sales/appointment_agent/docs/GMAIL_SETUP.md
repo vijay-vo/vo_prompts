@@ -69,6 +69,11 @@ the inbox. The server log shows the subject and `"to":"***"`.
 `to` is the contact's `email`; `subject` and `body` are the PCA's `emailSubject` and `emailMessage`.
 A `\n\n` in the body, as real line breaks or as the two characters `\n`, becomes a blank line.
 
+Optional `html` (added 2026-12-01, for campaign emails): a full HTML email as one JSON string. With it the mail goes out as
+multipart/alternative: `body` is the plain-text version and `html` is what mail apps show. Both are required for an HTML
+mail (no `body` means nothing is sent). Without `html` nothing changes. The mail still carries `X-VoiceOwl-Agent: ruchika-ai`,
+so replies to it pass the reply gate. Template: `campaign/black_friday_2026.html` with its `.txt` version.
+
 Replies (always HTTP 200, so the platform never retries a send):
 
 | Case | Reply |
