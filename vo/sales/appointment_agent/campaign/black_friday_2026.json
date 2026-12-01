@@ -1,0 +1,8 @@
+{
+  "name": "black_friday_2026",
+  "subject": "{{First Name}}, catch bad contact data before your customers do",
+  "html": "black_friday_2026.html",
+  "text": "black_friday_2026.txt",
+  "inlineImages": { "voiceowl-logo": "voiceowl-logo.png" },
+  "values": { "videoUrl": "" }
+}

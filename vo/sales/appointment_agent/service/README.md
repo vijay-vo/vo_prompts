@@ -64,3 +64,24 @@ Responses:
   dashboard, or update both platform tools each time.
 - Good for building and test calls. For live calls, move the same code to an always-on host
   (for example Google Cloud Run in the same project): only the URL changes.
+
+## Email campaigns (campaign.mjs)
+One HTML template to a CSV list (only the email and first name columns are used), sent through the Gmail API about one
+mail every 30 seconds. Campaign mails are built by campaign.mjs and **carry no `X-VoiceOwl-Agent` header**, so Ruchika AI
+never answers replies to them; replies land in the inbox for a person.
+
+1. In `.env` set `PUBLIC_URL` to this service's https address. Every link in the mail goes through it, so it must stay
+   up while people read the mails (an always-on host, or the fixed ngrok domain with the laptop on).
+2. Fill the campaign JSON's `values` (for example `campaign/black_friday_2026.json`: `videoUrl`).
+3. `node campaign.mjs preview ../campaign/black_friday_2026.json --list leads.csv`, then open the preview.html it names.
+4. `node campaign.mjs test ../campaign/black_friday_2026.json --to you@voiceowl.ai --first Vijay`
+5. `node campaign.mjs send ../campaign/black_friday_2026.json --list leads.csv` shows the plan; add `--yes` to send.
+   `--max` (400) and `--delay` (30 s) set the pace. Stopping and running it again carries on; nobody gets it twice.
+6. `node campaign.mjs stats ../campaign/black_friday_2026.json [--csv report.csv]`: sent, opened, clicked, booked
+   (a booking on the calendar by an address that was mailed), unsubscribed. Opens are approximate. A click within
+   two minutes of sending is counted as a mail scanner, not a person. Test sends are left out.
+
+Tracking routes (no API key): `GET /t/o/...gif` open, `GET /t/c/...` click then on to the real page,
+`GET|POST /u/...` unsubscribe (also the mail app's one-click Unsubscribe). Someone who answers "no thanks":
+`node campaign.mjs unsubscribe their@address`. Data is in `campaign_data/` (git-ignored, it holds addresses).
+Tests: `node campaign.test.mjs`.

@@ -11,8 +11,9 @@ import { config, getAvailableSlots, bookAppointment, bookReply, SAY, clean } fro
 import { validTz } from './labels.mjs';
 import { contextFrom, involves, searchFor } from './mail.mjs';
 import { checkReplies, pendingReplies, replyInThread } from './replies.mjs';
+import { handleTracking } from './campaign.mjs';
 
-function loadEnv() {
+export function loadEnv() {
   const env = { ...process.env };
   try {
     for (const line of fs.readFileSync(new URL('./.env', import.meta.url), 'utf8').split('\n')) {
@@ -70,6 +71,8 @@ export function makeApp(env, google = makeGoogle(env)) {
     };
     try {
       if (req.method === 'GET' && req.url === '/health') return send(200, { ok: true });
+      // Campaign opens, clicks and unsubscribes: called by the prospect's mail app and browser, so no API key (campaign.mjs).
+      if (/^\/(t\/[oc]|u)\//.test(req.url)) return await handleTracking(req, res, env);
       if (!env.API_KEY || req.headers['x-api-key'] !== env.API_KEY) return send(401, { error: 'unauthorized' });
       if (req.method !== 'POST' || ![...ROUTES].includes(req.url)) return send(404, { error: 'not found' });
       let raw = ''; for await (const c of req) { raw += c; if (raw.length > 1e5) return send(413, { error: 'too large' }); }

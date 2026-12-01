@@ -26,5 +26,4 @@ COO, VoiceOwl
 voiceowl.ai | LinkedIn: https://www.linkedin.com/company/voiceowlai
 
 ---
-Not relevant? Reply "no thanks" or unsubscribe ({{unsubscribeUrl}}) and I won't email again.
-VoiceOwl, {{postalAddress}}
+Not relevant? Reply "no thanks" and I won't email again.

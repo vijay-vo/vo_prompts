@@ -67,6 +67,23 @@ export function makeGoogle(env) {
       if (r.status !== 200) throw new Error(`gmail send ${r.status}: ${JSON.stringify(r.body)}`);
       return { messageId: r.body.id, threadId: r.body.threadId };
     },
+    // A complete MIME message built by the caller (campaign.mjs builds its own, without the agent header).
+    async sendRaw(mime) {
+      const r = await gfetch(env, '/users/me/messages/send', { method: 'POST', body: JSON.stringify({ raw: Buffer.from(mime, 'utf8').toString('base64url') }) }, 3, GMAIL);
+      if (r.status !== 200) throw new Error(`gmail send ${r.status}: ${JSON.stringify(r.body)}`);
+      return { messageId: r.body.id, threadId: r.body.threadId };
+    },
+    // Calendar events changed since a time, all pages (campaign bookings are matched by attendee email).
+    async listEvents(updatedMin) {
+      const out = []; let pageToken = '';
+      do {
+        const q = new URLSearchParams({ updatedMin, singleEvents: 'true', maxResults: '250', ...(pageToken ? { pageToken } : {}) });
+        const r = await gfetch(env, `/calendars/${cal}/events?${q}`);
+        if (r.status !== 200) throw new Error(`events.list ${r.status}: ${JSON.stringify(r.body)}`);
+        out.push(...(r.body.items || [])); pageToken = r.body.nextPageToken || '';
+      } while (pageToken);
+      return out;
+    },
     // Mail search, the same syntax as the Gmail search box; newest first. Returns ids only.
     async listMessages(q, max = 20) {
       const r = await gfetch(env, `/users/me/messages?${new URLSearchParams({ q, maxResults: String(max) })}`, {}, 3, GMAIL);
@@ -125,6 +142,10 @@ function makeMock() {
         payload: { mimeType: 'text/plain', headers, body: { data: Buffer.from(String(msg.body)).toString('base64url') } } });
       return { messageId: id, threadId };
     },
+    raw: [],
+    async sendRaw(mime) { this.raw.push(mime); return { messageId: `mock-raw-${this.raw.length}`, threadId: `mock-raw-thread-${this.raw.length}` }; },
+    calEvents: [],
+    async listEvents() { return this.calEvents; },
     labels: [{ id: 'INBOX', name: 'INBOX' }, { id: 'SENT', name: 'SENT' }],
     async listLabels() { return this.labels; },
     async createLabel(name) { const l = { id: `Label_${this.labels.length}`, name }; this.labels.push(l); return l; },

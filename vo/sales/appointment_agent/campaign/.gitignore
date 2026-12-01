@@ -1,0 +1,3 @@
+# Lead lists and saved emails hold prospect addresses: never commit them.
+*.csv
+*.eml

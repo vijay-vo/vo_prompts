@@ -9,7 +9,7 @@
 <!-- Design: Ruchika's agency email of 27 Nov 2026. Message: for database (contact data) companies, sent and signed by Ruchika.
      Subject: {{First Name}}, catch bad contact data before your customers do
      Booking button: Ruchika's 15-minute appointment page (the same link the voice agent sends).
-     Placeholders: {{First Name}}, {{videoUrl}}, {{unsubscribeUrl}}, {{postalAddress}}.
+     Placeholders: {{First Name}} (from the list) and {{videoUrl}} (black_friday_2026.json). Send with service/campaign.mjs.
      The logo is cid:voiceowl-logo, sent as an inline image (voiceowl-logo.png in this folder). -->
 <body style="margin:0; padding:0; background:#f4f5f7;">
   <!-- Preheader: the grey preview line shown after the subject in the inbox list. Outlook desktop ignores
@@ -69,10 +69,10 @@
       <span style="color:#c3c7cf"> | </span><a href="https://www.linkedin.com/company/voiceowlai" style="color:#1863dc;text-decoration:none">LinkedIn</a></p>
   </td></tr>
 
-  <!-- Footer: an opt-out and a postal address are required for bulk mail (CAN-SPAM, Gmail/Yahoo bulk sender rules). -->
+  <!-- Footer as in Ruchika's email. The mail also carries a List-Unsubscribe header (added by campaign.mjs),
+       so mail apps show their own Unsubscribe button next to the sender. -->
   <tr><td style="padding:14px 32px 20px;border-top:1px solid #eef0f3;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#9aa0aa">
-    Not relevant? Reply "no thanks" or <a href="{{unsubscribeUrl}}" style="color:#9aa0aa;text-decoration:underline">unsubscribe</a> and I won't email again.<br>
-    VoiceOwl, {{postalAddress}}
+    Not relevant? Reply "no thanks" and I won't email again.
   </td></tr>
 
 </table>
