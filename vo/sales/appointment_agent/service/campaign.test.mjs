@@ -22,6 +22,7 @@ assert.throws(() => render({ ...cfg, values: { videoUrl: '' }, subject: 'Hi {{vi
 const rows = parseCsv('First Name,Last Name,Email,Title\n"JANE",Doe,Jane@Acme.com,VP\nmary-ann,X,mary@x.com,CEO\n,Y,noname@x.com,\n');
 assert.deepEqual(rows, [{ email: 'jane@acme.com', firstName: 'Jane' }, { email: 'mary@x.com', firstName: 'Mary-Ann' }, { email: 'noname@x.com', firstName: '' }]);
 assert.equal(niceName('McDonald'), 'McDonald');
+assert.deepEqual(parseCsv('First Name,Recipient Email, Sent Status\nAnn,ann@x.io,\n'), [{ email: 'ann@x.io', firstName: 'Ann' }], 'the leads sheet columns');
 
 // render: name filled, notes stripped, links tracked, pixel, no name -> "Hi there"
 const m = render(cfg, rows[0], { base, token: 'T'.repeat(16) });

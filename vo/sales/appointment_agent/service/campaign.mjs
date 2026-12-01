@@ -57,7 +57,7 @@ export function parseCsv(text) {
   if (cell || row.length) { row.push(cell); rows.push(row); }
   const [head = [], ...body] = rows.filter(r => r.some(c => c.trim()));
   const key = (names) => head.findIndex(h => names.includes(h.trim().toLowerCase().replace(/[\s_-]+/g, '')));
-  const e = key(['email', 'emailaddress', 'workemail']), f = key(['firstname', 'fname', 'first']);
+  const e = key(['email', 'emailaddress', 'workemail', 'recipientemail']), f = key(['firstname', 'fname', 'first']);
   if (e < 0) throw new Error('the list needs an email column (email, Email Address, ...)');
   if (f < 0) throw new Error('the list needs a first name column (First Name, fname, ...)');
   return body.map(r => ({ email: (r[e] || '').trim().toLowerCase(), firstName: niceName(r[f]) }));
