@@ -5,7 +5,7 @@
 //
 // Run in the service folder:
 //   node campaign.mjs preview <config>                          fill the first row into preview.html, send nothing
-//   node campaign.mjs test    <config> --to you@x.com [--first Vijay]   one mail to you (not counted)
+//   node campaign.mjs test    <config> --to "Vijay:you@x.com, Amit:colleague@x.com"   test mails (not counted)
 //   node campaign.mjs send    <config> [--max 400] [--delay 45] [--yes]   a random gap of delay +-33% between mails
 //   node campaign.mjs booked  <config>                          who on the list booked, from the calendar
 // <config> is a campaign folder's campaign.json; its "list" is the sheet (CSV) in that folder.
@@ -205,9 +205,19 @@ async function main() {
   }
   const sender = await google.profileEmail();
   if (cmd === 'test') {
-    if (!EMAIL_RE.test(a.to || '')) throw new Error('--to you@example.com');
-    const r = await sendOne({ env, google, cfg, sender, row: { email: a.to.toLowerCase(), firstName: niceName(a.first || '') }, test: true });
-    console.log(`sent from ${sender} to ${a.to}: "${r.subject}" (${r.messageId}). Test mails are not counted.`);
+    // --to "Vijay:vijay@x.com, Amit:amit@y.com" (name optional; without one, --first or "Hi there")
+    const list = String(a.to || '').split(',').map(x => x.trim()).filter(Boolean).map(x => {
+      const [n, e] = x.includes(':') ? x.split(':') : [a.first || '', x];
+      return { email: e.trim().toLowerCase(), firstName: niceName(n) };
+    });
+    if (!list.length || list.some(r => !EMAIL_RE.test(r.email))) throw new Error('--to "Name:you@example.com, Name:colleague@example.com"');
+    console.log(`Test mails from ${sender} (not counted, the sheet is not touched):`);
+    let i = 0;
+    for (const row of list) {
+      try { const r = await sendOne({ env, google, cfg, sender, row, test: true }); console.log(`[${clock()}] ${++i}/${list.length} SENT to ${row.firstName || '(no name)'} <${row.email}>  "${r.subject}"`); }
+      catch (e) { console.error(`[${clock()}] ${i + 1}/${list.length} FAILED for <${row.email}>: ${e.message}`); process.exitCode = 1; return; }
+      if (i < list.length) await sleep(5000);
+    }
     return;
   }
   // send
