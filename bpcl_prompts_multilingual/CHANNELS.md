@@ -2106,6 +2106,15 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | Conversion belongs to newConnectionAgent. Vaani answers what a commercial customer could ask, from BPCL's internal material too. Left out on purpose: prices, savings and payback figures, case-study customer names, vendors and quotation prices, sizing formulas and pressure settings, the GasTechApp. Large LOT / Hippo size, GasTechApp and the PESO licence threshold go to BPCL_QUESTIONS 76 to 79. |
 | **Not changed** | paymentAgent, connectionServicesAgent, booking and delivery agents, getConsumerDetails, unregisteredComplaintAgent. Every other channel (commercial-only content). |
 
+### COMM-LANG-01 · ivrs_commercial replies in English too; one language rule at the top, decided every turn — ivrs_commercial only (2026-12-01)
+
+| | |
+|---|---|
+| **Source** | The VO appointment agent's language work (`vo/sales/appointment_agent/default/default.txt`, 85f5215, 6f3dde9, 8b0106a, 860586d). |
+| **User decisions** | The commercial line is fully multilingual: Vaani replies in English when the consumer speaks English. Quoted lines stay fixed lines (SYNC-01): "no lines to read" from the appointment agent is NOT ported. |
+| **What** | Every live agent: ① LANGUAGE — HIGHEST PRIORITY right after the persona paragraph: the prompt is English instructions and never sets the spoken language; reply in the language of the consumer's latest words, any Indian language or English; decided again before every turn, earlier turns and the opening language never decide it; a language request is a switch on that same turn, never an escalation; stray English fragments, short words with no language and English words mixed into an Indian language are not a switch. ② The old LANGUAGE — ONE RULE becomes LANGUAGE — DETAILS, with the never-English lines removed. ③ FIXED LINES: plain natural English for an English speaker, otherwise translated never transliterated; exact meaning, phrased as a native speaker would. ④ "I can help only in Indian languages" and the escalation for insisting on a non-Indian language are removed; the non-LPG product line and its insistence escalation are unchanged. ⑤ A LAST CHECK — LANGUAGE line ends every live prompt. postCallAnalysisFlat and vaaniQA judge the new policy. handoffSummary and tool parameters stay English. |
+| **Not changed** | The greeting (still in the platform's opening language), fixed names, loanwords, TTS and number rules, the handoff contract. Every other channel: contact_center, lite_zip and CRC still speak Indian languages only. Port only when the user asks. |
+
 ### PORT-1028 · Today's Hindi CRC fixes from main ported — bpcl_contact_center, bpcl_lite_zip, CRC, ivrs_commercial (2026-10-28)
 
 | | |

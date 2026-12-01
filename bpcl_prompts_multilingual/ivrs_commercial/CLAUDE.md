@@ -3,7 +3,7 @@
 Bharat Petroleum's **commercial LPG support line**. Commercial and industrial customers (hotels,
 restaurants, canteens, hospitals, institutions, factories) book cylinders on Bharat Petroleum's
 commercial IVRS. Pressing 9 there brings them to Vaani for any query or complaint about their
-commercial connection, in whatever Indian language they speak.
+commercial connection, in whatever language they speak, English included.
 
 **Created 2026-10-23 as a copy of [`bpcl_contact_center`](../bpcl_contact_center/CLAUDE.md) (the domestic
 IVRS line), then converted to commercial end to end (CHANNELS.md COMM-01, COMM-02).** Nothing on this
@@ -12,9 +12,12 @@ line is domestic. The machinery is the domestic IVRS line's and stays aligned wi
 - the tool-calling method and the complaint protocol;
 - complaint status;
 - no human transfer;
-- the language, fixed-line and TTS rules;
+- the fixed-line and TTS rules;
 - the handoff contract;
 - the head office address.
+
+**Language differs on purpose (CHANNELS.md COMM-LANG-01, 2026-12-01):** this line is fully multilingual and
+Vaani replies in English to a consumer who speaks English. The other channels still speak Indian languages only.
 
 Read [../CLAUDE.md](../CLAUDE.md) for the shared machinery and [`bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md)
 for the IVRS axes (no transfer, tool calling, complaint method). This file holds only what is
