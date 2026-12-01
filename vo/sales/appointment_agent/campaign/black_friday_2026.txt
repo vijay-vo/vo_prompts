@@ -13,15 +13,16 @@ VoiceOwl's AI voice agents:
 ✓ Get through IVRs, front desks and voicemail
 ✓ Confirm who's actually there
 
-You catch the errors before your customers do.
+YOU CATCH THE ERRORS BEFORE YOUR CUSTOMERS DO.
 
 BLACK FRIDAY · OPEN UNTIL FRIDAY, 4 DECEMBER
-From just $0.14 per verified record
+FROM JUST $0.14 PER VERIFIED RECORD.
 Take 15 minutes to talk with us and run a campaign together.
-Book a 15-min call: {{bookingUrl}}
+Book a 15-min call: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+▶  Watch the video: {{videoUrl}}
 
-Piyush
-Founder & CTO, VoiceOwl
+Ruchika
+COO, VoiceOwl
 voiceowl.ai | LinkedIn: https://www.linkedin.com/company/voiceowlai
 
 ---
