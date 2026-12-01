@@ -8,9 +8,12 @@
 </head>
 <body style="margin:0; padding:0; background-color:#ffffff;">
   <!-- Preheader: the grey preview line shown after the subject in the inbox list. Hidden in the email itself. -->
-  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#ffffff; opacity:0;">
+  <!-- Outlook desktop ignores display:none, so the conditional comment hides the whole preheader from it. -->
+  <!--[if !mso]><!-->
+  <div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#ffffff; opacity:0;">
     Catch bad contact data before your customers do. From $0.14 per verified record, offer open until 4 Dec.
   </div>
+  <!--<![endif]-->
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
     <tr>
