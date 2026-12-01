@@ -6,7 +6,7 @@
 // Run in the service folder:
 //   node campaign.mjs preview <config>                          fill the first row into preview.html, send nothing
 //   node campaign.mjs test    <config> --to you@x.com [--first Vijay]   one mail to you (not counted)
-//   node campaign.mjs send    <config> [--max 400] [--delay 30] [--yes]
+//   node campaign.mjs send    <config> [--max 400] [--delay 45] [--yes]   a random gap of delay +-33% between mails
 //   node campaign.mjs booked  <config>                          who on the list booked, from the calendar
 // <config> is a campaign folder's campaign.json; its "list" is the sheet (CSV) in that folder.
 // The sheet needs First Name and Email columns. The script fills two more: Sent Status ("Yes" once the mail went out)
@@ -204,7 +204,6 @@ async function main() {
     return;
   }
   const sender = await google.profileEmail();
-  if (cfg.from && sender.toLowerCase() !== cfg.from.toLowerCase()) throw new Error(`signed in as ${sender}, but campaign.json says "from": "${cfg.from}". Put ${cfg.from}'s token in .env as CAMPAIGN_GOOGLE_REFRESH_TOKEN (node auth.mjs, signed in as ${cfg.from}). Nothing sent.`);
   if (cmd === 'test') {
     if (!EMAIL_RE.test(a.to || '')) throw new Error('--to you@example.com');
     const r = await sendOne({ env, google, cfg, sender, row: { email: a.to.toLowerCase(), firstName: niceName(a.first || '') }, test: true });
@@ -223,20 +222,33 @@ async function main() {
     seen.add(r.email);
   }
   for (const r of todo) render(cfg, r); // every mail fills before the first one goes
-  const max = Number(a.max || 400), delay = Number(a.delay || 30), batch = todo.slice(0, max);
+  const max = Number(a.max || 400), delay = Number(a.delay || 45), batch = todo.slice(0, max);
+  const lo = Math.round(delay * 0.67), hi = Math.round(delay * 1.33), finish = new Date(Date.now() + batch.length * delay * 1000);
   console.log(`From ${sender}. ${path.basename(list)}: ${rows.length} rows: ${batch.length} to send now (of ${todo.length} left); skipped ${skip.sent} already sent, ${skip.dup} repeated, ${skip.bad} without a valid email.`);
-  console.log(`One mail about every ${delay}s: about ${Math.ceil(batch.length * delay / 60)} minutes. Ctrl+C stops; running it again carries on, nobody gets it twice.`);
+  console.log(`A random gap of ${lo}-${hi}s between mails: about ${Math.ceil(batch.length * delay / 60)} minutes, done around ${clock(finish)}. Ctrl+C stops; running it again carries on, nobody gets it twice.`);
+  const wrong = cfg.from && sender.toLowerCase() !== cfg.from.toLowerCase()
+    ? `signed in as ${sender}, but campaign.json says "from": "${cfg.from}". Put ${cfg.from}'s token in .env as CAMPAIGN_GOOGLE_REFRESH_TOKEN (node auth.mjs campaign, signed in as ${cfg.from}). Nothing sent.` : '';
+  if (wrong) console.log(`WARNING: ${wrong}`);
   if (!a.yes) { console.log('Nothing sent. Add --yes to send.'); return; }
-  let i = 0;
+  if (wrong) throw new Error(wrong);
+  const t0 = Date.now(); let i = 0;
   for (const row of batch) {
+    const who = `${row.firstName || '(no name)'} <${row.email}>`;
     try {
-      await sendOne({ env, google, cfg, sender, row });
+      const r = await sendOne({ env, google, cfg, sender, row });
       markSheet(list, new Map([[row.email, { [SENT_COL]: 'Yes' }]]));
-      console.log(`${++i}/${batch.length} sent`);
+      i++;
+      const gap = i < batch.length ? Math.round(lo + Math.random() * (hi - lo)) : 0;
+      console.log(`[${clock()}] ${i}/${batch.length} SENT to ${who}  id ${r.messageId}${gap ? `  next in ${gap}s` : ''}`);
+      if (gap) await sleep(gap * 1000);
+    } catch (e) {
+      console.error(`[${clock()}] ${i + 1}/${batch.length} FAILED for ${who}: ${e.message}`);
+      console.error(`Stopped. ${i} sent, ${batch.length - i} not sent. Fix the error, then run the same command again: it carries on from here.`);
+      process.exitCode = 1; return;
     }
-    catch (e) { console.error(`stopped after ${i}: ${e.message}. Run the same command again to carry on.`); process.exitCode = 1; return; }
-    if (i < batch.length) await sleep(delay * 1000 * (0.7 + Math.random() * 0.6));
   }
-  console.log(`done: ${i} sent, ${SENT_COL} is Yes for each in ${path.basename(list)}. Later, any time: node campaign.mjs booked ${cfgFile}`);
+  console.log(`[${clock()}] DONE: ${i} sent in ${Math.round((Date.now() - t0) / 60000)} minutes, 0 failed. Sent Status is Yes for each in ${path.basename(list)}.`);
+  console.log(`Later, any time: node campaign.mjs booked ${cfgFile}`);
 }
+const clock = (d = new Date()) => d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
 if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.error(e.message); process.exit(1); });

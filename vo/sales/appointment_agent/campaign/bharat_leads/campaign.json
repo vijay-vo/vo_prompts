@@ -2,7 +2,7 @@
   "name": "bharat_leads",
   "from": "ruchika@voiceowl.ai",
   "list": "Database Companies Sales Mail - Sheet1.csv",
-  "subject": "{{fname}}, we're giving away 500,000 free AI calling minutes",
+  "subject": "{{First Name}}, we're giving away 500,000 free AI calling minutes",
   "html": "email.html",
   "text": "email.txt",
   "inlineImages": {

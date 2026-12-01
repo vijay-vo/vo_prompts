@@ -82,7 +82,7 @@ the signed-in address is not the `"from"` address.
 1. `node campaign.mjs preview ../campaign/bharat_leads/campaign.json`, then open the preview.html it names.
 2. `node campaign.mjs test ../campaign/bharat_leads/campaign.json --to you@voiceowl.ai --first Vijay` (not counted).
 3. `node campaign.mjs send ../campaign/bharat_leads/campaign.json` shows the plan; add `--yes` to send. `--max` (400)
-   and `--delay` (30 s) set the pace. Stopping and running it again carries on; nobody gets it twice.
+   and `--delay` (45 s: a random gap of 30-60 s) set the pace; every mail prints one line (count, name, address). Stopping and running it again carries on; nobody gets it twice.
 4. Any time later: `node campaign.mjs booked ../campaign/bharat_leads/campaign.json` lists who booked (a meeting on the
    sender's calendar, made after their mail, with their address as a guest) and fills Booked Status in the sheet.
    Someone who books with a different address is missed.
