@@ -79,11 +79,12 @@ export function makeGoogle(env) {
       if (r.status !== 200) throw new Error(`gmail profile ${r.status}: ${JSON.stringify(r.body)}`);
       return r.body.emailAddress;
     },
-    // Calendar events changed since a time, all pages (campaign bookings are matched by attendee email).
-    async listEvents(updatedMin) {
+    // Calendar events that start at or after a time, all pages (campaign bookings are matched by attendee email).
+    // By start time, not updatedMin: Google refuses an updatedMin more than a few weeks back.
+    async listEvents(timeMin) {
       const out = []; let pageToken = '';
       do {
-        const q = new URLSearchParams({ updatedMin, singleEvents: 'true', maxResults: '250', ...(pageToken ? { pageToken } : {}) });
+        const q = new URLSearchParams({ timeMin, singleEvents: 'true', maxResults: '250', ...(pageToken ? { pageToken } : {}) });
         const r = await gfetch(env, `/calendars/${cal}/events?${q}`);
         if (r.status !== 200) throw new Error(`events.list ${r.status}: ${JSON.stringify(r.body)}`);
         out.push(...(r.body.items || [])); pageToken = r.body.nextPageToken || '';

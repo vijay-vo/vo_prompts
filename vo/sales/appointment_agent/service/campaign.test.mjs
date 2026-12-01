@@ -4,18 +4,28 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { makeGoogle } from './google.mjs';
-import { loadConfig, parseCsv, niceName, render, campaignMime, sendOne, booked } from './campaign.mjs';
+import { loadConfig, parseCsv, markSheet, niceName, render, campaignMime, sendOne, booked } from './campaign.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'camp-'));
 const env = { GOOGLE_MOCK: '1', CAMPAIGN_DATA_DIR: dir };
 const google = makeGoogle(env);
-const cfg = loadConfig('../campaign/black_friday_2026.json');
+const cfg = loadConfig('../campaign/bharat_leads/campaign.json');
+assert.ok(cfg.list.endsWith('bharat_leads/Database Companies Sales Mail - Sheet1.csv'), 'the list comes from the config');
 
 // list: only email and first name, names tidied
 const rows = parseCsv('First Name,Last Name,Email,Title\n"JANE",Doe,Jane@Acme.com,VP\nmary-ann,X,mary@x.com,CEO\n,Y,noname@x.com,\n');
-assert.deepEqual(rows, [{ email: 'jane@acme.com', firstName: 'Jane' }, { email: 'mary@x.com', firstName: 'Mary-Ann' }, { email: 'noname@x.com', firstName: '' }]);
+assert.deepEqual(rows.map(({ email, firstName }) => ({ email, firstName })), [{ email: 'jane@acme.com', firstName: 'Jane' }, { email: 'mary@x.com', firstName: 'Mary-Ann' }, { email: 'noname@x.com', firstName: '' }]);
 assert.equal(niceName('McDonald'), 'McDonald');
-assert.deepEqual(parseCsv('First Name,Recipient Email, Sent Status\nAnn,ann@x.io,\n'), [{ email: 'ann@x.io', firstName: 'Ann' }], 'the leads sheet columns');
+assert.deepEqual(parseCsv('First Name,Email,Sent Status,Booked Status\r\nAnn,ann@x.io,,\r\nBo,bo@x.io,Yes,\r\n'),
+  [{ email: 'ann@x.io', firstName: 'Ann', sent: false }, { email: 'bo@x.io', firstName: 'Bo', sent: true }], 'the leads sheet; Sent Status Yes is skipped');
+
+// the sheet: Sent Status and Booked Status written by email, other columns and line endings kept, columns added if missing
+const sheet = path.join(os.tmpdir(), `sheet-${process.pid}.csv`);
+fs.writeFileSync(sheet, 'First Name,Email,Note\r\nAnn,Ann@x.io,"a, b"\r\nBo,bo@x.io,\r\n');
+markSheet(sheet, new Map([['ann@x.io', { 'Sent Status': 'Yes' }]]));
+markSheet(sheet, new Map([['ann@x.io', { 'Booked Status': 'Yes' }], ['bo@x.io', { 'Booked Status': '' }]]));
+assert.equal(fs.readFileSync(sheet, 'utf8'), 'First Name,Email,Note,Sent Status,Booked Status\r\nAnn,Ann@x.io,"a, b",Yes,Yes\r\nBo,bo@x.io,,,\r\n');
+fs.rmSync(sheet);
 assert.throws(() => render({ ...cfg, values: { x: '' }, subject: 'Hi {{x}}' }, rows[0]), /\{\{x\}\}/, 'an empty value stops the send');
 
 // render: name filled, our notes stripped, links straight to their pages

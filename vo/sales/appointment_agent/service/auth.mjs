@@ -23,7 +23,9 @@ http.createServer(async (req, res) => {
   const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: redirect, grant_type: 'authorization_code' }) });
   const j = await r.json();
   res.end(j.refresh_token ? 'Done. Go back to the terminal.' : 'Failed: ' + JSON.stringify(j));
-  console.log(j.refresh_token ? `\nPut this line in .env:\n\nGOOGLE_REFRESH_TOKEN=${j.refresh_token}\n` : 'Failed: ' + JSON.stringify(j));
+  // node auth.mjs campaign: the token for campaign.mjs (the campaign sender's own sign-in), not the voice agent's.
+  const name = process.argv[2] === 'campaign' ? 'CAMPAIGN_GOOGLE_REFRESH_TOKEN' : 'GOOGLE_REFRESH_TOKEN';
+  console.log(j.refresh_token ? `\nPut this line in .env:\n\n${name}=${j.refresh_token}\n` : 'Failed: ' + JSON.stringify(j));
   process.exit(0);
 }).on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is busy: an earlier "node auth.mjs" is still running. Stop it (Ctrl+C) and try again.` : e.message); process.exit(1); })
   .listen(PORT, '127.0.0.1');

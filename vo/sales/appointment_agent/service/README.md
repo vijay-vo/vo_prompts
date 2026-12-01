@@ -66,16 +66,25 @@ Responses:
   (for example Google Cloud Run in the same project): only the URL changes.
 
 ## Email campaigns (campaign.mjs)
-Fully local, no server: one HTML template to a CSV list (only the email and first name columns are used), sent through
-the Gmail API about one mail every 30 seconds. The links go straight to their pages, so the mails work with the laptop
-off. Campaign mails **carry no `X-VoiceOwl-Agent` header**, so Ruchika AI never answers replies to them.
+Fully local, no server. Each lead group has its own folder under `../campaign/` (for example `bharat_leads/`) with
+`campaign.json`, the email (`email.html`, `email.txt`, logo) and the sheet (CSV, git-ignored). The links in the mail go
+straight to their pages, so the mails work with the laptop off. Campaign mails **carry no `X-VoiceOwl-Agent` header**,
+so Ruchika AI never answers replies to them.
 
-1. `node campaign.mjs preview ../campaign/black_friday_2026.json --list "../campaign/leads/<sheet>.csv"`, then open the preview.html it names.
-2. `node campaign.mjs test ../campaign/black_friday_2026.json --to you@voiceowl.ai --first Vijay`
-3. `node campaign.mjs send ../campaign/black_friday_2026.json --list "../campaign/leads/<sheet>.csv"` shows the plan; add `--yes` to send.
-   `--max` (400) and `--delay` (30 s) set the pace. Stopping and running it again carries on; nobody gets it twice.
-4. Any time later: `node campaign.mjs booked ../campaign/black_friday_2026.json` lists who on the list booked (a calendar
-   event created after their mail, with their address as a guest) and writes booked.csv for everyone on the list.
-   Someone who books with a different address is missed. Test mails are not counted.
+The sheet needs **First Name** and **Email** columns. The script fills **Sent Status** (Yes once the mail went out) and
+**Booked Status** (Yes for people who booked, blank for the rest). Don't edit the sheet while a send runs.
 
-Who was sent what is in `campaign_data/` (git-ignored, it holds addresses). Tests: `node campaign.test.mjs`.
+**Sign-in:** the campaign sends from, and checks the calendar of, the account in `campaign.json` `"from"`
+(ruchika@voiceowl.ai), not the voice agent's account. Once: stop `node server.mjs`, run `node auth.mjs campaign`, sign in
+as that account, and put the printed `CAMPAIGN_GOOGLE_REFRESH_TOKEN=...` line in `.env`. The send refuses to start if
+the signed-in address is not the `"from"` address.
+
+1. `node campaign.mjs preview ../campaign/bharat_leads/campaign.json`, then open the preview.html it names.
+2. `node campaign.mjs test ../campaign/bharat_leads/campaign.json --to you@voiceowl.ai --first Vijay` (not counted).
+3. `node campaign.mjs send ../campaign/bharat_leads/campaign.json` shows the plan; add `--yes` to send. `--max` (400)
+   and `--delay` (30 s) set the pace. Stopping and running it again carries on; nobody gets it twice.
+4. Any time later: `node campaign.mjs booked ../campaign/bharat_leads/campaign.json` lists who booked (a meeting on the
+   sender's calendar, made after their mail, with their address as a guest) and fills Booked Status in the sheet.
+   Someone who books with a different address is missed.
+
+Send times are also kept in `campaign_data/` (git-ignored, it holds addresses). Tests: `node campaign.test.mjs`.

@@ -1,8 +1,10 @@
 {
-  "name": "black_friday_2026",
+  "name": "bharat_leads",
+  "from": "ruchika@voiceowl.ai",
+  "list": "Database Companies Sales Mail - Sheet1.csv",
   "subject": "{{fname}}, we're giving away 500,000 free AI calling minutes",
-  "html": "black_friday_2026.html",
-  "text": "black_friday_2026.txt",
+  "html": "email.html",
+  "text": "email.txt",
   "inlineImages": {
     "voiceowl-logo": "voiceowl-logo.png"
   },
