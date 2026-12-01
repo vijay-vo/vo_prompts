@@ -66,22 +66,16 @@ Responses:
   (for example Google Cloud Run in the same project): only the URL changes.
 
 ## Email campaigns (campaign.mjs)
-One HTML template to a CSV list (only the email and first name columns are used), sent through the Gmail API about one
-mail every 30 seconds. Campaign mails are built by campaign.mjs and **carry no `X-VoiceOwl-Agent` header**, so Ruchika AI
-never answers replies to them; replies land in the inbox for a person.
+Fully local, no server: one HTML template to a CSV list (only the email and first name columns are used), sent through
+the Gmail API about one mail every 30 seconds. The links go straight to their pages, so the mails work with the laptop
+off. Campaign mails **carry no `X-VoiceOwl-Agent` header**, so Ruchika AI never answers replies to them.
 
-1. In `.env` set `PUBLIC_URL` to this service's https address. Every link in the mail goes through it, so it must stay
-   up while people read the mails (an always-on host, or the fixed ngrok domain with the laptop on).
-2. If the template has placeholders other than the first name, fill them in the campaign JSON's `values`; an empty one stops the send.
-3. `node campaign.mjs preview ../campaign/black_friday_2026.json --list leads.csv`, then open the preview.html it names.
-4. `node campaign.mjs test ../campaign/black_friday_2026.json --to you@voiceowl.ai --first Vijay`
-5. `node campaign.mjs send ../campaign/black_friday_2026.json --list leads.csv` shows the plan; add `--yes` to send.
+1. `node campaign.mjs preview ../campaign/black_friday_2026.json --list "../campaign/leads/<sheet>.csv"`, then open the preview.html it names.
+2. `node campaign.mjs test ../campaign/black_friday_2026.json --to you@voiceowl.ai --first Vijay`
+3. `node campaign.mjs send ../campaign/black_friday_2026.json --list "../campaign/leads/<sheet>.csv"` shows the plan; add `--yes` to send.
    `--max` (400) and `--delay` (30 s) set the pace. Stopping and running it again carries on; nobody gets it twice.
-6. `node campaign.mjs stats ../campaign/black_friday_2026.json [--csv report.csv]`: sent, opened, clicked, booked
-   (a booking on the calendar by an address that was mailed), unsubscribed. Opens are approximate. A click within
-   two minutes of sending is counted as a mail scanner, not a person. Test sends are left out.
+4. Any time later: `node campaign.mjs booked ../campaign/black_friday_2026.json` lists who on the list booked (a calendar
+   event created after their mail, with their address as a guest) and writes booked.csv for everyone on the list.
+   Someone who books with a different address is missed. Test mails are not counted.
 
-Tracking routes (no API key): `GET /t/o/...gif` open, `GET /t/c/...` click then on to the real page,
-`GET|POST /u/...` unsubscribe (also the mail app's one-click Unsubscribe). Someone who answers "no thanks":
-`node campaign.mjs unsubscribe their@address`. Data is in `campaign_data/` (git-ignored, it holds addresses).
-Tests: `node campaign.test.mjs`.
+Who was sent what is in `campaign_data/` (git-ignored, it holds addresses). Tests: `node campaign.test.mjs`.

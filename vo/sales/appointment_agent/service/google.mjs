@@ -73,6 +73,12 @@ export function makeGoogle(env) {
       if (r.status !== 200) throw new Error(`gmail send ${r.status}: ${JSON.stringify(r.body)}`);
       return { messageId: r.body.id, threadId: r.body.threadId };
     },
+    // The sending mailbox's own address (for the campaign's List-Unsubscribe mailto).
+    async profileEmail() {
+      const r = await gfetch(env, '/users/me/profile', {}, 3, GMAIL);
+      if (r.status !== 200) throw new Error(`gmail profile ${r.status}: ${JSON.stringify(r.body)}`);
+      return r.body.emailAddress;
+    },
     // Calendar events changed since a time, all pages (campaign bookings are matched by attendee email).
     async listEvents(updatedMin) {
       const out = []; let pageToken = '';
@@ -144,6 +150,7 @@ function makeMock() {
     },
     raw: [],
     async sendRaw(mime) { this.raw.push(mime); return { messageId: `mock-raw-${this.raw.length}`, threadId: `mock-raw-thread-${this.raw.length}` }; },
+    async profileEmail() { return 'sales@voiceowl.ai'; },
     calEvents: [],
     async listEvents() { return this.calEvents; },
     labels: [{ id: 'INBOX', name: 'INBOX' }, { id: 'SENT', name: 'SENT' }],
