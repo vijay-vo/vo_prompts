@@ -74,10 +74,13 @@ export function makeGoogle(env) {
       return { messageId: r.body.id, threadId: r.body.threadId };
     },
     // The sending mailbox's own address (for the campaign's List-Unsubscribe mailto).
+    // Gmail's profile needs a read scope; a send-only token (gmail.send + userinfo.email) gets the address from userinfo.
     async profileEmail() {
-      const r = await gfetch(env, '/users/me/profile', {}, 3, GMAIL);
-      if (r.status !== 200) throw new Error(`gmail profile ${r.status}: ${JSON.stringify(r.body)}`);
-      return r.body.emailAddress;
+      const r = await gfetch(env, '/users/me/profile', {}, 1, GMAIL);
+      if (r.status === 200) return r.body.emailAddress;
+      const u = await gfetch(env, '', {}, 1, 'https://www.googleapis.com/oauth2/v2/userinfo');
+      if (u.status === 200 && u.body.email) return u.body.email;
+      throw new Error(`cannot tell which account is signed in (gmail profile ${r.status}, userinfo ${u.status}): sign in again with node auth.mjs campaign`);
     },
     // Calendar events that start at or after a time, all pages (campaign bookings are matched by attendee email).
     // By start time, not updatedMin: Google refuses an updatedMin more than a few weeks back.
