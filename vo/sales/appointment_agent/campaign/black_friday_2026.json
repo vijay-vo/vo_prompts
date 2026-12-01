@@ -1,8 +1,12 @@
 {
   "name": "black_friday_2026",
-  "subject": "{{First Name}}, catch bad contact data before your customers do",
+  "subject": "{{fname}}, we're giving away 500,000 free AI calling minutes",
   "html": "black_friday_2026.html",
   "text": "black_friday_2026.txt",
-  "inlineImages": { "voiceowl-logo": "voiceowl-logo.png" },
-  "values": { "videoUrl": "" }
+  "inlineImages": {
+    "voiceowl-logo": "voiceowl-logo.png"
+  },
+  "values": {
+    "videoUrl": ""
+  }
 }

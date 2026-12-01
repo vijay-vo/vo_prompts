@@ -84,12 +84,14 @@ export function linksOf(html) { return [...new Set([...html.matchAll(/href="(htt
 
 export function render(cfg, { email, firstName }, { base, token }) {
   const unsubscribeUrl = `${base}/u/${cfg.name}/${token}`;
-  const vals = { ...(cfg.values || {}), unsubscribeUrl, 'First Name': firstName };
+  // The first name works as {{First Name}} or {{fname}}.
+  const vals = { ...(cfg.values || {}), unsubscribeUrl, 'First Name': firstName, fname: firstName };
   let { html, text, subject } = cfg;
   html = stripNotes(html);
   if (!firstName) { // no name: "Hi there," and the subject without the name
-    html = html.replace(/Hi \{\{\s*First Name\s*\}\},/g, 'Hi there,'); text = text.replace(/Hi \{\{\s*First Name\s*\}\},/g, 'Hi there,');
-    subject = subject.replace(/^\{\{\s*First Name\s*\}\},?\s*/, ''); subject = subject.charAt(0).toUpperCase() + subject.slice(1);
+    const hi = /Hi \{\{\s*(First Name|fname)\s*\}\},/g;
+    html = html.replace(hi, 'Hi there,'); text = text.replace(hi, 'Hi there,');
+    subject = subject.replace(/^\{\{\s*(First Name|fname)\s*\}\},?\s*/, ''); subject = subject.charAt(0).toUpperCase() + subject.slice(1);
   }
   html = fill(html, vals, esc); text = fill(text, vals); subject = fill(subject, vals);
   // Every link goes through /t/c so a click is counted, then the prospect lands on the real page.

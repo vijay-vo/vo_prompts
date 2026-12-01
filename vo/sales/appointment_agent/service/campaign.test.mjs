@@ -26,7 +26,7 @@ assert.equal(niceName('McDonald'), 'McDonald');
 
 // render: name filled, notes stripped, links tracked, pixel, no name -> "Hi there"
 const m = render(cfg, rows[0], { base, token: 'T'.repeat(16) });
-assert.equal(m.subject, 'Jane, catch bad contact data before your customers do');
+assert.equal(m.subject, "Jane, we're giving away 500,000 free AI calling minutes");
 assert.ok(m.html.includes('Hi Jane,') && m.text.includes('Hi Jane,'));
 assert.ok(!m.html.includes('Placeholders') && m.html.includes('<!--[if !mso]><!-->'), 'our notes removed, Outlook comment kept');
 assert.ok(m.links.includes('https://calendar.app.google/QPAsAjq8fW6FPv9o6') && m.links.includes('https://video.example.com/v'));
@@ -35,7 +35,7 @@ assert.ok(!m.text.includes('https://calendar.app.google'), 'text links tracked t
 assert.ok(m.html.includes(`/t/o/black_friday_2026/${'T'.repeat(16)}.gif`));
 assert.ok(!/\{\{/.test(m.html + m.text + m.subject));
 const nn = render(cfg, rows[2], { base, token: 'N'.repeat(16) });
-assert.equal(nn.subject, 'Catch bad contact data before your customers do'); assert.ok(nn.html.includes('Hi there,'));
+assert.equal(nn.subject, "We're giving away 500,000 free AI calling minutes"); assert.ok(nn.html.includes('Hi there,'));
 
 // MIME: no agent header, one-click unsubscribe, text + html + inline logo
 const mime = campaignMime(m, cfg.images);
