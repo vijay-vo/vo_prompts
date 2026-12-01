@@ -72,7 +72,7 @@ never answers replies to them; replies land in the inbox for a person.
 
 1. In `.env` set `PUBLIC_URL` to this service's https address. Every link in the mail goes through it, so it must stay
    up while people read the mails (an always-on host, or the fixed ngrok domain with the laptop on).
-2. Fill the campaign JSON's `values` (for example `campaign/black_friday_2026.json`: `videoUrl`).
+2. If the template has placeholders other than the first name, fill them in the campaign JSON's `values`; an empty one stops the send.
 3. `node campaign.mjs preview ../campaign/black_friday_2026.json --list leads.csv`, then open the preview.html it names.
 4. `node campaign.mjs test ../campaign/black_friday_2026.json --to you@voiceowl.ai --first Vijay`
 5. `node campaign.mjs send ../campaign/black_friday_2026.json --list leads.csv` shows the plan; add `--yes` to send.

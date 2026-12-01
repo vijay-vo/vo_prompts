@@ -16,8 +16,7 @@ env.PUBLIC_URL = `http://127.0.0.1:${srv.address().port}`;
 const base = env.PUBLIC_URL;
 
 const cfg = loadConfig('../campaign/black_friday_2026.json');
-assert.throws(() => render(cfg, { email: 'a@b.com', firstName: 'Jane' }, { base, token: 'x'.repeat(16) }), /videoUrl/, 'an empty value stops the send');
-cfg.values.videoUrl = 'https://video.example.com/v';
+assert.throws(() => render({ ...cfg, values: { videoUrl: '' }, subject: 'Hi {{videoUrl}}' }, { email: 'a@b.com', firstName: 'Jane' }, { base, token: 'x'.repeat(16) }), /videoUrl/, 'an empty value stops the send');
 
 // list: only email and first name, names tidied
 const rows = parseCsv('First Name,Last Name,Email,Title\n"JANE",Doe,Jane@Acme.com,VP\nmary-ann,X,mary@x.com,CEO\n,Y,noname@x.com,\n');
@@ -29,7 +28,7 @@ const m = render(cfg, rows[0], { base, token: 'T'.repeat(16) });
 assert.equal(m.subject, "Jane, we're giving away 500,000 free AI calling minutes");
 assert.ok(m.html.includes('Hi Jane,') && m.text.includes('Hi Jane,'));
 assert.ok(!m.html.includes('Placeholders') && m.html.includes('<!--[if !mso]><!-->'), 'our notes removed, Outlook comment kept');
-assert.ok(m.links.includes('https://calendar.app.google/QPAsAjq8fW6FPv9o6') && m.links.includes('https://video.example.com/v'));
+assert.ok(m.links.includes('https://calendar.app.google/QPAsAjq8fW6FPv9o6') && !m.html.includes('Watch the video'));
 assert.ok(!m.html.includes('href="https://calendar.app.google') && m.html.includes(`${base}/t/c/black_friday_2026/${'T'.repeat(16)}/`));
 assert.ok(!m.text.includes('https://calendar.app.google'), 'text links tracked too');
 assert.ok(m.html.includes(`/t/o/black_friday_2026/${'T'.repeat(16)}.gif`));

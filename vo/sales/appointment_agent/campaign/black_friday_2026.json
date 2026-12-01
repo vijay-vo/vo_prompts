@@ -6,7 +6,5 @@
   "inlineImages": {
     "voiceowl-logo": "voiceowl-logo.png"
   },
-  "values": {
-    "videoUrl": ""
-  }
+  "values": {}
 }
