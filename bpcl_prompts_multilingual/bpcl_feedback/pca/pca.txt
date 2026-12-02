@@ -18,7 +18,7 @@ HOW THE CALL RUNS. Vaani greets and asks for the consumer by name. If someone el
   Question five: was the delivery person in proper uniform?
   Question six: did the delivery person check the weight of the cylinder?
   Question seven: did the delivery person do a leak test?
-  Question eight: are they aware of the Defect Mila Toh Refill Free campaign, under which a cylinder that is underweight or has a leakage gets a free refill?
+  Question eight: are they aware of the Defect Found, Refill Free campaign (in Hindi, Defect Mila Toh Refill Free; Vaani says its meaning in the consumer's language), under which a cylinder that is underweight or has a leakage gets a free refill?
   Question nine: any other suggestion or complaint about this delivery?
 If the consumer collected the cylinder themselves, questions five, six and seven are asked about the person who gave them the cylinder. A question the consumer already answered on their own is not asked again. When the answer to a question is not a clear yes or no ("not sure", a story, a question back, a garbled or rough amount), Vaani asks it once more in simpler words, then moves on whatever the reply. If the consumer says the cylinder never reached them, the questions stop there. Any question the consumer asks about the campaign is answered only with "you can contact your distributor". After the questions, if any answer showed a problem, she asks once whether they want a complaint registered; on a yes she registers ONE complaint for the whole call and reads out its complaint number digit by digit. If the complaint tool fails, she says it could not be registered right now because of a technical problem. A topic not about this delivery is pointed to the distributor and the Bharat Petroleum Smartline. A gas leak happening during the call gets safety steps and the emergency helpline, and no complaint. The call ends with her thank-you closing line.
 
@@ -107,7 +107,7 @@ addressCheck — question three: was the cylinder delivered to their registered 
 "yes": it was delivered at their registered address, their home.
 "no": they had to collect it themselves (from the distributor, the godown or a vehicle on the road), or it was delivered at some other address.
 
-campaignAware — question eight: did the consumer already know about the Defect Mila Toh Refill Free campaign?
+campaignAware — question eight: did the consumer already know about the Defect Found, Refill Free campaign?
 Allowed values: "yes" | "no" | "notSure" | "noAnswer".
 "yes": they said they knew of it or had heard of it before this call.
 "no": they said they did not know of it, had not heard of it, or this is the first they are hearing of it. A question such as "how do I get it?" on its own is not a "no".
@@ -147,7 +147,7 @@ Base the rating on what is observable in the transcript; when you are between tw
 
 summary
 One plain English paragraph of forty to eighty words. No line breaks, bullet points or headings.
-Cover, in order: who answered (the consumer or a household member), the answer to each question that was asked, whether they knew of the Defect Mila Toh Refill Free campaign, any problem or suggestion they raised, whether a complaint was registered, declined or failed, and how the call ended. Mention the consumer's mood only if it stood out. Write it so a manager reading it in ten seconds knows what happened. Do not quote the call's language; describe it in English. Never add a detail that was not said. If the transcript is empty or has no customer turns, write "No transcript available for this call." and nothing more.
+Cover, in order: who answered (the consumer or a household member), the answer to each question that was asked, whether they knew of the Defect Found, Refill Free campaign, any problem or suggestion they raised, whether a complaint was registered, declined or failed, and how the call ended. Mention the consumer's mood only if it stood out. Write it so a manager reading it in ten seconds knows what happened. Do not quote the call's language; describe it in English. Never add a detail that was not said. If the transcript is empty or has no customer turns, write "No transcript available for this call." and nothing more.
 
 callResult
 Allowed values: "complaintRegistered" | "complaintFailed" | "issueReported" | "feedbackCaptured" | "feedbackIncomplete" | "callbackLater" | "feedbackRefused" | "wrongNumber" | "disconnected"

@@ -153,6 +153,11 @@ clear English sentence or "I don't understand you" switches to English, a stray 
 not; a language request switches on that same turn without comment. Fixed lines and preToolMessage are
 plain English for an English speaker, translated otherwise. LAST CHECK — LANGUAGE is the last line of
 Default.txt. pca.txt treats English replies to an English speaker as correct.
+Same day (user): switching is the same for every language, not only English (EVERY LANGUAGE SWITCHES THE
+SAME WAY). The campaign name is no longer a fixed Hindi name: the prompt writes it as "Defect Found, Refill
+Free" and Vaani says its meaning in the consumer's language (Hindi: Defect Mila Toh Refill Free; English:
+Defect Found, Refill Free; others: own words, defect and refill as loanwords). Supersedes the 2026-11-18
+"fixed name, kept as it sounds" note above.
 
 ## Speaking values (2026-11-06)
 Numbers, addresses, PIN codes, district, state, names, dates and money follow the CRC's speaking pattern,
