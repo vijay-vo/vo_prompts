@@ -144,6 +144,16 @@ a yes, the name read with "S/O ...", the off-topic line repeated word for word f
 digits. All four fixed in the prompt. The English "Hello?" / "Are you there?" turns every eight seconds are
 the platform's inactivity prompts, not the agent: they need a longer timeout and the call's language.
 
+## English too (FB-LANG-01, 2026-12-02)
+Live call: the consumer spoke clear English ("I don't understand what you're saying") and Vaani kept
+repeating the name question in Hindi, because the prompt said "You never speak English" and treated all
+English as stray. Ported COMM-LANG-01 (ivrs_commercial) / the VO appointment agent's language rule: English
+is a language like any other; the reply follows the consumer's latest clear words, decided every turn; a
+clear English sentence or "I don't understand you" switches to English, a stray fragment or single word does
+not; a language request switches on that same turn without comment. Fixed lines and preToolMessage are
+plain English for an English speaker, translated otherwise. LAST CHECK — LANGUAGE is the last line of
+Default.txt. pca.txt treats English replies to an English speaker as correct.
+
 ## Speaking values (2026-11-06)
 Numbers, addresses, PIN codes, district, state, names, dates and money follow the CRC's speaking pattern,
 imported as one PRONUNCIATION block: CRC connectionServicesAgent §9 (intro and Rules 1-6), TTS-03 (no name or
