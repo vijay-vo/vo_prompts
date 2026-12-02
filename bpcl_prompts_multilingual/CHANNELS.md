@@ -2106,6 +2106,15 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | Conversion belongs to newConnectionAgent. Vaani answers what a commercial customer could ask, from BPCL's internal material too. Left out on purpose: prices, savings and payback figures, case-study customer names, vendors and quotation prices, sizing formulas and pressure settings, the GasTechApp. Large LOT / Hippo size, GasTechApp and the PESO licence threshold go to BPCL_QUESTIONS 76 to 79. |
 | **Not changed** | paymentAgent, connectionServicesAgent, booking and delivery agents, getConsumerDetails, unregisteredComplaintAgent. Every other channel (commercial-only content). |
 
+### PRESENCE-01 · A "hello" after the greeting is a line check, answered "Yes, I am listening, please tell me." — ivrs_commercial only (2026-12-02)
+
+| | |
+|---|---|
+| **Source** | Live Kannada call on the commercial line: after Vaani's answer the consumer said "Hello", and Vaani re-greeted with her name, the commercial L P G line and "virtual voice A I assistant". The old presence rule sat only inside HANDLE BROKEN SPEECH (Default) or was missing from most agents. |
+| **User decisions** | Model it on the CRC behaviour ("yes, I am listening, please tell me"). Who she is and that she is an A I come only when the consumer asks. |
+| **What** | Every live agent and genericInfoComplaintAgent_v2: one LINE CHECK (PRESENCE-01) paragraph right after WHO YOU ARE (unregisteredComplaintAgent: after its mid-call paragraph). A turn that only tests the line, in any language, gets exactly that fixed line, then the call carries on where it was; a real request in the same turn is answered instead. The old presence lines in Default, connectionServicesAgent, newConnectionAgent and emergencyAgent now point to it; Default's particle exception and getConsumerDetails' presence reply use the new line. |
+| **Not changed** | Post-call prompts. Every other channel (contact_center, lite_zip, CRC) — not ported yet. |
+
 ### COMM-LANG-01 · ivrs_commercial replies in English too; one language rule at the top, decided every turn — ivrs_commercial only (2026-12-01)
 
 | | |
