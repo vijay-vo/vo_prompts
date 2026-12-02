@@ -2106,6 +2106,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | Conversion belongs to newConnectionAgent. Vaani answers what a commercial customer could ask, from BPCL's internal material too. Left out on purpose: prices, savings and payback figures, case-study customer names, vendors and quotation prices, sizing formulas and pressure settings, the GasTechApp. Large LOT / Hippo size, GasTechApp and the PESO licence threshold go to BPCL_QUESTIONS 76 to 79. |
 | **Not changed** | paymentAgent, connectionServicesAgent, booking and delivery agents, getConsumerDetails, unregisteredComplaintAgent. Every other channel (commercial-only content). |
 
+### COMM-CLOSE-01 · The closing line in preToolMessage is translated into the consumer's language and heard once — ivrs_commercial only (2026-12-02)
+
+| | |
+|---|---|
+| **Source** | Live Malayalam call: connectionServicesAgent invoked callhangup with preToolMessage in English ("Thank you for calling Bharat Petroleum. Have a good day."), heard twice. CALL ENDING never said preToolMessage is spoken, and LAST CHECK said "tool parameters stay in English". Same fix as bpcl_feedback FB-LANG-01. |
+| **What** | CALL ENDING (13 agents that hold callhangup): the closing line is translated into the consumer's language and script, the same language as the last turn; preToolMessage is spoken aloud; everything heard on that turn is inside it and the text is empty, so the goodbye is heard once. LAST CHECK (all 16 live prompts incl. v2): every preToolMessage is in the consumer's language; handoffSummary and the other tool parameters stay in English. |
+| **Not changed** | The closing line's meaning. Post-call prompts. Every other channel. |
+
 ### PRESENCE-01 · A "hello" after the greeting is a line check, answered "Yes, I am listening, please tell me." — ivrs_commercial only (2026-12-02)
 
 | | |
