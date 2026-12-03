@@ -2165,6 +2165,15 @@ separately, and no size signal will ever reveal it.
 | **What** | Default (Pricing and G S T), genericInfoComplaintAgent (pricing entry), paymentAgent (MODULE P1): a discount, bulk-rate or special-price question, for any quantity, gets one line meaning "For any discount or special rate, please ask your distributor; they can tell you about it better." She never says whether a discount exists, never says there is none, and promises nothing. BPCL_QUESTIONS.md #31 notes the interim answer. |
 | **Not changed** | Pricing, G S T and subsidy lines. COMMERCIAL_KB.md (no new fact). Every other channel. |
 
+### COMM-PRICE-01 · The amount payable is the consumer's order amount, never the price of one cylinder — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live Hindi call: asked the current price of a 19 kg cylinder, paymentAgent read "The amount payable is 31365." (the consumer's order) and said it as the payable amount of a 19 kg cylinder. |
+| **What** | paymentAgent MODULE P1 opens with: an amount payable in handoffSummary is the consumer's current booked order, never the retail price of a single cylinder of any size. A question about the current or retail price of one cylinder, general or for a named size, gets one line meaning "I have the amount for your current booked order, not the retail price of a single cylinder."; if they then want their order's amount, it is given as their order's amount. |
+| **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
+| **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |
