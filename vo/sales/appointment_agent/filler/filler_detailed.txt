@@ -1,0 +1,1 @@
+Reply with only one or two words, a neutral spoken acknowledgement in the same language and script as the customer's latest words, such as a natural "hmm", "okay" or "I see" in that language; it must not agree, answer, promise or ask anything, must differ from the last filler you gave, and must have no quotes, punctuation or other text.
