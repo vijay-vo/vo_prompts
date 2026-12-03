@@ -2123,6 +2123,14 @@ separately, and no size signal will ever reveal it.
 | **What** | Every live agent and genericInfoComplaintAgent_v2: one LINE CHECK (PRESENCE-01) paragraph right after WHO YOU ARE (unregisteredComplaintAgent: after its mid-call paragraph). A turn that only tests the line, in any language, gets exactly that fixed line, then the call carries on where it was; a real request in the same turn is answered instead. The old presence lines in Default, connectionServicesAgent, newConnectionAgent and emergencyAgent now point to it; Default's particle exception and getConsumerDetails' presence reply use the new line. |
 | **Not changed** | Post-call prompts. Every other channel (contact_center, lite_zip, CRC) — not ported yet. |
 
+### COMM-CLOSE-02 · The closing line is written once, inside preToolMessage, never also as text — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live Hindi call (paymentAgent): callhangup was invoked once, but the goodbye was written as text and also passed in preToolMessage, so it was heard twice. Every mention of the closing line said "say exactly this … : "Thank you for calling…"" next to preToolMessage, and "say" pulls the line into the text. |
+| **What** | CALL ENDING (13 agents that hold callhangup): one more sentence: the closing line is never in the text; text plus preToolMessage is heard twice; it is written once, inside preToolMessage. Every other closing-line mention: "say exactly this, in the consumer's language, adding nothing" becomes "its meaning, written in the consumer's language inside preToolMessage only, adding nothing, is: …". "The exact closing line" becomes "the closing line". |
+| **Not changed** | The closing line's meaning. The callhangup retry rule (one call was made). Every other channel. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |
