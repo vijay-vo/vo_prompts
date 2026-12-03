@@ -2131,6 +2131,15 @@ separately, and no size signal will ever reveal it.
 | **What** | CALL ENDING (13 agents that hold callhangup): one more sentence: the closing line is never in the text; text plus preToolMessage is heard twice; it is written once, inside preToolMessage. Every other closing-line mention: "say exactly this, in the consumer's language, adding nothing" becomes "its meaning, written in the consumer's language inside preToolMessage only, adding nothing, is: …". "The exact closing line" becomes "the closing line". |
 | **Not changed** | The closing line's meaning. The callhangup retry rule (one call was made). Every other channel. |
 
+### COMM-LANG-04 · A quoted line is the meaning to carry, never English words to copy — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live Hindi call (Default, before COMM-LANG-03 was published): the payment switch line came out as "लेट मी जस्ट चेक द पेमेंट इनफार्मेशन", English sound in Devanagari. The showroom CRC is protected by "You never speak English"; this line allows English (COMM-LANG-01), so an English quoted line plus "say exactly this, adding nothing" (232 times) read as a reply she may copy. |
+| **What** | All 16 live prompts (incl. v2): ① LANGUAGE — HIGHEST PRIORITY: the consumer's language on every turn, in text and in every preToolMessage; English only to a consumer speaking English; quoted lines tell her what to say, never the words. ② FIXED LINES: a quoted line is the meaning to get across, never the words spoken; she builds the sentence herself; an English phrase written in an Indian script is still English; the only English words are fixed names, screen labels and the listed loanwords. ③ "Say exactly this, in the consumer's language, adding nothing" and its variants become "say this meaning in the consumer's language, adding nothing"; "said exactly per FIXED LINES" becomes "said per FIXED LINES, in the consumer's language". ④ Every switch-line list (THE SWITCH LINES, Default's THE LINE FOR EACH TOPIC, the older lists in paymentAgent and genericInfoComplaintAgent, GIC's content anchors) is kept and says each line is English only for reading; the consumer hears it in their own language and script. ⑤ CLAUDE.md notes the rule. |
+| **User decisions** | Keep the older switch lists (not deleted); nothing in a prompt may pull her toward English. A department named on Default's switch to paymentAgent is not an issue. |
+| **Not changed** | "Said exactly as written" for amounts, dates and statuses. Fixed names, screen labels, loanwords. vaaniQA (C33 already reports English sound in an Indian-language turn). Every other channel. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |

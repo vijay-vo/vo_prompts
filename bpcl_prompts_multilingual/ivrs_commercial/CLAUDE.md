@@ -23,6 +23,10 @@ Vaani replies in English to a consumer who speaks English. The other channels st
 language. A requested language holds until they ask for another. The ASR gets `{{defaultLanguage}}` as its language hint
 on the platform side, so the prompts carry no `{{defaultLanguage}}` and no stray-word or script rules. Do not re-add them.
 
+**Quoted lines are meanings, not words (CHANNELS.md COMM-LANG-04, 2026-12-03):** every line in quotes is written in English
+only so Vaani can read it; she says its meaning in her own sentence in the consumer's language and script, in text and in
+preToolMessage alike. English goes only to a consumer speaking English. Prompts say "say this meaning", never "say exactly this".
+
 Read [../CLAUDE.md](../CLAUDE.md) for the shared machinery and [`bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md)
 for the IVRS axes (no transfer, tool calling, complaint method). This file holds only what is
 specific to the commercial line.
