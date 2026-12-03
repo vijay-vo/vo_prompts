@@ -2149,6 +2149,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No new lines at the top of the prompts; tighten the existing section. |
 | **Not changed** | The tools each agent may call. unregisteredComplaintAgent (its own tools), getConsumerDetails, Default, routingAgent, newConnectionAgent, genericInfoComplaintAgent_v2. Every other channel. |
 
+### COMM-HANDOFF-01 · A delivery question with nothing reported wrong is handed off as "delivery status" — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live call: the consumer said only "delivery", then "Yes, I found it" to the confirmation question. Default copied Example 3/3C, "Intent: delivery not received … cylinder not delivered", while the record said booked the day before and "will be delivered to you shortly". activeDeliveryAgent got a grievance its record did not support, read "found it" as a complaint number, asked for one, then asked for the mobile number and called the data tools (COMM-TOOLS-01). The showroom CRC has the same examples, but its consumers usually say the cylinder has not come. |
+| **What** | Default: ① Example 3E, a delivery status query with booking confirmed and nothing reported wrong → activeDeliveryAgent with "Intent: delivery status. Context: consumer asked about the delivery of their refill; consumer says they booked and got confirmation." ② The same line in the handoffSummary examples list. ③ The handoff rule: INTENT says only what the consumer said; "delivery not received" only when they said the cylinder has not come; the triage question and their yes add nothing they did not state. |
+| **Not changed** | Examples 3 and 3C. activeDeliveryAgent's first-line rule (not moved). routingAgent. Every other channel, the showroom CRC included. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |
