@@ -19,9 +19,9 @@ line is domestic. The machinery is the domestic IVRS line's and stays aligned wi
 **Language differs on purpose (CHANNELS.md COMM-LANG-01, 2026-12-01):** this line is fully multilingual and
 Vaani replies in English to a consumer who speaks English. The other channels still speak Indian languages only.
 
-**The starting language is `{{defaultLanguage}}` (CHANNELS.md COMM-LANG-02, 2026-12-03):** the language the consumer chose on the
-IVRS, passed to every agent. Vaani speaks it unless the consumer asks for another or clearly speaks another in
-full sentences, and goes back to it whenever she is not sure. The platform speaks the greeting in it.
+**One short language block (CHANNELS.md COMM-LANG-03, 2026-12-03, replaces COMM-LANG-02):** Vaani speaks the consumer's
+language. A requested language holds until they ask for another. The ASR gets `{{defaultLanguage}}` as its language hint
+on the platform side, so the prompts carry no `{{defaultLanguage}}` and no stray-word or script rules. Do not re-add them.
 
 Read [../CLAUDE.md](../CLAUDE.md) for the shared machinery and [`bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md)
 for the IVRS axes (no transfer, tool calling, complaint method). This file holds only what is
