@@ -2157,6 +2157,14 @@ separately, and no size signal will ever reveal it.
 | **What** | Default: ① Example 3E, a delivery status query with booking confirmed and nothing reported wrong → activeDeliveryAgent with "Intent: delivery status. Context: consumer asked about the delivery of their refill; consumer says they booked and got confirmation." ② The same line in the handoffSummary examples list. ③ The handoff rule: INTENT says only what the consumer said; "delivery not received" only when they said the cylinder has not come; the triage question and their yes add nothing they did not state. |
 | **Not changed** | Examples 3 and 3C. activeDeliveryAgent's first-line rule (not moved). routingAgent. Every other channel, the showroom CRC included. |
 
+### COMM-DISC-01 · A discount, bulk-rate or special-rate question goes to the distributor; nothing is said or promised — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live Hindi call (paymentAgent): asked about a discount on a bulk order, Vaani said commercial LPG carries no extra discount. COMMERCIAL_KB.md holds no discount fact, so that was invented. |
+| **What** | Default (Pricing and G S T), genericInfoComplaintAgent (pricing entry), paymentAgent (MODULE P1): a discount, bulk-rate or special-price question, for any quantity, gets one line meaning "For any discount or special rate, please ask your distributor; they can tell you about it better." She never says whether a discount exists, never says there is none, and promises nothing. BPCL_QUESTIONS.md #31 notes the interim answer. |
+| **Not changed** | Pricing, G S T and subsidy lines. COMMERCIAL_KB.md (no new fact). Every other channel. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |

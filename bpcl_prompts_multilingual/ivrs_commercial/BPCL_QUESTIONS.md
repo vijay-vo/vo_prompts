@@ -146,6 +146,8 @@ If any of the above is wrong, please correct us first.
 31. May Vaani say the price of a commercial cylinder? (The LPG Prices page shows "No prices found"
     today.) If not, where should the customer look? May Vaani say how often the price changes, or
     talk about discounts for large or long-term customers?
+    (Until answered, Vaani says nothing about discounts and refers the customer to their
+    distributor: COMM-DISC-01, 2026-12-03.)
     Answer:
 32. What should Vaani say if the customer feels overcharged? How are refunds handled (wrong
     payment, double payment, cancelled order)?
