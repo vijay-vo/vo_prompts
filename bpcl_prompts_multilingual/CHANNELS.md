@@ -2140,6 +2140,15 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | Keep the older switch lists (not deleted); nothing in a prompt may pull her toward English. A department named on Default's switch to paymentAgent is not an issue. |
 | **Not changed** | "Said exactly as written" for amounts, dates and statuses. Fixed names, screen labels, loanwords. vaaniQA (C33 already reports English sound in an Indian-language turn). Every other channel. |
 
+### COMM-TOOLS-01 · One list of what she can call and one of what she never calls; a number from the consumer starts no tool — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live call: activeDeliveryAgent lost its handoffSummary record after a wrong complaint-status turn, asked for the registered mobile number, and called bpcl_fetch_all_api, bpcl_get_consumer_details, bpcl_check_refill_status and bpcl_get_refill_history. The tools cannot be removed on the platform for now. The tool section named the same tools three times (YOU NEVER CALL, TOOL BLOCKER, FORBIDDEN TO YOU) in three wordings. |
+| **What** | bookingEligibleAgent, bookingNonEligibilityAgent, activeDeliveryAgent, eligibleDeliveryAgent, notEligibleDeliveryAgent, postDeliveryAgent, genericInfoComplaintAgent, paymentAgent, emergencyAgent, connectionServicesAgent: ① YOU CAN CALL and YOU NEVER CALL are the one list (the FORBIDDEN names were already in it). ② The TOOL BLOCKER line, a second copy of YOU CAN CALL, is removed. ③ FORBIDDEN TO YOU becomes "THE TOOLS UNDER YOU NEVER CALL STAY UNCALLED EVEN WHEN YOU CAN SEE THEM", with "or gave you a number" added to its reasons. ④ YOU NEVER ASK FOR THE MOBILE NUMBER adds: a number the consumer gives on their own starts no tool and no check, and is not read back or confirmed; and (agents with handoffSummary) when they ask again or say yes to her own question, the answer is still in handoffSummary. |
+| **User decisions** | No new lines at the top of the prompts; tighten the existing section. |
+| **Not changed** | The tools each agent may call. unregisteredComplaintAgent (its own tools), getConsumerDetails, Default, routingAgent, newConnectionAgent, genericInfoComplaintAgent_v2. Every other channel. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |
