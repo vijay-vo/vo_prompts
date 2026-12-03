@@ -2123,6 +2123,15 @@ separately, and no size signal will ever reveal it.
 | **What** | Every live agent and genericInfoComplaintAgent_v2: one LINE CHECK (PRESENCE-01) paragraph right after WHO YOU ARE (unregisteredComplaintAgent: after its mid-call paragraph). A turn that only tests the line, in any language, gets exactly that fixed line, then the call carries on where it was; a real request in the same turn is answered instead. The old presence lines in Default, connectionServicesAgent, newConnectionAgent and emergencyAgent now point to it; Default's particle exception and getConsumerDetails' presence reply use the new line. |
 | **Not changed** | Post-call prompts. Every other channel (contact_center, lite_zip, CRC) — not ported yet. |
 
+### COMM-LANG-02 · The consumer's language is {{defaultLanguage}}, chosen on the IVRS; it changes only on a request or clear full sentences — ivrs_commercial only (2026-12-03)
+
+| | |
+|---|---|
+| **Source** | Live calls: speech recognition wrote "hello" and other stray words as English, and once wrote Hindi in Kannada script, and Vaani followed it. The consumer has already chosen a language on the IVRS before pressing 9, and the platform passes it to every agent as `{{defaultLanguage}}` (Hindi, Kannada, …). |
+| **User decisions** | Most of the call is in `{{defaultLanguage}}`. She changes language only when the consumer asks for one, or when speech recognition clearly shows they are speaking another. When she is not sure, she goes back to `{{defaultLanguage}}`. The platform already speaks the greeting in that language, so the greeting is not touched. English still works (COMM-LANG-01), under the same test. |
+| **What** | All 16 live prompts (incl. v2): ① LANGUAGE — HIGHEST PRIORITY: the consumer's language is `{{defaultLanguage}}`. It changes only on (1) a language request or (2) clear full sentences in another language, held while their words stay clearly in it. The script never decides the language. Short neutral words and mixed English keep the current language. Wrong-script, broken or unclear words are never a switch. Not sure → `{{defaultLanguage}}`. Empty variable → follow clear words as before. "The consumer's language" in the prompt means this. ② LANGUAGE — DETAILS: "never pre-select / take it from the latest words even if brief" → the starting language is `{{defaultLanguage}}`. ③ LAST CHECK and the self-check questions point at this rule instead of "the consumer's latest clear words". ④ One-line summaries in Default (STAGE 1), emergencyAgent, newConnectionAgent and unregisteredComplaintAgent say the same. vaaniQA C6 judges against `{{defaultLanguage}}`. |
+| **Not changed** | The greeting, FIXED LINES, fixed names, the language-request handling, handoffSummary and tool parameters in English. postCallAnalysisFlat. Every other channel. |
+
 ### COMM-LANG-01 · ivrs_commercial replies in English too; one language rule at the top, decided every turn — ivrs_commercial only (2026-12-01)
 
 | | |
