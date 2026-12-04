@@ -2174,6 +2174,15 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-REG-01 · Every caller is registered: number capture, the no-record complaint desk and postCallAnalysisFlat removed — ivrs_commercial only (2026-12-04, branch ivrs-commercial-registered)
+
+| | |
+|---|---|
+| **Source** | User: the commercial IVRS offers press 9 only to registered commercial customers, who call from their registered number, and the inbound HTTP fetch loads their record before the call reaches Vaani. If that fetch fails, an agent's own fetch would fail too, so a recovery path has nothing to recover. The platform side is already done. |
+| **What** | ① `getConsumerDetails`, `unregisteredComplaintAgent` and `postCallAnalysisFlat` deleted. ② The tools only they used leave every prompt: `validatecontactno`, `bpcl_fetch_all_api`, `bpcl_get_consumer_details`, `bpcl_check_refill_status`, `bpcl_get_refill_history`, `bpcl_create_unregistered_complaint`, `updateContact`, `get_pincode_data`. The 9 specialists and v2 lose their YOU NEVER CALL line and the "tools under YOU NEVER CALL stay uncalled" paragraph (nothing is left on it); Default, emergencyAgent and routingAgent keep a YOU NEVER CALL of callhangup / bpcl_create_complaint / bpcl_complaint_status as they hold them. ③ routingAgent loses the unregisteredComplaintAgent block. ④ genericInfoComplaintAgent (and v2): the "customerStatus did not render, you have no record" branch is removed; customerStatus is always there and always answered from. ⑤ vaaniQA: F2, F3, F8, F9, C27, C28 retired; A11-MOB and C23 say every caller is registered and asking for an identifier is a violation; the number-capture and no-record clauses in D5, F12, C5a, C5f, C5g, C8 and the greeting rule removed. |
+| **Tools after** | Default: switchagent. routingAgent: switchagent, callhangup. emergencyAgent: switchagent. newConnectionAgent: switchagent, callhangup. The 9 specialists: switchagent, callhangup, bpcl_create_complaint, bpcl_complaint_status. |
+| **Not changed** | Default's behaviour (user: it classifies and switches, no data added). newConnectionAgent, which is rewritten next for a registered customer asking about a new connection at another place or for another person; until then it still names unregisteredComplaintAgent. ORCHESTRATION.md, FLOW.md, Flow.mmd and the channel CLAUDE.md (user: docs after the prompts). Every other channel. |
+
 ### COMM-OWN-01 · Your own topic is answered, never switched: own-topic switch lines removed, ask when unsure — ivrs_commercial only (2026-12-04)
 
 | | |
