@@ -2174,6 +2174,23 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-BOOK-01 · Only a connection that is not active stops a commercial booking; eligibleDeliveryAgent and notEligibleDeliveryAgent removed — ivrs_commercial only (2026-12-04, branch ivrs-commercial-registered)
+
+| | |
+|---|---|
+| **Source** | User: Bharat Petroleum sets no K Y C rule and no 25/45-day gap for commercial customers; they book whenever they want, and an open order does not stop a new booking. The BPCL API still returns "next refill after N days" and K Y C wording, so the prompts must ignore it. No call has ever been switched to eligibleDeliveryAgent or notEligibleDeliveryAgent on CRC or this line. |
+| **What** | ① eligibleDeliveryAgent and notEligibleDeliveryAgent deleted (this line only). ② bookingNonEligibilityAgent: THE ONLY BLOCKER ON THIS LINE IS A CONNECTION THAT IS NOT ACTIVE; the OPEN ORDER, gap-not-over, other-reason and multiple-blocker openings and the second-blocker step removed; a day-count or next-booking date is never spoken; openings are inactive, closed, or NO REASON STATED. ③ bookingEligibleAgent: AN ACTIVE CONNECTION CAN ALWAYS BOOK; "not eligible", day-count and K Y C wording in the record is ignored. ④ activeDeliveryAgent and postDeliveryAgent: asked whether they can book another refill while this one has not come, the answer is yes, on the commercial I V R S; never suggested unasked while they ask about the delivery. ⑤ vaaniQA B1-B3 rewritten to match. |
+| **Platform (user)** | The gate checks active status only. Where the delivery path found no booking it sent eligibleDeliveryAgent / notEligibleDeliveryAgent; what it sends instead is being discussed. |
+| **Not changed** | The cancelled-order rule in activeDeliveryAgent (a booking question is routed). Every other channel. |
+
+### COMM-NEWPLACE-01 · Gas at another place or for another person is a new connection; a change at the same place is connection services — ivrs_commercial only (2026-12-04, branch ivrs-commercial-registered)
+
+| | |
+|---|---|
+| **Source** | Default and routingAgent split new from change by "a customer who already gets Bharat Gas commercial cylinders is connectionServicesAgent", which is every caller on this line, so an unsure case always went to connectionServicesAgent; "a new supply location" was listed for both agents. User agreed the fix. |
+| **What** | Default, routingAgent: another place (second outlet, branch, kitchen, factory, site) or another person or business → newConnectionAgent; more cylinders, pack size, L O T or bulk at the place they already have, and address, name, mobile, K Y C, surrender, reactivation, block → connectionServicesAgent; unsure → one question, "Is this for the place where you already get gas, or for a new place?" (counts against Default's one-clarification cap; MODE B in routingAgent). connectionServicesAgent: C1 loses the new location and switches it. The new-connection switch line in the specialists names another place or person. |
+| **Not changed** | Anything else in Default (user: Default stays as it is). Every other channel. |
+
 ### COMM-REG-01 · Every caller is registered: number capture, the no-record complaint desk and postCallAnalysisFlat removed — ivrs_commercial only (2026-12-04, branch ivrs-commercial-registered)
 
 | | |
