@@ -668,3 +668,5 @@ again every turn", "your own earlier turns never decide it", "Instruction Langua
   sat beside English-only parameters. Line 6 and LAST CHECK now say preToolMessage is her own voice, in the person's
   language, the goodbye included; only preferredDay, preferredTime, startTime and appointmentNotes are English.
 - `{{defaultLanguage}}` stays a contact column for the platform (first message, ASR hint), not a prompt variable.
+- pca.txt: the WhatsApp and email go out in the language the prospect asked for, if they asked for one; otherwise the
+  language they spoke most; English when nobody spoke or it is unclear.

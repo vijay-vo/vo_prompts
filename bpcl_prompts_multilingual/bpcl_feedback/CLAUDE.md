@@ -174,6 +174,9 @@ Every quoted line says "this meaning in the consumer's language, adding nothing"
 complaintReason and every tool parameter stay in English" made her treat preToolMessage as a parameter and
 send the callhangup closing line in English. LANGUAGE and LAST CHECK now say preToolMessage is her own voice,
 in the consumer's language, and only complaintSummary and complaintReason are English.
+pca.txt describes the same policy: Vaani speaks the consumer's language, a requested language holds, and both
+an English reply to an English speaker and a switch to a requested language are correct. pcaHindi.txt is not
+used and is not kept in step.
 
 ## Speaking values (2026-11-06)
 Numbers, addresses, PIN codes, district, state, names, dates and money follow the CRC's speaking pattern,
