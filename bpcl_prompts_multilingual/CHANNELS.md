@@ -2174,6 +2174,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-NOBOOK-01 · A delivery question with no refill on its way is answered by the booking agents, never switched — ivrs_commercial only (2026-12-04)
+
+| | |
+|---|---|
+| **Source** | User agreed (2026-12-04). With eligibleDeliveryAgent and notEligibleDeliveryAgent removed (COMM-BOOK-01), the platform sends a delivery question with no booking on record to bookingEligibleAgent or bookingNonEligibilityAgent. Both switched "delivery status" to routingAgent, which the gate sent straight back: a loop. |
+| **What** | Both booking agents: new block A DELIVERY QUESTION WHEN NO REFILL IS ON THE WAY IS YOURS, after YOUR OWN TOPIC IS NEVER SWITCHED, and named in the scope sentence. They answer from the record (on its way, last delivered on a date, or none on its way). With none on its way, bookingEligibleAgent says the active connection can book on the commercial IVRS, and bookingNonEligibilityAgent gives the reason from Step 2. While a refill is on its way they suggest no new booking, and say yes if asked. bookingEligibleAgent gets THE REFILL THAT NEVER CAME (ported from bookingNonEligibilityAgent: believe, register with "others", never the system date); bookingNonEligibilityAgent's rule also covers "booked but none on record". The Delivery switch line and the out-of-scope paragraph now cover only a problem with a delivered refill (the delivery person, the cylinder brought). vaaniQA B3a. |
+| **Not changed** | The delivery agents, routing, Default. |
+
 ### COMM-PRICE-02 · {{RSPperCyl}}: the price of one cylinder for this consumer, in paymentAgent only — ivrs_commercial only (2026-12-04)
 
 | | |
