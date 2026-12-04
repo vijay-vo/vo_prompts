@@ -91,6 +91,12 @@ commerciallpg.in are never given.
   No commercial booking limit is stated: whether a booking is allowed comes only from data and tool
   Results.
 
+- **Price (CHANNELS.md COMM-PRICE-02).** Only `paymentAgent` holds `{{RSPperCyl}}`: this consumer's current
+  price for one cylinder of the one size on their connection, set by BPCL officials, taxes and charges included.
+  It answers "what is the price of a cylinder" as "the current price of your one LPG cylinder is [RSPperCyl]";
+  "including taxes and charges" only when asked. "What do I pay at delivery" is the cash-memo amount payable in
+  handoffSummary, for the whole order. Never derive one from the other.
+
 ## `genericInfoComplaintAgent_v2.txt` — a test candidate, NOT deployed (2026-10-28)
 
 **`prompts/genericInfoComplaintAgent/genericInfoComplaintAgent.txt` stays deployed and unchanged.**
@@ -107,5 +113,6 @@ It adds no fact that is not in the deployed file. Deploy it only when the user s
 ## Platform changes needed
 
 - De-register `subsidyAgent` and `bpcl_get_subsidy_details` for this line.
+- Inject `{{RSPperCyl}}` into `paymentAgent` and `vaaniQA`.
 - Deploy `newConnectionAgent.txt` as `newConnectionAgent`.
 - The greeting and the identity line name the commercial line.

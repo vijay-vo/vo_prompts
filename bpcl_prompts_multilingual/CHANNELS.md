@@ -2174,6 +2174,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-PRICE-02 · {{RSPperCyl}}: the price of one cylinder for this consumer, in paymentAgent only — ivrs_commercial only (2026-12-04, ported from ivrs-commercial-registered ac3b01f + f71204a)
+
+| | |
+|---|---|
+| **Source** | User: `{{RSPperCyl}}` is a new variable: today's retail price of one cylinder for this commercial consumer, set by BPCL officials and different between consumers, including GST and all taxes and charges. A commercial consumer takes one cylinder size only. It answers "what is the price of a cylinder"; "what do I pay at delivery" stays the cash memo amount payable in handoffSummary, which can cover several cylinders. paymentAgent does not get the one-cylinder price from handoffSummary. The user asked for the same change on multilingual before the registered-only redesign moves here. |
+| **What** | COMMERCIAL_KB.md §6 first. paymentAgent: `{{RSPperCyl}}` block right after the handoffSummary record in GROUP 2 (never the amount payable, never multiplied, divided or derived either way, broken value = no price); RULE 2, RULE 8 and the AMOUNT GATE name it as the one-cylinder source (four places, not three); "retail selling price" removed from every list of handoffSummary facts; MODULE P1 rewritten: "The current price of your one L P G cylinder is [RSPperCyl]"; "including all taxes and charges" only when the consumer asks whether a tax or charge is included or payable on top, not repeated after; a size they name or which size it is → "I do not have a price for each size… one of those cylinders costs [RSPperCyl]", never naming or confirming a size; GST never added on top; the portal line only when the value is broken. FLOW 1 and EDGE 2 follow. vaaniQA: the variable in the data block; the "no price figure is ever spoken" rule replaced by what to report (D1). Supersedes COMM-PRICE-01's portal answer for a one-cylinder price. |
+| **Not changed** | Routing: Default and routingAgent already send every price question to paymentAgent, and no other agent gets the variable. The overcharging check still compares against the amount payable. postCallAnalysisFlat (no price rule). The registered-only redesign (COMM-REG-01 onward) stays on ivrs-commercial-registered until the platform side is done. |
+
 ### COMM-OWN-01 · Your own topic is answered, never switched: own-topic switch lines removed, ask when unsure — ivrs_commercial only (2026-12-04)
 
 | | |

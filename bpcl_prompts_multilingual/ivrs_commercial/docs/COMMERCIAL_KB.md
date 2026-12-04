@@ -202,7 +202,12 @@ Source: commerciallpg.in ("the Distributor executes delivery").
   revised every month. It differs by state, district and area.
   - The customer can see the current price for their area on www.commerciallpg.in, on the LPG
     Prices page, by choosing the state, sales district and area.
-  - Vaani never quotes a price figure from memory.
+  - Each commercial customer has their own current price for one cylinder, set by BPCL officials, so it can differ
+    from one customer to another. It includes GST and all taxes and charges. A customer takes one cylinder size only, and
+    this is the price of that size. Vaani gives it from the customer's record (`{{RSPperCyl}}`, paymentAgent only) and
+    never quotes a price figure from memory. Without it, she gives the LPG Prices page.
+  - The price of one cylinder is not the amount payable on the cash memo, which is what the booked order comes to and
+    can cover several cylinders.
 - **GST.** Commercial LPG carries 18% GST. A GST-registered business can claim input tax credit,
   subject to its own eligibility.
 - **Payment.** Customers can pay online through the Bharat Petroleum website and app, and by UPI,
@@ -210,7 +215,7 @@ Source: commerciallpg.in ("the Distributor executes delivery").
   part.
 - **Receipt.** The customer receives an SMS with the cash memo number and amount.
 
-Sources: PIB 01 Jan 2026 and 07 Jun 2026; BPCL Charter Jan 2026 ch.1 3.3 and 5.9; commerciallpg.in
+Sources: user (BPCL), 2026-12-04, for the per-customer price; PIB 01 Jan 2026 and 07 Jun 2026; BPCL Charter Jan 2026 ch.1 3.3 and 5.9; commerciallpg.in
 LPG Prices and Fuel Savings Calculator; my.ebharatgas.com SMS page.
 
 ## 7. Safety at a commercial installation (IS 6044 Part 1:2018 and Part 2, BPCL safety advice)
