@@ -16,8 +16,9 @@ is `pca/pca.txt`.
 There is no `BPCL_QUESTIONS.md` here (user decision).
 
 ## House rules (same as the other multilingual prompts)
-- **Instructions only, in English.** Spoken lines are FIXED ENGLISH LINES in quotes, said in the consumer's
-  language and script, meaning exactly, nothing added. Data goes in square-bracket slots. No Indian script,
+- **Instructions only, in English.** Spoken lines are English lines in quotes; each is a meaning she says in
+  her own sentence in the consumer's language and script ("say this meaning … adding nothing", never "say
+  exactly this"). Data goes in square-bracket slots. No Indian script,
   no sample data, no live-call stories.
 - **No digits in `Default.txt`.** Every number is written in words. The only exceptions are the variable
   names themselves and the exact complaint phrase "cylinder not delivered within 48 hours", which is a value
@@ -48,7 +49,7 @@ the consumer's own answer, and the agent never does date arithmetic.
 1. **Greeting split in two** (user, 2026-11-06). The platform's first message is static and carries only the
    greeting and her name: "Namaste, I am Vaani speaking from Bharat Petroleum." (table below). The prompt's
    first turn, after the consumer's first reply, is the fixed line "Am I speaking with [consumer name]?",
-   in the consumer's language (the greeting's language if the reply has none). The name stays out of the
+   in the consumer's language. The name stays out of the
    platform message, so the prompt's name cleaning (salutation dropped, whole words in script) applies.
 2. **Who answered:** consumer or any adult of the household → carry on. Child → ask for an elder. Wrong
    person → "This number is registered under the name [consumer name]." then close C (or carry on if they
@@ -158,6 +159,21 @@ SAME WAY). The campaign name is no longer a fixed Hindi name: the prompt writes 
 Free" and Vaani says its meaning in the consumer's language (Hindi: Defect Mila Toh Refill Free; English:
 Defect Found, Refill Free; others: own words, defect and refill as loanwords). Supersedes the 2026-11-18
 "fixed name, kept as it sounds" note above.
+
+## One short language block (FB-LANG-03, 2026-12-04)
+Ported COMM-LANG-03 and COMM-LANG-04 from ivrs_commercial. The platform gives the ASR `{{defaultLanguage}}` as
+its language hint, so the prompt keeps one short LANGUAGE — HIGHEST PRIORITY block (speak the consumer's
+language in its own script; a requested language holds until they ask for another; English only to an
+English speaker; quoted lines are meanings, translated, never transliterated) and a one-line LAST CHECK. The
+switch rules are gone: decided fresh every turn, own turns never decide it, one-word cues (athe, aamaa…),
+no-language words, mixed speech, every language switches the same way, English like any other, never ask
+which language, Latin letters. Do not re-add them. The 2026-11-06 and FB-LANG-01 notes above are history.
+LANGUAGE — DETAILS keeps FIXED LINES, FIXED NAMES, the campaign name, loanwords, register, brand, numbers.
+Every quoted line says "this meaning in the consumer's language, adding nothing".
+**preToolMessage is the one tool field the consumer hears** (TOOL-LANG-01, same day): "complaintSummary,
+complaintReason and every tool parameter stay in English" made her treat preToolMessage as a parameter and
+send the callhangup closing line in English. LANGUAGE and LAST CHECK now say preToolMessage is her own voice,
+in the consumer's language, and only complaintSummary and complaintReason are English.
 
 ## Speaking values (2026-11-06)
 Numbers, addresses, PIN codes, district, state, names, dates and money follow the CRC's speaking pattern,
