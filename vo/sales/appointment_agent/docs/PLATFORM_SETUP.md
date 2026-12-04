@@ -38,15 +38,16 @@ Contact,fname,lname,company,industry,email,timezone,defaultLanguage,priorContext
 
 ---
 
-## 2. Agent prompt variables (5)
+## 2. Agent prompt variables (4)
 
 | In the prompt | From | Example |
 |---|---|---|
 | `{{fname}}` | contact fname | Priya |
 | `{{company}}` | contact company | BrightLoans Financial Services Pvt Ltd |
 | `{{industry}}` | contact industry | lending |
-| `{{defaultLanguage}}` | contact defaultLanguage | English |
 | `{{priorContext}}` | contact priorContext | First call to them. Sales head at a lending company. |
+
+`defaultLanguage` (contact column) is not a prompt variable: the platform uses it for the first message's language and the ASR language hint.
 
 No date variables in the agent. `{{system.current_date}}` and `{{system.current_day_of_week}}` are the platform's
 own clock, which can be a different day from the prospect's (a call to New York at 1 AM IST Tuesday is still
