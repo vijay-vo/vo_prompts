@@ -2174,6 +2174,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-NC-01 · newConnectionAgent guides a registered customer to a new connection at another place or for another person — ivrs_commercial only (2026-12-04, branch ivrs-commercial-registered)
+
+| | |
+|---|---|
+| **Source** | User: every caller is registered, so newConnectionAgent guides an existing customer about a new commercial connection at another place they run, or for another person or business. Earlier-complaint-status and money-paid-for-a-new-supply cases are not expected here. The consumer knows their consumer number: she says only "enter your existing consumer number" and never reads one out. |
+| **What** | §1 says every caller is a registered customer and names the four cases (another place, another person or business, conversion or another company, a request already submitted); more cylinders, pack size, L O T or bulk at the same place is not its topic and is switched; one new-place question when unsure. §3: switchagent to routingAgent only, callhangup; YOU NEVER CALL bpcl_create_complaint, bpcl_complaint_status; the tool-blocker block goes. §18A deleted; an earlier complaint's status and money paid for a new supply that never came go to routingAgent (§18, §19). §6, §7, §8, §12, §16 to §20 and §23 reworded to match. The own-topic "A new commercial supply" line leaves its switch list (COMM-OWN-01). |
+| **Not changed** | §13 knowledge base, voice, number, emergency and closing rules. No consumer-number variable and no complaint tool added (both open with the user). |
+
 ### COMM-BOOK-01 · Only a connection that is not active stops a commercial booking; eligibleDeliveryAgent and notEligibleDeliveryAgent removed — ivrs_commercial only (2026-12-04, branch ivrs-commercial-registered)
 
 | | |
