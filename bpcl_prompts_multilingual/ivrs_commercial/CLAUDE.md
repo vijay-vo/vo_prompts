@@ -27,6 +27,10 @@ on the platform side, so the prompts carry no `{{defaultLanguage}}` and no stray
 only so Vaani can read it; she says its meaning in her own sentence in the consumer's language and script, in text and in
 preToolMessage alike. English goes only to a consumer speaking English. Prompts say "say this meaning", never "say exactly this".
 
+**preToolMessage is the one tool field she speaks (CHANNELS.md TOOL-LANG-01, 2026-12-04):** never write "every tool parameter
+stays in English" again: it put preToolMessage among the English parameters and the closing line went out in English. Name
+the English fields (handoffSummary and the other records the consumer never hears) and say preToolMessage is her own voice.
+
 Read [../CLAUDE.md](../CLAUDE.md) for the shared machinery and [`bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md)
 for the IVRS axes (no transfer, tool calling, complaint method). This file holds only what is
 specific to the commercial line.

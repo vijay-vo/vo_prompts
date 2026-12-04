@@ -2174,6 +2174,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### TOOL-LANG-01 · preToolMessage is the one tool field she speaks; only the records are English — ivrs_commercial, bpcl_feedback, VO appointment (2026-12-04)
+
+| | |
+|---|---|
+| **Source** | User: on live calls the callhangup preToolMessage sometimes carried the closing line in English to a consumer speaking another language. Every live ivrs_commercial prompt said "preToolMessage is spoken aloud, so it is in the consumer's language; handoffSummary and every other tool parameter stay in English": "every other" files preToolMessage among the parameters, and the parameters are English. bpcl_feedback said the same with complaintSummary and complaintReason. |
+| **What** | All 16 live ivrs_commercial prompts (incl. v2): ① the LANGUAGE — HIGHEST PRIORITY sentence becomes "preToolMessage is the one tool field the consumer hears: it is your own voice, so it is in the consumer's language exactly like your text, the closing line on callhangup included. handoffSummary and the other fields of a tool are records the consumer never hears, and only those are in English." ② LAST CHECK adds "the closing line on callhangup included" and "only handoffSummary and the other fields the consumer never hears are in English". bpcl_feedback Default.txt and the VO appointment default.txt get the same two sentences with their own record fields (complaintSummary, complaintReason; preferredDay, preferredTime, startTime, appointmentNotes), as part of FB-LANG-03 and APPT-LANG-01, which port COMM-LANG-03/04 there. |
+| **Not changed** | CALL ENDING (already says translated, never the English line copied). The field-specific "handoffSummary is always in English" lines. postCallAnalysisFlat, vaaniQA. Every other channel. |
+
 ### COMM-LANG-03 · One short language block: speak the consumer's language; a requested language holds; {{defaultLanguage}} and the stray-word rules removed — ivrs_commercial only (2026-12-03)
 
 | | |
