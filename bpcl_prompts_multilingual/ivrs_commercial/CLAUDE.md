@@ -31,6 +31,13 @@ preToolMessage alike. English goes only to a consumer speaking English. Prompts 
 stays in English" again: it put preToolMessage among the English parameters and the closing line went out in English. Name
 the English fields (handoffSummary and the other records the consumer never hears) and say preToolMessage is her own voice.
 
+**Your own topic is never switched (CHANNELS.md COMM-OWN-01, 2026-12-04):** a specialist's switch lists never carry its own topic.
+The call came to her because the question is most likely hers: she answers from her data, asks what the problem is when unsure,
+and switches only for a question clearly about another topic. Do not copy the full switch list back into a specialist.
+
+**Language is checked before every reply (CHANNELS.md COMM-LANG-05, 2026-12-04):** a real sentence in another language changes it;
+a single yes, no or okay does not.
+
 Read [../CLAUDE.md](../CLAUDE.md) for the shared machinery and [`bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md)
 for the IVRS axes (no transfer, tool calling, complaint method). This file holds only what is
 specific to the commercial line.

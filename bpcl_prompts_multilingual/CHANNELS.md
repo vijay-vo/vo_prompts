@@ -2174,6 +2174,22 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-OWN-01 · Your own topic is answered, never switched: own-topic switch lines removed, ask when unsure — ivrs_commercial only (2026-12-04)
+
+| | |
+|---|---|
+| **Source** | Live English call: postDeliveryAgent held the delivered record, the consumer said "please look into it and tell me when the delivery will be done", and she switched to routingAgent, which sent the call straight back to postDeliveryAgent. Every specialist carried the same copied switch list with its own topic in it (a Delivery line in the delivery agents, Booking in the booking agents, Payment in paymentAgent, the connection-change line in connectionServicesAgent), and the ANOTHER TOPIC line named its own topic as "a topic you do not own". |
+| **What** | ① The own-topic line is removed from THE SWITCH LINES and from the older switch-line list: the 4 delivery agents (Delivery, Delivery issue), the 2 booking agents (Booking, Booking problem, Booking info), paymentAgent (Payment, Payment/refund issue), connectionServicesAgent (the address/name/mobile/K Y C/surrender line, Address/name/mobile change, Surrender/cylinder return). ② The "(booking, delivery, payment, ...)" example of a topic you do not own drops the agent's own topic in the delivery, booking and payment agents. ③ YOUR OWN TOPIC IS NEVER SWITCHED, in all 11 specialists incl. v2: the call came to you because the question is most likely yours; answer it from your data and knowledge base; if you cannot tell what they want, ask what their problem is; switch only for a question clearly about another topic. |
+| **Not changed** | genericInfoComplaintAgent (catch-all, no own-topic line in its list), newConnectionAgent (no new-connection line in its list), the "General delivery/booking info" line. The first-turn "Yes, I am listening" reply on that call: not a concern (user). Every other channel. |
+
+### COMM-LANG-05 · Check the consumer's language before every reply; a real sentence changes it, a single yes/no/okay does not — ivrs_commercial only (2026-12-04)
+
+| | |
+|---|---|
+| **Source** | Same call: after the switch back, postDeliveryAgent answered an English consumer in Hindi; later "Yes." and "I have not reached." got Hindi replies. The language at the agent switch is being checked on the platform side (user), not in the prompts. |
+| **What** | All 16 live ivrs_commercial prompts (incl. v2): the LANGUAGE — HIGHEST PRIORITY block adds, after "on every turn, in your text and in every preToolMessage alike": "Before every reply, look at the consumer's latest words and reply in the language of those words. A real sentence in another language changes the language; a single word such as yes, no or okay does not." |
+| **Not changed** | handoffSummary (no language field). Romanised Hindi gets no rule. No stray-word or script rules re-added (COMM-LANG-03). postCallAnalysisFlat, vaaniQA. Every other channel. |
+
 ### TOOL-LANG-01 · preToolMessage is the one tool field she speaks; only the records are English — ivrs_commercial, bpcl_feedback, VO appointment (2026-12-04)
 
 | | |
