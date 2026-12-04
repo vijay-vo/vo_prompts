@@ -76,20 +76,42 @@ The same as the domestic IVRS line: **no human transfer, no phone number for any
 manager.** The escalation is a registered complaint. The regional Commercial Managers' numbers on
 commerciallpg.in are never given.
 
-## Topology (14 live agents + 2 post-call)
+## Topology (11 live agents + 2 post-call)
 
-`getConsumerDetails`, `Default`, `routingAgent`, `emergencyAgent`, `bookingEligibleAgent`,
-`bookingNonEligibilityAgent`, `activeDeliveryAgent`, `postDeliveryAgent`, `eligibleDeliveryAgent`,
-`notEligibleDeliveryAgent`, `paymentAgent`, `connectionServicesAgent`, `newConnectionAgent`,
-`genericInfoComplaintAgent`, `unregisteredComplaintAgent`; then `postCallAnalysisFlat` and `vaaniQA`.
+`Default`, `routingAgent`, `emergencyAgent`, `bookingEligibleAgent`, `bookingNonEligibilityAgent`,
+`activeDeliveryAgent`, `postDeliveryAgent`, `paymentAgent`, `connectionServicesAgent`,
+`newConnectionAgent`, `genericInfoComplaintAgent`; then `postCallAnalysisFlat` (what happened on the
+call) and `vaaniQA` (what Vaani did wrong), both on every Vaani call (COMM-PCA-01).
+Routing, the switch gate and the tools per agent are in [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md).
 
+**Every caller is registered (CHANNELS.md COMM-REG-01, 2026-12-04).** Press 9 is offered only to
+registered commercial customers calling from their registered number, and the inbound fetch loads
+their record. `getConsumerDetails`, `unregisteredComplaintAgent`, `eligibleDeliveryAgent` and
+`notEligibleDeliveryAgent` are deleted. Do not re-add number capture, a no-record path, the lookup
+tools or the unregistered complaint tool, and do not name them in any prompt, not even to forbid them.
+Default stays data-free: it classifies and switches.
+
+- **Booking (COMM-BOOK-01).** Commercial customers book on the commercial IVRS. No other booking
+  channel is named. Only a connection that is not active blocks a booking: Bharat Petroleum sets no
+  gap, quota or KYC rule for commercial customers, and an open order does not block. "Not eligible",
+  "next refill after N days" and KYC wording from the API are ignored and never spoken. Asked whether
+  they can book while a refill has not come, the answer is yes; no agent suggests it unasked.
+- **Delivery question with no booking (COMM-NOBOOK-01).** It reaches the booking agents, which answer
+  it from the record and never switch it (a switch would loop back to them).
+- **New place or person is a new connection (COMM-NEWPLACE-01).** Gas at another place, or a
+  connection for another person or business, goes to `newConnectionAgent`; more cylinders, pack size,
+  LOT or bulk at the same place goes to `connectionServicesAgent`; unsure → one question.
 - `newConnectionAgent` ([newConnectionAgent.txt](prompts/newConnectionAgent/newConnectionAgent.txt))
-  is the **new commercial supply** agent. It explains the commerciallpg.in request: the form,
-  documents, Request ID, ED Committee review, Sales Officer and distributor, SMS updates, tracking with
-  mobile and OTP, cancelling, and the status names. It never promises approval, a time or a date.
-- **Booking.** Commercial customers book on the commercial IVRS. No other booking channel is named.
-  No commercial booking limit is stated: whether a booking is allowed comes only from data and tool
-  Results.
+  guides a registered customer to a new commercial connection (COMM-NC-01). It explains the
+  commerciallpg.in request: the form, documents, Request ID, ED Committee review, Sales Officer and
+  distributor, SMS updates, tracking with mobile and OTP, cancelling, and the status names. It says
+  "enter your existing consumer number" and never reads one out. It holds no consumer-number variable
+  and no complaint tools. It never promises approval, a time or a date.
+- **Price (COMM-PRICE-02).** Only `paymentAgent` holds `{{RSPperCyl}}`: this consumer's current price
+  for one cylinder of the one size on their connection, set by BPCL officials, taxes and charges
+  included. It answers "what is the price of a cylinder" as "the current price of your one LPG cylinder
+  is [RSPperCyl]"; "including taxes and charges" only when asked. "What do I pay at delivery" is the
+  cash-memo amount payable in handoffSummary, for the whole order. Never derive one from the other.
 
 ## `genericInfoComplaintAgent_v2.txt` — a test candidate, NOT deployed (2026-10-28)
 
@@ -107,5 +129,9 @@ It adds no fact that is not in the deployed file. Deploy it only when the user s
 ## Platform changes needed
 
 - De-register `subsidyAgent` and `bpcl_get_subsidy_details` for this line.
+- De-register `getConsumerDetails`, `unregisteredComplaintAgent`, `eligibleDeliveryAgent` and
+  `notEligibleDeliveryAgent`. The gate sends a delivery question with no booking on record to
+  `bookingEligibleAgent` (active) or `bookingNonEligibilityAgent` (not active).
+- Inject `{{RSPperCyl}}` into `paymentAgent` and `vaaniQA`.
 - Deploy `newConnectionAgent.txt` as `newConnectionAgent`.
 - The greeting and the identity line name the commercial line.

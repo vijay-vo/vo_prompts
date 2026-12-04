@@ -1,98 +1,40 @@
-# BPCL Voice Agent Workflow
+# BPCL Commercial IVRS — Call Flow
+
+Current as of 2026-12-04. The design and its reasons are in [ORCHESTRATION.md](ORCHESTRATION.md);
+the diagram is [Flow.mmd](Flow.mmd).
 
 ---
 
 # High-Level Call Flow
 
+Every caller is a registered commercial customer calling from their registered number, so there is
+no verification step and no number capture.
+
 ```text
-                                        ┌────────────────────────────┐
-                                        │        Inbound Call        │
-                                        └─────────────┬──────────────┘
-                                                      │
-                                                      ▼
-                                  ┌─────────────────────────────────────┐
-                                  │ Inbound HTTP                        │
-                                  │ Fetch consumer data using caller    │
-                                  │ number                              │
-                                  └─────────────────┬───────────────────┘
-                                                    │
-                                                    ▼
-                                  ┌─────────────────────────────────────┐
-                                  │          defaultAgent               │
-                                  │ • Greet consumer                    │
-                                  │ • Understand intent                 │
-                                  └──────────────┬──────────────────────┘
-                                                 │
-        ┌────────────────────────────────────────┼────────────────────────────────────────┐
-        │                                        │                                        │
-        ▼                                        ▼                                        ▼
-┌─────────────────┐                  ┌─────────────────────┐                  ┌──────────────────────┐
-│ Emergency Query │                  │ New Connection      │                  │ All Other Queries    │
-└────────┬────────┘                  └─────────┬───────────┘                  └──────────┬───────────┘
-         │                                     │                                         │
-         ▼                                     ▼                                         ▼
-┌─────────────────┐                 ┌──────────────────────┐             ┌────────────────────────────────────────────┐
-│ emergencyAgent  │                 │ newConnectionAgent   │             │ Consumer Verification                      │
-└────────┬────────┘                 └──────────────────────┘             │                                            │
-         │                                                               │ {{RefillStatusReturnCode}} == 801          │
-         │                                                               │ AND                                        │
-         │                                                               │ {{RefillStatusReturnMsg}} ==               │
-         │                                                               │ "Consumer not found" ?                     │
-         │                                                               └───────────────┬────────────────────────────┘
-         │                                                                               │
-         │                                               ┌───────────────────────────────┴─────────────────────────────┐
-         │                                               │                                                             │
-         ▼                                               ▼                                                             ▼
-                                             No (Consumer Found)                                      Yes (Consumer Not Found)
-                                                   │                                                             │
-                                                   ▼                                                             ▼
-                                  ┌──────────────────────────────┐                        ┌─────────────────────────────┐
-                                  │       Intent Routing         │                        │    getConsumerDetails       │
-                                  └──────────────────────────────┘                        │ Capture Registered Mobile   │
-                                                                                          └──────────────┬──────────────┘
-                                                                                                         │
-                                                                                                         ▼
-                                                                                     ┌────────────────────────────────────┐
-                                                                                     │      bpcl_fetch_all_api            │
-                                                                                     └─────────────────┬──────────────────┘
-                                                                                                       │
-                                                                                                       ▼
-                                                                                             ┌──────────────────┐
-                                                                                             │ Result Success ? │
-                                                                                             └────────┬─────────┘
-                                                                                                      │
-                                      ┌───────────────────────────────────────────────────────────────┴───────────────────────┐
-                                      │                                                                                       │
-                                      ▼                                                                                       ▼
-                          Success (Data Found)                                                                       Failed (No Data)
-                                      │                                                                                                            │
-                                      ▼                                                                                                            ▼
-                           ┌────────────────────────┐                                                                      ┌────────────────────────────┐
-                           │    Intent Routing      │                                                                      │    Offer callTransfer      │
-                           └────────────────────────┘                                                                      └──────────────┬─────────────┘
-                                                                                                                          │
-                                                                                                                          ▼
-                                                                                                      ┌────────────────────────────────────┐
-                                                                                                      │ Consumer accepts AND               │
-                                                                                                      │ Transfer successful ?             │
-                                                                                                      └──────────────┬─────────────────────┘
-                                                                                                                     │
-                                                           ┌─────────────────────────────────────────────────────────┴────────────────────────────────────────────────┐
-                                                           │                                                                                                          │
-                                                           ▼                                                                                                          ▼
-                                              Yes (Transfer Successful)                                                                     No / Declined / Failed
-                                                           │                                                                                                          │
-                                                           ▼                                                                                                          ▼
-                                           ┌────────────────────────────┐                                                    ┌────────────────────────────────────────────┐
-                                           │      Senior Team       │                                                    ┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐
-                                                          │                                                                  │ Inform consumer:                                                                                   │
-                                                          ▼                                                                  │ Unable to help without consumer details. Please contact nearest Bharat Petroleum distributor.     │
-                                                 ┌────────────────┐                                                         └─────────────────────────────────────────────────────────────────────────────────────────────────────┘
-                                                 │ callhangup()   │                                                                            │
-                                                 └────────────────┘                                                                            ▼
-                                                                                                                                    ┌────────────────┐
-                                                                                                                                    │ callhangup()   │
-                                                                                                                                    └────────────────┘
+              ┌──────────────────────────────────────────┐
+              │ Commercial IVRS: consumer presses 9      │
+              └────────────────────┬─────────────────────┘
+                                   ▼
+              ┌──────────────────────────────────────────┐
+              │ Inbound HTTP                             │
+              │ Fetch consumer data using caller number  │
+              └────────────────────┬─────────────────────┘
+                                   ▼
+              ┌──────────────────────────────────────────┐
+              │ Default                                  │
+              │ • Greet consumer                         │
+              │ • Understand intent (no data)            │
+              └────────────────────┬─────────────────────┘
+                                   │
+        ┌──────────────────────────┼──────────────────────────┐
+        ▼                          ▼                          ▼
+┌─────────────────┐   ┌─────────────────────────┐   ┌──────────────────┐
+│ Emergency       │   │ New connection:         │   │ All other        │
+│                 │   │ another place, or       │   │ queries          │
+│                 │   │ another person/business │   │                  │
+└────────┬────────┘   └────────────┬────────────┘   └────────┬─────────┘
+         ▼                         ▼                         ▼
+   emergencyAgent          newConnectionAgent          Intent Routing
 ```
 
 ---
@@ -102,44 +44,33 @@
 ```
 Detected Intent
       │
-      ├──────────── Booking
-      ├──────────── Delivery
-      ├──────────── Payment
-      ├──────────── Connection Services
-      └──────────── Generic Information & Complaint
+      ├──── Booking
+      ├──── Delivery
+      ├──── Payment and price
+      ├──── Connection Services (changes at the place where they already get gas)
+      └──── Generic Information & Complaint
 ```
+
+Unsure whether a request is for the place they already have or a new place → one question:
+"Is this for the place where you already get gas, or for a new place?"
 
 ---
 
 # Booking Flow
 
+Only an inactive connection blocks a booking. No KYC rule, no booking gap, and an open order does
+not block.
+
 ```
 {{ConsumerDetailsConsumerStatusDesc}} == "Active" ?
-
         │
  ┌──────┴───────┐
- │              │
 No             Yes
  │              │
  ▼              ▼
-booking       {{gapToNextKyc}} <= 0 ?
-NonEligibility
-                  │
-           ┌──────┴───────┐
-           │              │
-          No             Yes
-           │              │
-           ▼              ▼
-      booking        {{gapToNextBooking}} <= 0 ?
- NonEligibility
-                          │
-                   ┌──────┴───────┐
-                   │              │
-                  No             Yes
-                   │              │
-                   ▼              ▼
-            booking            booking
-         NonEligibility      EligibleAgent
+bookingNon     bookingEligible
+Eligibility    Agent
+Agent
 ```
 
 ---
@@ -147,77 +78,42 @@ NonEligibility
 # Delivery Flow
 
 ```
-{{RefillStatusReturnMsg}} != "No refill found" ?
-
+Refill booking on record ?
         │
- ┌──────┴───────────┐
- │                  │
-Yes                No
- │                  │
- ▼                  ▼
-{{RefillStatusBookingClearDate}}      Use Refill History
->= Today ?                            {{RHReturnCode}}
-                                      {{RHReturnMsg}}
-
- │
- ┌─────────────┴─────────────┐
- │                           │
-Yes                         No
- │                           │
- ▼                           ▼
-activeDeliveryAgent     postDeliveryAgent
-
-
-(Refill History Path)
-
-{{ConsumerDetailsConsumerStatusDesc}} == "Active" ?
-
-        │
- ┌──────┴───────┐
- │              │
-No             Yes
- │              │
- ▼              ▼
-notEligible    {{gapToNextKyc}} <= 0 ?
-
-                   │
-            ┌──────┴───────┐
-            │              │
-           No             Yes
-            │              │
-            ▼              ▼
-     notEligible      {{gapToNextBooking}} <= 0 ?
-
-                             │
-                      ┌──────┴───────┐
-                      │              │
-                     No             Yes
-                      │              │
-                      ▼              ▼
-               notEligible     eligibleDeliveryAgent
+ ┌──────┴────────────────────┐
+Yes                          No (none, or cancelled)
+ │                            │
+ ▼                            ▼
+{{RefillStatusBookingClearDate}}     {{ConsumerDetailsConsumerStatusDesc}} == "Active" ?
+>= Today ?                                   │
+ │                                    ┌──────┴───────┐
+ ┌──────┴───────┐                    No             Yes
+Yes            No                     │              │
+ │              │                     ▼              ▼
+ ▼              ▼               bookingNon      bookingEligible
+active        post              Eligibility     Agent
+Delivery      Delivery          Agent
+Agent         Agent
 ```
+
+With no booking on record, the booking agents answer the delivery question themselves (no refill
+on its way, or the last one delivered on its date) and never switch it.
 
 ---
 
 # Payment Flow
 
 ```
-{{RefillStatusReturnMsg}} != "No refill found" ?
-
-        │
- ┌──────┴─────────┐
- │                │
-Yes              No
- │                │
- ▼                ▼
-Use              Use
-{{RefillStatusCashMemoAmount}}
-                 {{RHcashMemoAmount0}}
-
+Detected Intent (payment, refund, overcharge, price)
         │
         ▼
- paymentAgent
+  paymentAgent
+   • price of one cylinder ......... {{RSPperCyl}}
+   • amount payable for the order .. cash memo amount in handoffSummary
 ```
+
+The two are never derived from each other. Taxes and charges are included in `{{RSPperCyl}}`,
+and that is said only when the consumer asks.
 
 ---
 
@@ -232,13 +128,24 @@ connectionServicesAgent
 
 ---
 
+# New Connection Flow
+
+```
+Detected Intent (another place, another person or business, conversion, moving from another company)
+      │
+      ▼
+newConnectionAgent  (commerciallpg.in request; "enter your existing consumer number")
+```
+
+---
+
 # Generic Information & Complaint Flow
 
 ```
 Detected Intent
       │
       ▼
-genericInfoComplaintAgent
+genericInfoComplaintAgent  (always reads {{customerStatus}})
 ```
 
 ---
@@ -249,37 +156,33 @@ genericInfoComplaintAgent
 Current Agent
       │
       ▼
-Consumer asks another question?
+Consumer asks about another topic?
       │
  ┌────┴─────┐
- │          │
 No         Yes
  │          │
  ▼          ▼
-callhangup()   routingAgent
-                    │
-                    ▼
-             Detect new intent
-                    │
-                    ▼
-        Directly switch to the relevant senior agent
+close     routingAgent
+question       │
+ │             ▼
+ ▼        Detect new intent
+callhangup()   │
+               ▼
+        Switch gate → the relevant agent
 ```
+
+An agent's own topic is never switched; it is answered.
 
 ---
 
 # Runtime Variables
 
-## Consumer Verification
-
-- `{{RefillStatusReturnCode}}`
-- `{{RefillStatusReturnMsg}}`
-
 ## Consumer Details
 
 - `{{ConsumerDetailsConsumerStatusDesc}}`
-- `{{gapToNextKyc}}`
-- `{{gapToNextBooking}}`
-- `{{ConsumerDetailsDistributorType}}`
+- `{{ConsumerDetailsConsumerName}}`, `{{ConsumerDetailsConsumerNumber}}`, `{{ConsumerDetailsConsumerAddress}}`
+- `{{ConsumerDetailsDistributorName}}`, `{{ConsumerDetailsDistributorAddress}}`,
+  `{{ConsumerDetailsDistMobileNumber1}}`, `{{ConsumerDetailsDistMobileNumber2}}`
 
 ## Refill Status
 
@@ -287,31 +190,24 @@ callhangup()   routingAgent
 - `{{RefillStatusBookingClearDate}}`
 - `{{RefillStatusCashMemoAmount}}`
 
-## Refill History (Fallback)
+## Price (paymentAgent only)
 
-- `{{RHReturnCode}}`
-- `{{RHReturnMsg}}`
-- `{{RHorderDate0}}`
-- `{{RHdeliveryDate0}}`
-- `{{RHcashMemoAmount0}}`
+- `{{RSPperCyl}}`
 
----
+## Generic (genericInfoComplaintAgent only)
 
-# Data Source Priority
+- `{{customerStatus}}`
 
-| Feature | Primary Source | Fallback Source |
-|----------|---------------|-----------------|
-| Booking | Consumer Details | None |
-| Delivery | Refill Status | Refill History |
-| Payment | Refill Status | Refill History |
+The BPCL API may still return KYC and "next refill after N days" wording. Nothing on this line
+acts on it.
 
 ---
 
 # Call Completion
 
 ```
-Conversation Completed
-        │
-        ▼
-callhangup()
+Consumer's topic done → close question → closing line in callhangup's preToolMessage → callhangup()
 ```
+
+Post-call, on every Vaani call: `postCallAnalysisFlat` (what happened), then `vaaniQA` (what Vaani
+did wrong).

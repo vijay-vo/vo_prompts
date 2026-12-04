@@ -2174,6 +2174,14 @@ separately, and no size signal will ever reveal it.
 | **User decisions** | No routing change: a price question still goes from Default to paymentAgent. |
 | **Not changed** | A retail selling price that handoffSummary states outright. The L P G Prices page line when handoffSummary states no price. Default. Every other channel. |
 
+### COMM-DOCS-01 · ivrs_commercial docs brought up to the registered-only design — ivrs_commercial only (2026-12-04)
+
+| | |
+|---|---|
+| **Source** | User: after the prompt changes, update the documents. |
+| **What** | docs/ORCHESTRATION.md rewritten (it was the old domestic gate spec: registration check, getConsumerDetails recovery loop, KYC/25-45 gap, four delivery agents): 11 agents with their tools, every caller registered, booking by active status only, no-booking delivery to the booking agents, the place rule, RSPperCyl versus the amount payable, who may hang up. docs/FLOW.md and docs/Flow.mmd redrawn the same way (no verification branch, no transfer, no KYC/gap nodes, no refill-history fallback). COMMERCIAL_KB.md §4 states no gap, quota or KYC rule and only an inactive connection blocks. ivrs_commercial/CLAUDE.md: topology 11 + 2, the registered-only, booking, no-booking delivery, place, newConnectionAgent and price rules, and the platform changes. |
+| **Not changed** | Every prompt. The root CLAUDE.md (shared across channels). |
+
 ### COMM-NOBOOK-01 · A delivery question with no refill on its way is answered by the booking agents, never switched — ivrs_commercial only (2026-12-04)
 
 | | |

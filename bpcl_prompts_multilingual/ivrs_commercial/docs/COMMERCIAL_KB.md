@@ -185,8 +185,9 @@ BPCL distributor presentation (installation planning, site survey).
 
 - A commercial customer books refills on Bharat Petroleum's commercial IVRS, the line they called
   from.
-- No booking quota, limit or gap is published for commercial customers. Whether a booking can be
-  made comes only from the customer's own data and the tool Results, never from a rule in a prompt.
+- Bharat Petroleum sets no booking gap, no quota and no KYC rule for commercial customers, and an
+  order not yet delivered does not stop a new booking. Only a connection that is not active stops a
+  booking. (User, BPCL, 2026-12-04, COMM-BOOK-01.)
 
 ## 5. Delivery
 
