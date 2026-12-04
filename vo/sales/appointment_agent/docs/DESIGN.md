@@ -656,3 +656,15 @@ by the service). Decided by the user: prompt only, no service change.
 - Pre-output check: a booking tool after a Success never goes out.
 Not done (user's call): a service guard against duplicate bookings, and a time-of-day based offer when the startTime
 date is unusable.
+
+## 25. One short language block; preToolMessage is the one field she speaks (2026-12-04)
+Ported from ivrs_commercial (COMM-LANG-03/04, CHANNELS.md). The platform gives the ASR `{{defaultLanguage}}` as its
+language hint and plays the first message in it, so the prompt no longer names `{{defaultLanguage}}`, and drops "decided
+again every turn", "your own earlier turns never decide it", "Instruction Language: English" and the long LAST CHECK.
+- LANGUAGE — HIGHEST PRIORITY (line 6): speak the person's language in its own script, in text and preToolMessage; a
+  requested language holds until they ask for another; English only to an English speaker; every direction and fact is
+  a meaning, translated, never transliterated. Sections 14, 16 and 18 are history.
+- Live issue across agents: the closing line sometimes went out in English in preToolMessage, because preToolMessage
+  sat beside English-only parameters. Line 6 and LAST CHECK now say preToolMessage is her own voice, in the person's
+  language, the goodbye included; only preferredDay, preferredTime, startTime and appointmentNotes are English.
+- `{{defaultLanguage}}` stays a contact column for the platform (first message, ASR hint), not a prompt variable.

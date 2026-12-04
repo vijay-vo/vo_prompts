@@ -16,7 +16,7 @@ service/server.mjs and service/slots.mjs (booking service). Field names below mu
 | industry | no | lending | agent `{{industry}}` |
 | email | yes | priya@brightloans.com | /bookAppointment (the invite goes here); PCA. Never read out on the call |
 | timezone | yes | Asia/Kolkata | added by the platform to /getAvailableSlots and /bookAppointment |
-| defaultLanguage | yes | English | agent `{{defaultLanguage}}`: the language the call opens in |
+| defaultLanguage | yes | English | platform only: the first message's language and the ASR language hint; the prompt does not use it |
 | priorContext | yes | First call to them. Sales head at a lending company. | agent `{{priorContext}}`; PCA |
 
 Rules:
@@ -272,7 +272,7 @@ wrongNumber: no message; the journey ends.
 
 1. Upload columns: Contact, fname, lname, company, industry, email, timezone, defaultLanguage, priorContext.
    Not Available where unknown; valid timezone and email.
-2. Agent variables: fname, company, industry, defaultLanguage, priorContext. Nothing else.
+2. Agent variables: fname, company, industry, priorContext. Nothing else. defaultLanguage is set on the platform as the first message's language and the ASR language hint.
 3. getAvailableSlots: timezone added by the platform; preferredDay and preferredTime from the model.
 4. bookAppointment: startTime and appointmentNotes from the model; email, timezone, fname, lname, company added by the platform.
 5. Save bookAppointment's `prospectTime`, `salesTime` and `meetLink` as call variables `bookedTime`, `salesTime` and `meetLink`.
