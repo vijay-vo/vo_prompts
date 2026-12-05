@@ -66,12 +66,16 @@ Responses:
   (for example Google Cloud Run in the same project): only the URL changes.
 
 ## Email campaigns (campaign.mjs)
-Fully local, no server. Each lead group has its own folder under `../campaign/` (for example `bharat_leads/`) with
-`campaign.json`, the email (`email.html`, `email.txt`, logo) and the sheet (CSV, git-ignored). The links in the mail go
+Fully local, no server. Each lead group has its own folder under `../campaign/` (for example `bharat_leads/`), and each
+send has a folder inside it named after its sheet and the send date (for example `bharat_leads/sheet1_2026-12-01/`) with
+`campaign.json`, the email (`email.html`, `email.txt`) and the sheet (CSV, git-ignored). `"name"` in `campaign.json` is
+the folder name; a new send needs a new name, because nobody gets the same campaign twice. Two sends can share one email
+(paths in `campaign.json` may point to `../another_folder/`); the logo sits in the lead group folder. The links in the mail go
 straight to their pages, so the mails work with the laptop off. Campaign mails **carry no `X-VoiceOwl-Agent` header**,
 so Ruchika AI never answers replies to them.
 
-The sheet needs **First Name** and **Email** columns. The script fills **Sent Status** (Yes once the mail went out) and
+The sheet needs **First Name** and **Email** (or **Mail id**) columns. Any other column fills the template by its
+heading, for example `{{Company First Name}}`; a blank cell stops the send before the first mail. The script fills **Sent Status** (Yes once the mail went out) and
 **Booked Status** (Yes for people who booked, blank for the rest). Don't edit the sheet while a send runs.
 
 **Sign-in:** the campaign sends from, and checks the calendar of, the account in `campaign.json` `"from"`
@@ -79,11 +83,11 @@ The sheet needs **First Name** and **Email** columns. The script fills **Sent St
 as that account, and put the printed `CAMPAIGN_GOOGLE_REFRESH_TOKEN=...` line in `.env`. The send refuses to start if
 the signed-in address is not the `"from"` address.
 
-1. `node campaign.mjs preview ../campaign/bharat_leads/campaign.json`, then open the preview.html it names.
-2. `node campaign.mjs test ../campaign/bharat_leads/campaign.json --to you@voiceowl.ai --first Vijay` (not counted).
-3. `node campaign.mjs send ../campaign/bharat_leads/campaign.json` shows the plan; add `--yes` to send. `--max` (400)
+1. `node campaign.mjs preview ../campaign/bharat_leads/<send folder>/campaign.json`, then open the preview.html it names.
+2. `node campaign.mjs test ../campaign/bharat_leads/<send folder>/campaign.json --to you@voiceowl.ai --first Vijay` (not counted).
+3. `node campaign.mjs send ../campaign/bharat_leads/<send folder>/campaign.json` shows the plan; add `--yes` to send. `--max` (400)
    and `--delay` (45 s: a random gap of 30-60 s) set the pace; every mail prints one line (count, name, address). Stopping and running it again carries on; nobody gets it twice.
-4. Any time later: `node campaign.mjs booked ../campaign/bharat_leads/campaign.json` lists who booked (a meeting on the
+4. Any time later: `node campaign.mjs booked ../campaign/bharat_leads/<send folder>/campaign.json` lists who booked (a meeting on the
    sender's calendar, made after their mail, with their address as a guest) and fills Booked Status in the sheet.
    Someone who books with a different address is missed.
 

@@ -37,7 +37,7 @@ export function loadConfig(file) {
 
 // ---------- the sheet ----------
 const norm = (h) => String(h).trim().toLowerCase().replace(/[\s_-]+/g, '');
-const EMAIL_COLS = ['email', 'emailaddress', 'workemail', 'recipientemail'], FIRST_COLS = ['firstname', 'fname', 'first'];
+const EMAIL_COLS = ['email', 'emailaddress', 'workemail', 'recipientemail', 'mailid'], FIRST_COLS = ['firstname', 'fname', 'first'];
 const SENT_COL = 'Sent Status', BOOKED_COL = 'Booked Status';
 const isYes = (v) => /^(yes|sent|booked)$/i.test(String(v ?? '').trim());
 export function readSheet(text) {

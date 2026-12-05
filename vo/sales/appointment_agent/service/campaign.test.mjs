@@ -9,8 +9,8 @@ import { loadConfig, parseCsv, markSheet, niceName, render, campaignMime, sendOn
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'camp-'));
 const env = { GOOGLE_MOCK: '1', CAMPAIGN_DATA_DIR: dir };
 const google = makeGoogle(env);
-const cfg = loadConfig('../campaign/bharat_leads/campaign.json');
-assert.ok(cfg.list.endsWith('bharat_leads/Database Companies Sales Mail - Sheet1.csv'), 'the list comes from the config');
+const cfg = loadConfig('../campaign/bharat_leads/sheet1_2026-12-01/campaign.json');
+assert.ok(cfg.list.endsWith('bharat_leads/sheet1_2026-12-01/Database Companies Sales Mail - Sheet1.csv'), 'the list comes from the config');
 
 // list: only email and first name, names tidied
 const rows = parseCsv('First Name,Last Name,Email,Title\n"JANE",Doe,Jane@Acme.com,VP\nmary-ann,X,mary@x.com,CEO\n,Y,noname@x.com,\n');

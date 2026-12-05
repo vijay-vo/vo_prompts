@@ -1,12 +1,12 @@
 {
-  "name": "bharat_leads",
+  "name": "sheet1_2026-12-01",
   "from": "ruchika@voiceowl.ai",
   "list": "Database Companies Sales Mail - Sheet1.csv",
   "subject": "{{First Name}}, we're giving away 500,000 free AI calling minutes",
   "html": "email.html",
   "text": "email.txt",
   "inlineImages": {
-    "voiceowl-logo": "voiceowl-logo.png"
+    "voiceowl-logo": "../voiceowl-logo.png"
   },
   "values": {}
 }

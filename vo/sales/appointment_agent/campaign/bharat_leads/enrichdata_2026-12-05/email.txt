@@ -1,0 +1,29 @@
+Hi {{First Name}},
+
+While your team is still selling last year’s data and losing customers at renewal, your competitors’ AI agents are calling hundreds of contacts at once and verifying and updating records within minutes.
+
+Gartner report shows B2B contact data decays about 25% a year. That means roughly 1 in 4 records in the {{Company First Name}} database could go stale this year.
+
+VoiceOwl’s AI voice agents call your contacts at scale. In a natural conversation, they confirm:
+
+✓ Name
+✓ Job title
+✓ Company
+✓ Phone number
+✓ Email address
+✓ Anything else your buyers filter on
+
+...and they write the updates straight back into your database.
+
+Fresher data | Fewer refund requests | Buyers who renew
+
+Could we set up a quick 15-minute call to walk you through how it works? Or if it’s easier, please point me to the right person on your team and I’ll take it from there.
+
+Book a 15-min call: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+
+Ruchika
+COO, VoiceOwl
+voiceowl.ai | LinkedIn: https://www.linkedin.com/company/voiceowlai
+
+---
+Not relevant? Reply "no thanks" and I won't email again.

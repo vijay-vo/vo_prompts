@@ -1,0 +1,12 @@
+{
+  "name": "enrichdata_2026-12-05",
+  "from": "ruchika@voiceowl.ai",
+  "list": "enrichdata.csv",
+  "subject": "{{SUBJECT TO COME}}",
+  "html": "email.html",
+  "text": "email.txt",
+  "inlineImages": {
+    "voiceowl-logo": "../voiceowl-logo.png"
+  },
+  "values": {}
+}

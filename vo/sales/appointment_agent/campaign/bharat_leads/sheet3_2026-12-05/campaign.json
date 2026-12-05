@@ -1,0 +1,12 @@
+{
+  "name": "sheet3_2026-12-05",
+  "from": "ruchika@voiceowl.ai",
+  "list": "Database Companies Sales Mail - Database Companies Sales Mail 3 (New).csv",
+  "subject": "{{SUBJECT TO COME}}",
+  "html": "../enrichdata_2026-12-05/email.html",
+  "text": "../enrichdata_2026-12-05/email.txt",
+  "inlineImages": {
+    "voiceowl-logo": "../voiceowl-logo.png"
+  },
+  "values": {}
+}
