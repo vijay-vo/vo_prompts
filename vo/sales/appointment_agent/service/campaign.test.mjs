@@ -17,7 +17,12 @@ const rows = parseCsv('First Name,Last Name,Email,Title\n"JANE",Doe,Jane@Acme.co
 assert.deepEqual(rows.map(({ email, firstName }) => ({ email, firstName })), [{ email: 'jane@acme.com', firstName: 'Jane' }, { email: 'mary@x.com', firstName: 'Mary-Ann' }, { email: 'noname@x.com', firstName: '' }]);
 assert.equal(niceName('McDonald'), 'McDonald');
 assert.deepEqual(parseCsv('First Name,Email,Sent Status,Booked Status\r\nAnn,ann@x.io,,\r\nBo,bo@x.io,Yes,\r\n'),
-  [{ email: 'ann@x.io', firstName: 'Ann', sent: false }, { email: 'bo@x.io', firstName: 'Bo', sent: true }], 'the leads sheet; Sent Status Yes is skipped');
+  [{ email: 'ann@x.io', firstName: 'Ann', sent: false, cols: { 'First Name': 'Ann', Email: 'ann@x.io', 'Sent Status': '', 'Booked Status': '' } },
+   { email: 'bo@x.io', firstName: 'Bo', sent: true, cols: { 'First Name': 'Bo', Email: 'bo@x.io', 'Sent Status': 'Yes', 'Booked Status': '' } }], 'the leads sheet; Sent Status Yes is skipped');
+// any sheet column fills the template by its header; a blank one stops the send
+const [acme, blank] = parseCsv('First Name,Email,Company\nAnn,ann@x.io,Acme\nBo,bo@x.io,\n');
+assert.equal(render({ subject: 'Hi', html: '<p>{{Company}}</p>', text: 'Hi {{First Name}}, {{Company}}' }, acme).text, 'Hi Ann, Acme');
+assert.throws(() => render({ subject: 'Hi', html: '{{Company}}', text: '' }, blank), /no value for \{\{Company\}\}/);
 
 // the sheet: Sent Status and Booked Status written by email, other columns and line endings kept, columns added if missing
 const sheet = path.join(os.tmpdir(), `sheet-${process.pid}.csv`);

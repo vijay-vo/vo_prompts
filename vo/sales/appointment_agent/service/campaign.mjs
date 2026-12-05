@@ -10,7 +10,8 @@
 //   node campaign.mjs booked  <config>                          who on the list booked, from the calendar
 // <config> is a campaign folder's campaign.json; its "list" is the sheet (CSV) in that folder.
 // The sheet needs First Name and Email columns. The script fills two more: Sent Status ("Yes" once the mail went out)
-// and Booked Status ("Yes" for people who booked, blank for the rest). Other columns are left as they are.
+// and Booked Status ("Yes" for people who booked, blank for the rest). Other columns are left as they are, and the
+// template can use any of them by its header, e.g. {{Company}}.
 // Send times are also kept in campaign_data/ (git-ignored: it holds addresses).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,11 +57,13 @@ export function readSheet(text) {
   return { head, body, col, nl: /\r\n/.test(text) ? '\r\n' : '\n' };
 }
 export function parseCsv(text) {
-  const { body, col } = readSheet(text);
+  const { head, body, col } = readSheet(text);
   const e = col(EMAIL_COLS), f = col(FIRST_COLS), sent = col([norm(SENT_COL)]);
   if (e < 0) throw new Error('the sheet needs an Email column');
   if (f < 0) throw new Error('the sheet needs a First Name column');
-  return body.map(r => ({ email: (r[e] || '').trim().toLowerCase(), firstName: niceName(r[f]), sent: sent >= 0 && isYes(r[sent]) }));
+  // Every column of the row, by its header, so the template can use any of them, e.g. {{Company}}.
+  const cols = (r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] || '').trim()]).filter(([h]) => h));
+  return body.map(r => ({ email: (r[e] || '').trim().toLowerCase(), firstName: niceName(r[f]), sent: sent >= 0 && isYes(r[sent]), cols: cols(r) }));
 }
 // Write values into the sheet by email: updates is a Map email -> { 'Sent Status': 'Yes', ... }. Missing columns are
 // added at the end; everything else stays as it was. Written to a temp file first, so a crash never leaves half a sheet.
@@ -95,13 +98,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const stripNotes = (html) => html.replace(/<!--(?!\[if|<!\[endif|>)[\s\S]*?-->\s*/g, '');
 const fill = (t, vals, enc = (s) => s) => t.replace(/\{\{([^}]+)\}\}/g, (m, k) => {
   const v = vals[k.trim()];
-  if (v === undefined || v === '') throw new Error(`no value for {{${k.trim()}}}: set it in the config "values"`);
+  if (v === undefined || v === '') throw new Error(`no value for {{${k.trim()}}}: fill that column in the sheet, or set it in the config "values"`);
   return enc(v);
 });
 
-export function render(cfg, { email, firstName }) {
+export function render(cfg, { email, firstName, cols = {} }) {
+  // Any sheet column works by its header, e.g. {{Company}}; a blank cell stops the send before the first mail.
   // The first name works as {{First Name}} or {{fname}}.
-  const vals = { ...(cfg.values || {}), 'First Name': firstName, fname: firstName };
+  const vals = { ...(cfg.values || {}), ...cols, 'First Name': firstName, fname: firstName };
   let { html, text, subject } = cfg;
   html = stripNotes(html);
   if (!firstName) { // no name: "Hi there," and the subject without the name
