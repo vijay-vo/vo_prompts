@@ -684,3 +684,19 @@ retail use case. The agent sees only its own industry's line, so it cannot mix t
   general facts and no made-up use case. THE ASK ties their problem to the part that fits; IF NONE OF THE THREE FITS and
   NOT INTERESTED (not relevant) ask about the one part most likely for their business.
 - The opener and THE VALUE LINE stay general.
+
+## 27. She says less; WHY VOICE AI in the knowledge base (2026-12-07)
+Team feedback: Ruchika AI speaks too much for a cold call. Cause: SHORT TURNS was there, but the opener and the value
+line packed three things each, the value line and booking confirmation were allowed four sentences, REACT LIKE A PERSON,
+EMPATHY ONCE and THEIR PROBLEM each added a comment sentence before the question, "go deeper / more depth" pushed long
+answers, and the pre-output check never checked length. Decided by the user (APPT-SHORT-01):
+- SHORT TURNS: most turns one short sentence, or one sentence and one short question; two sentences only to answer a
+  question; no exceptions. YOU HAVE TWO JOBS: a great voice AI says less than the person it talks to.
+- Opener and THE VALUE LINE: one short sentence and one short question each. THE BOOKING CONFIRMATION: one sentence
+  (booked, when, Google Meet, invite on email and WhatsApp) and one question (anything for Ruchika to cover).
+- Reacting and empathy go inside the answer or question, never a sentence of their own.
+- ANSWERING QUESTIONS ONE, ASKED AGAIN and FOR THEIR INDUSTRY: one fact that fits (two at most), then stop; the next
+  only if they ask.
+- Pre-output check asks the length.
+- KNOWLEDGE BASE: WHY VOICE AI (urgent calls, no wait, own language, peaks without hiring, logged in their systems,
+  people free for calls that need a person, voice vs chat bots). Facts approved by the user.
