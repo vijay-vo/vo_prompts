@@ -2,11 +2,11 @@ Hi {{First Name}},
 
 While your team is still selling last year’s data and losing customers at renewal, your competitors’ AI agents are calling hundreds of contacts at once and verifying and updating records within minutes.
 
-The math isn’t kind: B2B contact data decays about 25% a year (Gartner). That’s roughly 1 in 4 records in the {{Company First Name}} database going stale before next December, and your buyers notice at renewal.
+Gartner report shows B2B contact data decays about 25% a year. That means roughly 1 in 4 records in the {{Company First Name}} database could go stale this year.
 
-So before the year ends, we’re giving 500K free AI calling minutes to a few data teams, and I’d love {{Company First Name}} to be one of them.
+>> So before the year ends, we’re giving 500K FREE AI CALLING MINUTES to a few data teams, and I’d love {{Company First Name}} to be one of them.
 
-Our AI voice agents call every number, get past IVRs, front desks and voicemail, and in a natural conversation confirm:
+VoiceOwl’s AI voice agents call every contact at scale, get past IVRs, front desks and voicemail, and in a natural conversation confirm:
 
 ✓ Name
 ✓ Job title
