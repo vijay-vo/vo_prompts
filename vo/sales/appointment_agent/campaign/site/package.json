@@ -4,13 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --local --persist-to .wrangler/state",
-    "dev:stats": "wrangler dev --local --config stats/wrangler.toml --port 8788 --persist-to .wrangler/state",
-    "db:create": "wrangler d1 create voiceowl-campaign --update-config",
+    "db:create": "wrangler d1 create voiceowl-campaign",
     "db:local": "wrangler d1 execute voiceowl-campaign --local --persist-to .wrangler/state --file schema.sql",
     "db:remote": "wrangler d1 execute voiceowl-campaign --remote --file schema.sql",
-    "secret:stats": "wrangler secret put STATS_TOKEN --config stats/wrangler.toml",
-    "deploy": "wrangler deploy",
-    "deploy:stats": "wrangler deploy --config stats/wrangler.toml"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.171.1"

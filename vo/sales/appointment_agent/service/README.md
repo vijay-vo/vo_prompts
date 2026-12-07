@@ -93,10 +93,10 @@ the signed-in address is not the `"from"` address.
 
 Send times are also kept in `campaign_data/` (git-ignored, it holds addresses). Tests: `node campaign.test.mjs`.
 
-**Tracking (optional).** With `"track": {"base": "https://<campaign site>", "statsBase": "https://<stats Worker>", "openPixel": true}`
-in `campaign.json`, the links go through the campaign site (`../campaign/site`, two Cloudflare Workers; setup in its README): opens, clicks, the video
-page, how far the video was watched and unsubscribes are counted by an opaque code per person (the sheet's `Code`
-column; no address leaves the laptop). `node campaign.mjs stats <config>` reads the private stats Worker (`statsBase`;
-`base` if not given) and joins the counts back to the sheet. It needs `CAMPAIGN_STATS_TOKEN` in `.env`, and, once Cloudflare
-Access is on for the stats Worker, an Access service token as `CAMPAIGN_ACCESS_CLIENT_ID` and `CAMPAIGN_ACCESS_CLIENT_SECRET`.
+**Tracking (optional).** With `"track": {"base": "https://<campaign site>", "openPixel": true}` in `campaign.json`, the
+links go through the campaign site (`../campaign/site`, a Cloudflare Worker; setup in its README): opens, clicks, the
+video page, how far the video was watched and unsubscribes are counted by an opaque code per person (the sheet's `Code`
+column; no address leaves the laptop). `node campaign.mjs stats <config>` reads the counts straight from the D1
+database with this laptop's `wrangler login` (there is no stats web address, so only the Cloudflare account owner can
+see them) and joins them back to the sheet.
 Without `"track"`, nothing changes.

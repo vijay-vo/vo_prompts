@@ -1,6 +1,6 @@
 // Email campaign: send one HTML template to a CSV list through the Gmail API, then find out from the calendar who on
 // the list booked a call. Without "track" in campaign.json no server is needed: the links go straight to their pages.
-// With "track": {"base": "https://<campaign site>", "statsBase": "https://<stats Worker>", "openPixel": true} the links go through the campaign site
+// With "track": {"base": "https://<campaign site>", "openPixel": true} the links go through the campaign site
 // (../campaign/site, a Cloudflare Worker) so opens, clicks, video plays and unsubscribes are counted, by an opaque
 // code per recipient (the sheet's Code column); no address ever leaves the laptop.
 // Campaign mails are built here, not by mimeMessage, and carry no X-VoiceOwl-Agent header, so Ruchika AI never
@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -37,7 +38,7 @@ export function loadConfig(file) {
   const cfg = JSON.parse(fs.readFileSync(file, 'utf8')), dir = path.dirname(path.resolve(file));
   if (!NAME_RE.test(cfg.name || '')) throw new Error('config "name" must be lowercase letters, digits, _ or -');
   if (cfg.track) {
-    // base: the public site (links, pixel, unsubscribe). statsBase: the private stats Worker; base if not given.
+    // base: the public site (links, pixel, unsubscribe). The counts are read from the database, not from a web address.
     const site = (v, key) => {
       const u = String(v || '').replace(/\/+$/, '');
       if (!/^https:\/\/[a-z0-9.-]+$/i.test(u) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u))
@@ -45,7 +46,7 @@ export function loadConfig(file) {
       return u;
     };
     const base = site(cfg.track.base, 'base');
-    cfg.track = { ...cfg.track, base, statsBase: cfg.track.statsBase ? site(cfg.track.statsBase, 'statsBase') : base };
+    cfg.track = { ...cfg.track, base };
   }
   return { ...cfg, list: cfg.list ? path.resolve(dir, cfg.list) : '', html: fs.readFileSync(path.resolve(dir, cfg.html), 'utf8'), text: fs.readFileSync(path.resolve(dir, cfg.text), 'utf8'),
     images: Object.entries(cfg.inlineImages || {}).map(([cid, f]) => ({ cid, file: path.basename(f), data: fs.readFileSync(path.resolve(dir, f)) })) };
@@ -228,17 +229,31 @@ export function joinStats(rows, data, campaign) {
       booked_click: !!s.book_clicks, watched: s.watched_pct ? `${s.watched_pct}%` : (s.plays ? 'started' : ''), unsubscribed: !!s.unsubscribed, last_seen: s.last_seen || '' };
   });
 }
-// The stats Worker sits behind Cloudflare Access, so a script needs an Access service token
-// (CAMPAIGN_ACCESS_CLIENT_ID / _SECRET in .env). A named User-Agent, because workers.dev's Browser Integrity Check
-// turns away default script user agents.
-export async function fetchStats(cfg, token, fetchFn = fetch, access = {}) {
-  if (!token) throw new Error('no CAMPAIGN_STATS_TOKEN in .env: the STATS_TOKEN set on the stats Worker');
-  const headers = { authorization: `Bearer ${token}`, 'user-agent': 'voiceowl-campaign-cli/1.0' };
-  if (access.id && access.secret) Object.assign(headers, { 'cf-access-client-id': access.id, 'cf-access-client-secret': access.secret });
-  const res = await fetchFn(`${cfg.track.statsBase || cfg.track.base}/stats?k=${cfg.name}`, { headers, redirect: 'manual' });
-  if (res.status >= 300 && res.status < 400) throw new Error('stats Worker: sent to the Cloudflare Access login: set CAMPAIGN_ACCESS_CLIENT_ID and CAMPAIGN_ACCESS_CLIENT_SECRET in .env (an Access service token)');
-  if (!res.ok) throw new Error(`stats Worker: HTTP ${res.status}`);
-  return res.json();
+// The counts are read straight from the campaign database (Cloudflare D1) with this laptop's `wrangler login`: there is
+// no stats web address, so only someone signed in to the Cloudflare account can see them (also in the dashboard:
+// Storage & Databases > D1 > voiceowl-campaign). Mail scanner and prefetch hits (bot = 1) are not counted.
+export const SITE_DIR = path.join(HERE, '../campaign/site');
+export function statsSql(campaign) {
+  if (!/^[a-z0-9_-]{1,64}$/.test(campaign)) throw new Error(`campaign name "${campaign}": only a-z, 0-9, - and _`);
+  return `SELECT campaign, code,
+    SUM(type = 'open' AND bot = 0) AS opens, SUM(type = 'visit' AND bot = 0) AS visits,
+    SUM(type = 'click' AND bot = 0) AS clicks, SUM(type = 'click' AND bot = 0 AND detail = 'video') AS video_clicks,
+    SUM(type = 'click' AND bot = 0 AND detail LIKE 'book%') AS book_clicks, SUM(type = 'play' AND bot = 0) AS plays,
+    MAX(CASE WHEN type = 'progress' AND bot = 0 THEN CAST(detail AS INTEGER) ELSE 0 END) AS watched_pct,
+    MAX(type = 'unsubscribe') AS unsubscribed, SUM(bot) AS bot_hits,
+    MIN(CASE WHEN bot = 0 THEN ts END) AS first_seen, MAX(CASE WHEN bot = 0 THEN ts END) AS last_seen
+    FROM events WHERE campaign = '${campaign}' GROUP BY campaign, code`;
+}
+// run(args) runs wrangler and returns its stdout. Wrangler needs Node 22+, so it runs under npx node@22.
+const runWrangler = (args) => execFileSync('npx', ['-y', 'node@22', path.join(SITE_DIR, 'node_modules/wrangler/bin/wrangler.js'), ...args],
+  { cwd: SITE_DIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20 });
+export async function readStats(cfg, run = runWrangler) {
+  let out;
+  try { out = run(['d1', 'execute', 'voiceowl-campaign', '--remote', '--json', '--command', statsSql(cfg.name)]); }
+  catch (e) { throw new Error(`could not read the campaign database: ${String(e.stderr || e.message).trim().split('\n').slice(-3).join(' ')}. Signed in? cd campaign/site && npx wrangler login`); }
+  const res = JSON.parse(out);
+  if (!Array.isArray(res) || !res[0]?.success) throw new Error('the campaign database did not answer');
+  return { codes: res[0].results };
 }
 
 // ---------- commands ----------
@@ -274,7 +289,7 @@ async function main() {
   }
   if (cmd === 'stats') {
     if (!cfg.track) throw new Error('this campaign is not tracked: no "track" in its campaign.json');
-    const data = await fetchStats(cfg, env.CAMPAIGN_STATS_TOKEN, fetch, { id: env.CAMPAIGN_ACCESS_CLIENT_ID, secret: env.CAMPAIGN_ACCESS_CLIENT_SECRET });
+    const data = await readStats(cfg);
     const people = joinStats(cfg.list ? parseCsv(fs.readFileSync(cfg.list, 'utf8')) : [], data, cfg.name);
     const n = (k) => people.filter(p => p[k]).length;
     console.log(`${cfg.name}: ${people.length} people with a code. Opened ${n('opened')}, clicked ${n('clicked')}, opened the video page ${n('video')}, watched ${n('watched')}, clicked Book ${n('booked_click')}, unsubscribed ${n('unsubscribed')}.`);

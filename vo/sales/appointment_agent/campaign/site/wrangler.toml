@@ -1,5 +1,5 @@
 # VoiceOwl campaign site, the PUBLIC Worker: the year-end landing page with the video, and tracking for the campaign
-# mails. No stats here: they are in the private Worker in stats/. Steps to create and deploy both are in README.md.
+# mails. No stats route: campaign.mjs stats reads the D1 database directly (README.md).
 # Its address: https://yearend.<subdomain>.workers.dev
 name = "yearend"
 main = "src/index.js"
@@ -13,6 +13,5 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "voiceowl-campaign"
-# `npx wrangler d1 create voiceowl-campaign --update-config` fills this in (or paste the id it prints); then copy
-# the same id into stats/wrangler.toml. Local runs (wrangler dev) work without it.
+# The id printed by `npx wrangler d1 create voiceowl-campaign`.
 database_id = "daae38fc-4033-4437-bd40-57ea8e3865ae"
