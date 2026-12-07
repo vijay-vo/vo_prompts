@@ -5,6 +5,8 @@
 name = "voiceowl-stats"
 main = "src/index.js"
 compatibility_date = "2025-09-01"
+# No preview links: the only door is the production address (turned off in the dashboard too, 2026-12-07).
+preview_urls = false
 
 # [vars]
 # ACCESS_TEAM = "<zero trust team name>"
