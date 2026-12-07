@@ -6,7 +6,7 @@ Gartner report shows B2B contact data decays about 25% a year. That means roughl
 
 >> So before the year ends, we’re giving 500K FREE AI CALLING MINUTES to a few data teams, and I’d love {{Company First Name}} to be one of them.
 
-VoiceOwl’s AI voice agents call every contact at scale, get past IVRs, front desks and voicemail, and in a natural conversation confirm:
+VoiceOwl’s AI voice agents call your contacts at scale, get through IVRs, front desks and voicemail, and in a natural conversation confirm:
 
 ✓ Name
 ✓ Job title
