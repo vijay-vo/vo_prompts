@@ -13,7 +13,7 @@
      Subject: in each campaign.json.
      Placeholders: {{First Name}}, {{Company First Name}} (columns of the sheet). No video.
      Booking button: Ruchika's 15-minute appointment page.
-     The logo is cid:voiceowl-logo, sent as an inline image (../voiceowl-logo.png). -->
+     The logo is cid:voiceowl-logo, sent as an inline image (../voiceowl-logo.png), in the signature, linked to voiceowl.ai. -->
 <body style="margin:0; padding:0; background:#ffffff;">
   <!-- Preheader: the grey preview line shown after the subject in the inbox list. -->
   <!--[if !mso]><!-->
@@ -22,15 +22,12 @@
   </div>
   <!--<![endif]-->
 
-<!-- Plain layout, like a normal mail: no grey background or card, starts at the left, up to 720px wide. -->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="left" style="padding:16px 8px">
-<table role="presentation" width="720" align="left" cellpadding="0" cellspacing="0" style="max-width:720px;width:100%;background:#ffffff">
+<!-- Plain layout, like a normal mail: no background, no card, no logo on top; the text runs the full width of the
+     mail window. The two boxes (Fresher data, the offer) are only as wide as their text. The logo is in the signature. -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="left" style="padding:0 0 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff">
 
-  <tr><td style="padding:0 0 8px">
-    <a href="https://voiceowl.ai"><img src="cid:voiceowl-logo" alt="VoiceOwl" width="150" style="display:block;border:0;height:auto"></a>
-  </td></tr>
-
-  <tr><td style="padding:14px 0 6px">
+  <tr><td style="padding:0 0 6px">
     <p style="margin:0 0 14px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1f2430">Hi {{First Name}},</p>
     <p style="margin:0 0 14px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1f2430">While your team is still selling last year&rsquo;s data and losing customers at renewal, your competitors&rsquo; AI agents are calling hundreds of contacts at once and verifying and updating records within minutes.</p>
     <p style="margin:0 0 14px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1f2430">Gartner report shows B2B contact data decays about 25% a year. That means <b>roughly 1 in 4 records in the {{Company First Name}} database could go stale this year.</b></p>
@@ -48,15 +45,15 @@
 
     <p style="margin:0 0 16px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1f2430">&hellip;then write the updates straight back into your database.</p>
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:#f3f6fd;border-radius:8px">
-      <tr><td align="center" style="padding:14px 10px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#0e1552">
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:#f3f6fd;border-radius:8px">
+      <tr><td align="left" style="padding:14px 24px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#0e1552">
         Fresher data <span style="color:#c3c7cf">&nbsp;|&nbsp;</span> Fewer refund requests <span style="color:#c3c7cf">&nbsp;|&nbsp;</span> Buyers who renew
       </td></tr>
     </table>
   </td></tr>
 
   <tr><td style="padding:0">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0e1552;border-radius:10px">
+    <table role="presentation" cellpadding="0" cellspacing="0" style="background:#0e1552;border-radius:10px">
       <tr><td style="padding:22px 24px">
 <!-- The offer, all in one block: deadline (once, in the label), 500K minutes for their company, the ask, one button, a fallback line. No video. -->
         <div style="font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#fd406a">YEAR-END OFFER &middot; UNTIL 31 DECEMBER</div>
@@ -71,8 +68,8 @@
   <tr><td style="padding:24px 0 8px">
     <p style="margin:0 0 2px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:15px;color:#1f2430"><b>Ruchika</b></p>
     <p style="margin:0 0 2px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:14px;color:#6b7280">COO, VoiceOwl</p>
-    <p style="margin:0 0 18px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:14px"><a href="https://voiceowl.ai" style="color:#1863dc;text-decoration:none">voiceowl.ai</a>
-      <span style="color:#c3c7cf"> | </span><a href="https://www.linkedin.com/company/voiceowlai" style="color:#1863dc;text-decoration:none">LinkedIn</a></p>
+    <p style="margin:8px 0 4px"><a href="https://voiceowl.ai"><img src="cid:voiceowl-logo" alt="VoiceOwl" width="120" style="display:block;border:0;height:auto"></a></p>
+    <p style="margin:0 0 18px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:14px"><a href="https://www.linkedin.com/company/voiceowlai" style="color:#1863dc;text-decoration:none">LinkedIn</a></p>
   </td></tr>
 
   <!-- The mail also carries a List-Unsubscribe header (added by campaign.mjs). -->
