@@ -14,6 +14,7 @@ service/server.mjs and service/slots.mjs (booking service). Field names below mu
 | lname | no | Sharma | /bookAppointment (name on the calendar invite) |
 | company | no | BrightLoans Financial Services Pvt Ltd | agent `{{company}}`; /bookAppointment; PCA. Ruchika AI says only the short name |
 | industry | no | lending | agent `{{industry}}` |
+| industryPitch | no | the `industryPitch` of the matching entry in industry_pitch.json | agent `{{industryPitch}}`: what she says VoiceOwl does for their industry |
 | email | yes | priya@brightloans.com | /bookAppointment (the invite goes here); PCA. Never read out on the call |
 | timezone | yes | Asia/Kolkata | added by the platform to /getAvailableSlots and /bookAppointment |
 | defaultLanguage | yes | English | platform only: the first message's language and the ASR language hint; the prompt does not use it |
@@ -23,6 +24,10 @@ Rules:
 - Any value you do not have is the text `Not Available`. Never leave a cell empty.
 - `timezone` must be an IANA name (Asia/Kolkata, America/New_York, Europe/London), not "IST" or "EST".
   A wrong value makes the service answer 400, and Ruchika AI cannot offer times.
+- `industryPitch` comes from [industry_pitch.json](../industry_pitch.json): lowercase the contact's industry, find the
+  entry whose `names` holds it (or is contained in it; the first entry in the file wins), and copy that entry's
+  `industryPitch` word for word. No match: `Not Available`, and she uses the general facts. Never write a pitch by hand
+  in the sheet: a new industry or a new line goes into the JSON first.
 - `email` must be a real address, or every booking for that contact fails.
 - `priorContext` is plain English, a few sentences, no instructions, no budget or internal ratings. Examples:
   - First call: `First call to them. Sales head at a lending company, filled the website form about delivery-update calls.`
@@ -31,20 +36,21 @@ Rules:
 Example CSV:
 
 ```
-Contact,fname,lname,company,industry,email,timezone,defaultLanguage,priorContext
-+919876543210,Priya,Sharma,BrightLoans Financial Services Pvt Ltd,lending,priya@brightloans.com,Asia/Kolkata,English,First call to them. Sales head at a lending company.
-+12125550147,Daniel,Not Available,Harbor Lending,lending,daniel@harborlending.com,America/New_York,English,Not Available
+Contact,fname,lname,company,industry,industryPitch,email,timezone,defaultLanguage,priorContext
++919876543210,Priya,Sharma,BrightLoans Financial Services Pvt Ltd,lending,"Agents can run early-stage collections calls, remind customers of an EMI before its due date, record a promise to pay with a specific date, pre-qualify loan leads, and pass disputed or sensitive cases to the bank's own team with the full context.",priya@brightloans.com,Asia/Kolkata,English,First call to them. Sales head at a lending company.
++12125550147,Daniel,Not Available,Harbor Lending,lending,"Agents can run early-stage collections calls, remind customers of an EMI before its due date, record a promise to pay with a specific date, pre-qualify loan leads, and pass disputed or sensitive cases to the bank's own team with the full context.",daniel@harborlending.com,America/New_York,English,Not Available
 ```
 
 ---
 
-## 2. Agent prompt variables (4)
+## 2. Agent prompt variables (5)
 
 | In the prompt | From | Example |
 |---|---|---|
 | `{{fname}}` | contact fname | Priya |
 | `{{company}}` | contact company | BrightLoans Financial Services Pvt Ltd |
 | `{{industry}}` | contact industry | lending |
+| `{{industryPitch}}` | contact industryPitch | Agents can run early-stage collections calls, … |
 | `{{priorContext}}` | contact priorContext | First call to them. Sales head at a lending company. |
 
 `defaultLanguage` (contact column) is not a prompt variable: the platform uses it for the first message's language and the ASR language hint.
@@ -271,9 +277,9 @@ wrongNumber: no message; the journey ends.
 
 ## 7. Check list before the first test call
 
-1. Upload columns: Contact, fname, lname, company, industry, email, timezone, defaultLanguage, priorContext.
+1. Upload columns: Contact, fname, lname, company, industry, industryPitch, email, timezone, defaultLanguage, priorContext.
    Not Available where unknown; valid timezone and email.
-2. Agent variables: fname, company, industry, priorContext. Nothing else. defaultLanguage is set on the platform as the first message's language and the ASR language hint.
+2. Agent variables: fname, company, industry, industryPitch, priorContext. Nothing else. defaultLanguage is set on the platform as the first message's language and the ASR language hint.
 3. getAvailableSlots: timezone added by the platform; preferredDay and preferredTime from the model.
 4. bookAppointment: startTime and appointmentNotes from the model; email, timezone, fname, lname, company added by the platform.
 5. Save bookAppointment's `prospectTime`, `salesTime` and `meetLink` as call variables `bookedTime`, `salesTime` and `meetLink`.

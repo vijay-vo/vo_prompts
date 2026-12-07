@@ -670,3 +670,17 @@ again every turn", "your own earlier turns never decide it", "Instruction Langua
 - `{{defaultLanguage}}` stays a contact column for the platform (first message, ASR hint), not a prompt variable.
 - pca.txt: the WhatsApp and email go out in the language the prospect asked for, if they asked for one; otherwise the
   language they spoke most; English when nobody spoke or it is unclear.
+
+## 26. What VoiceOwl does, by industry: {{industryPitch}} (2026-12-07)
+Decided by the user: the "what do you do" answer fits the prospect's industry, and a finance prospect never hears the
+retail use case. The agent sees only its own industry's line, so it cannot mix them (APPT-IND-01).
+- industry_pitch.json: one entry per industry, with `names` (the sheet values it matches) and `industryPitch` (a meaning,
+  "Agents can…", never a line to read). Banking and lending, insurance (the user's Insurance and Renewals lines merged),
+  subscriptions (Renewals), retail, e-commerce, from the user's lines; real estate, education, healthcare, automotive,
+  travel and hospitality, logistics added from what the agents already do. Matched at upload time (PLATFORM_SETUP.md),
+  never by the agent; no match is Not Available.
+- Prompt: `{{industryPitch}}` in YOUR DATA FOR THIS CALL and in the KNOWLEDGE BASE (FOR THEIR INDUSTRY): answered from
+  first, one or two parts that fit, never as work done for a named company or others in their industry; absent means the
+  general facts and no made-up use case. THE ASK ties their problem to the part that fits; IF NONE OF THE THREE FITS and
+  NOT INTERESTED (not relevant) ask about the one part most likely for their business.
+- The opener and THE VALUE LINE stay general.

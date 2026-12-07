@@ -1,0 +1,48 @@
+{
+  "industries": {
+    "banking_lending": {
+      "names": ["banking", "bank", "nbfc", "lending", "loans", "fintech", "microfinance", "financial services", "credit cards", "housing finance"],
+      "industryPitch": "Agents can run early-stage collections calls, remind customers of an EMI before its due date, record a promise to pay with a specific date, pre-qualify loan leads, and pass disputed or sensitive cases to the bank's own team with the full context."
+    },
+    "insurance": {
+      "names": ["insurance", "life insurance", "general insurance", "health insurance", "motor insurance", "insurtech", "insurance broker"],
+      "industryPitch": "Agents can follow up with prospective policyholders, qualify their interest and connect them to an advisor when they are ready; and call customers before a policy expires, confirm whether they will renew, send a payment link or set up a callback."
+    },
+    "subscriptions": {
+      "names": ["telecom", "broadband", "internet service provider", "saas", "ott", "subscription", "media", "dth"],
+      "industryPitch": "Agents can call customers before a subscription or plan expires, confirm whether they will renew, send a payment link or set up a callback, and win back customers who have let it lapse."
+    },
+    "retail": {
+      "names": ["retail", "stores", "fashion", "apparel", "jewellery", "electronics retail", "furniture", "consumer goods", "fmcg"],
+      "industryPitch": "Agents can call back store enquiries, find out what the customer is looking for, and book a store visit or a product demo."
+    },
+    "ecommerce": {
+      "names": ["e-commerce", "ecommerce", "online retail", "d2c", "marketplace"],
+      "industryPitch": "Agents can follow up on abandoned carts, answer questions about an order, confirm cash-on-delivery orders, and help interested shoppers complete their purchase."
+    },
+    "real_estate": {
+      "names": ["real estate", "realty", "property", "properties", "builder", "developer", "construction", "proptech"],
+      "industryPitch": "Agents can call back property enquiries within minutes, qualify the buyer's budget, location and timeline, book a site visit, and pass ready buyers to the sales team with the full context."
+    },
+    "education": {
+      "names": ["education", "edtech", "university", "college", "school", "coaching", "training institute", "online courses"],
+      "industryPitch": "Agents can call back course enquiries, find out what the student is looking for, book a counselling session, and follow up on pending applications and fee payments."
+    },
+    "healthcare": {
+      "names": ["healthcare", "hospital", "clinic", "diagnostics", "pathology", "pharmacy", "dental", "wellness"],
+      "industryPitch": "Agents can book, confirm and reschedule patient appointments, remind patients of a visit or a follow-up, and pass any medical question to the clinic's own staff."
+    },
+    "automotive": {
+      "names": ["automotive", "automobile", "car dealership", "dealership", "two wheeler", "auto dealer", "vehicle"],
+      "industryPitch": "Agents can follow up on vehicle enquiries, book test drives and service appointments, remind customers when a service is due, and collect feedback after a service."
+    },
+    "travel_hospitality": {
+      "names": ["travel", "tourism", "tour operator", "hotel", "hospitality", "resort", "airline"],
+      "industryPitch": "Agents can follow up on booking enquiries, confirm reservations, take requests to change or cancel a booking, and pass special requests to the team with the full context."
+    },
+    "logistics": {
+      "names": ["logistics", "courier", "delivery", "shipping", "supply chain", "transport"],
+      "industryPitch": "Agents can confirm delivery addresses and time slots before dispatch, reschedule a missed delivery, register a delivery complaint, and keep customers updated on their shipment."
+    }
+  }
+}
