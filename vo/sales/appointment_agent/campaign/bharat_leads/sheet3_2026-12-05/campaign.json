@@ -2,7 +2,7 @@
   "name": "sheet3_2026-12-05",
   "from": "ruchika@voiceowl.ai",
   "list": "Database Companies Sales Mail - Database Companies Sales Mail 3 (New).csv",
-  "subject": "{{First Name}}, 500K free calls for {{Company First Name}}",
+  "subject": "{{First Name}}, 500,000 free calls for {{Company First Name}}",
   "html": "../enrichdata_2026-12-05/email.html",
   "text": "../enrichdata_2026-12-05/email.txt",
   "inlineImages": {

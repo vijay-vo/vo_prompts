@@ -2,7 +2,7 @@
   "name": "enrichdata_2026-12-05",
   "from": "ruchika@voiceowl.ai",
   "list": "enrichdata.csv",
-  "subject": "{{First Name}}, 500K free calls for {{Company First Name}}",
+  "subject": "{{First Name}}, 500,000 free calls for {{Company First Name}}",
   "html": "email.html",
   "text": "email.txt",
   "inlineImages": {
