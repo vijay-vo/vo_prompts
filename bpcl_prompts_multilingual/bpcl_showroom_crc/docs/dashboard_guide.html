@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPCL CRC Dashboard — User Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+    @bottom-left { content: "Need help?  vijay.c@voiceowl.ai  ·  support@voiceowl.ai"; font: 8pt "DejaVu Sans", sans-serif; color: #6b7280; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "DejaVu Sans", sans-serif; color: #6b7280; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #1f2937; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #111827; letter-spacing: -0.3px; }
+  h2 { font-size: 15pt; margin: 0 0 10px; color: #111827; padding-bottom: 6px; border-bottom: 2px solid #2563eb; }
+  h3 { font-size: 11pt; margin: 0 0 6px; color: #111827; }
+  p { margin: 0 0 6px; }
+  .muted { color: #6b7280; }
+  .brand { color: #2563eb; font-weight: 700; letter-spacing: 0.5px; font-size: 10pt; text-transform: uppercase; }
+  .box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; background: #fff; }
+  .help { background: #eff6ff; border-color: #bfdbfe; }
+  .rules { background: #fff7ed; border-color: #fed7aa; }
+  .rules ol { margin: 4px 0 0 18px; padding: 0; }
+  .rules li { margin-bottom: 4px; }
+  .url { font-weight: 700; color: #2563eb; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: start; }
+  img { max-width: 100%; display: block; }
+  .shot { border: 1px solid #e5e7eb; border-radius: 6px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px 10px; break-inside: avoid; }
+  .card img { margin: 2px auto 6px; max-height: 70mm; }
+  .card p { font-size: 9pt; }
+  .step { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #ea580c; color: #fff; text-align: center; font-weight: 700; font-size: 9pt; line-height: 20px; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; padding: 5px 7px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 700; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .key { list-style: none; padding: 0; margin: 8px 0 0; columns: 2; column-gap: 16px; }
+  .key li { margin-bottom: 6px; break-inside: avoid; }
+  .tip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 8px 12px; }
+  .warn { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 8px 12px; }
+  .timeline { display: flex; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; font-size: 8.6pt; }
+  .timeline div { padding: 7px 9px; color: #fff; }
+  .t1 { background: #1e40af; width: 26%; }
+  .t2 { background: #d97706; width: 42%; }
+  .t3 { background: #059669; width: 32%; }
+  .ticks { display: flex; font-size: 8pt; color: #6b7280; }
+  .ticks span:nth-child(1) { width: 26%; }
+  .ticks span:nth-child(2) { width: 42%; }
+  .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .center { text-align: center; }
+  .spacer { height: 10px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 — COVER -->
+<section class="page">
+  <div class="brand">VoiceOwl · Bharat Petroleum</div>
+  <h1>BPCL CRC Dashboard</h1>
+  <p class="muted" style="font-size:11pt; margin-bottom:12px;">User guide for regional managers</p>
+
+  <div class="box help" style="margin-bottom:10px;">
+    <h3>Need help?</h3>
+    <p style="margin:0;">Write to <b>vijay.c@voiceowl.ai</b> or <b>support@voiceowl.ai</b></p>
+  </div>
+
+  <div class="box" style="margin-bottom:10px;">
+    <h3>What this dashboard is</h3>
+    <p>Calls to the BPCL CRC are answered by a BPCL human agent or by <b>Vaani</b>, our AI voice agent. This dashboard shows how those calls went, city by city.</p>
+    <p style="margin:0;">Open it at <span class="url">https://console.voiceowl.ai/</span></p>
+  </div>
+
+  <div class="box rules" style="margin-bottom:12px;">
+    <h3>Three simple rules</h3>
+    <ol>
+      <li><b>Always stay on BPCL CRC.</b> If the goal at the top left shows anything else, switch it back to BPCL CRC.</li>
+      <li><b>Always stay on Home.</b> Everything you need is on the Home page. If you land anywhere else, click <b>Home</b> in the left menu.</li>
+      <li><b>Hover, don't double-click.</b> Move the mouse over a bar to see its exact numbers. Double-clicking opens a report page that is not meant for you. If it opens by mistake, click <b>Home</b>.</li>
+    </ol>
+  </div>
+
+  <h3>How a call flows</h3>
+  <svg viewBox="0 0 720 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif" font-size="11.5">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    </defs>
+    <!-- row 1 -->
+    <rect x="0" y="10" width="150" height="58" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="75" y="35" text-anchor="middle">Consumer calls the</text><text x="75" y="51" text-anchor="middle">BPCL CRC number</text>
+    <line x1="150" y1="39" x2="188" y2="39" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)"/>
+    <rect x="190" y="10" width="150" height="58" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="265" y="35" text-anchor="middle">BPCL forwards the</text><text x="265" y="51" text-anchor="middle">call to VoiceOwl</text>
+    <line x1="340" y1="39" x2="378" y2="39" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)"/>
+    <rect x="380" y="10" width="150" height="58" rx="8" fill="#dbeafe" stroke="#1e40af"/>
+    <text x="455" y="35" text-anchor="middle">Welcome recording</text><text x="455" y="51" text-anchor="middle" fill="#6b7280">0 – 10 sec</text>
+    <line x1="530" y1="39" x2="568" y2="39" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)"/>
+    <rect x="570" y="10" width="150" height="58" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="645" y="30" text-anchor="middle">Transferring to a</text><text x="645" y="45" text-anchor="middle">BPCL human agent</text><text x="645" y="60" text-anchor="middle" fill="#6b7280">10 – 30 sec</text>
+    <!-- branch -->
+    <line x1="645" y1="68" x2="645" y2="96" stroke="#6b7280" stroke-width="1.6"/>
+    <line x1="455" y1="96" x2="645" y2="96" stroke="#6b7280" stroke-width="1.6"/>
+    <line x1="455" y1="96" x2="455" y2="130" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)"/>
+    <line x1="645" y1="96" x2="645" y2="130" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="448" y="118" text-anchor="end" fill="#374151" font-weight="bold">Picked up</text>
+    <text x="638" y="118" text-anchor="end" fill="#374151" font-weight="bold">Not picked up</text>
+    <rect x="380" y="132" width="150" height="58" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="455" y="157" text-anchor="middle">Human agent</text><text x="455" y="173" text-anchor="middle">handles the call</text>
+    <rect x="570" y="132" width="150" height="58" rx="8" fill="#d1fae5" stroke="#059669"/>
+    <text x="645" y="157" text-anchor="middle">Vaani AI agent</text><text x="645" y="173" text-anchor="middle">handles the call</text>
+    <line x1="645" y1="190" x2="645" y2="228" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="638" y="214" text-anchor="end" fill="#374151" font-weight="bold">Cannot resolve</text>
+    <rect x="570" y="230" width="150" height="58" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="645" y="255" text-anchor="middle">Vaani transfers to a</text><text x="645" y="271" text-anchor="middle">BPCL human agent</text>
+    <!-- side note -->
+    <rect x="0" y="132" width="350" height="156" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="14" y="156" font-weight="bold">If the consumer hangs up early</text>
+    <circle cx="20" cy="180" r="5" fill="#1e40af"/><text x="32" y="184">During the recording (0 – 10 sec): <tspan font-weight="bold">Pending</tspan></text>
+    <circle cx="20" cy="204" r="5" fill="#dc2626"/><text x="32" y="208">While transferring (10 – 30 sec): <tspan font-weight="bold">Hungup</tspan></text>
+    <text x="14" y="238" fill="#6b7280">These names appear in the Pick up Rate chart.</text>
+    <text x="14" y="258" fill="#6b7280">A Vaani transfer counts as complete only</text>
+    <text x="14" y="274" fill="#6b7280">when the human agent picks up.</text>
+  </svg>
+</section>
+
+<!-- PAGE 2 — LOGIN -->
+<section class="page">
+  <h2>Logging in</h2>
+
+  <div class="box" style="margin-bottom:10px;">
+    <h3>First time</h3>
+    <p style="margin:0;">You will receive an invitation email with a link and a password. Open the link, sign in with those details, and a page opens where you set your own password.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="step">1</span>Sign in</h3>
+      <img class="shot" src="01-login-page.png" alt="Sign in page">
+      <p>Go to <span class="url">https://console.voiceowl.ai/</span>, enter your email and password, and click <b>Continue</b>. Use <b>Forgot Password?</b> if you need a new one.</p>
+    </div>
+    <div class="card">
+      <h3><span class="step">2</span>Check your email</h3>
+      <img class="shot" src="02-login-email-code.png" alt="Verification code email">
+      <p>A 6-digit verification code arrives from <b>no-reply@voiceowl.ai</b>. It is valid for 3 minutes.</p>
+    </div>
+    <div class="card">
+      <h3><span class="step">3</span>Enter the code</h3>
+      <img class="shot" src="03-login-mfa-screen.png" alt="Verification code screen">
+      <p>Type the code in the six boxes. If it did not arrive, click <b>Resend code</b>. You need a code every time you sign in.</p>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+      <h3>Good to know</h3>
+      <p>You stay signed in for <b>12 hours</b>. After that, sign in again with your password and a new email code.</p>
+      <p style="margin:0;">After signing in you land on the Home page. Check that <b>BPCL CRC</b> is selected at the top left.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 — HOME TOUR -->
+<section class="page">
+  <h2>The Home page</h2>
+  <img class="shot" src="guide_assets/home-annotated.png" alt="Home page with numbered markers">
+  <ul class="key">
+    <li><span class="step">1</span><b>Goal.</b> Must show <b>BPCL CRC</b>. Other goals are listed but hold no data for you.</li>
+    <li><span class="step">2</span><b>Home.</b> Click here whenever you are on any other page.</li>
+    <li><span class="step">3</span><b>Date range.</b> Choose the period the whole page shows.</li>
+    <li><span class="step">4</span><b>Refresh.</b> Loads the latest data.</li>
+    <li><span class="step">5</span><b>Summary tiles.</b> Totals for all CRCs together.</li>
+    <li><span class="step">6</span><b>Filter.</b> Every chart has one. Use it to pick your CRC office city.</li>
+  </ul>
+
+  <h3 style="margin-top:10px;">The summary tiles</h3>
+  <p class="muted">These always show figures for all CRCs together, for the selected date range. The charts below them show figures by city.</p>
+  <table>
+    <tr><th>Tile</th><th>What it means</th></tr>
+    <tr><td>CSAT Average</td><td>Average customer satisfaction, on a scale of 1 to 5. It is estimated from how the consumer spoke and what they received on the call.</td></tr>
+    <tr><td>Total Call Duration</td><td>Total talk time of all calls (hours : minutes : seconds).</td></tr>
+    <tr><td>Overall Score Average</td><td>Average call score out of 10. Every call is reviewed automatically after it ends. The score mainly reflects whether the query was resolved and how well the call was handled. A call left unresolved scores 6 or lower.</td></tr>
+    <tr><td>Average Call Duration</td><td>Average length of one call.</td></tr>
+    <tr><td>FCR Achieved</td><td>First Call Resolution: the percentage of calls where the consumer's query was resolved in the first call itself.</td></tr>
+    <tr><td>Unique Contacts</td><td>Number of different consumers who called.</td></tr>
+    <tr><td>Resolved Count</td><td>Number of calls where the consumer's query was resolved.</td></tr>
+    <tr><td>Complaint Count</td><td>Number of calls where a complaint was registered.</td></tr>
+  </table>
+</section>
+
+<!-- PAGE 4 — FILTERS -->
+<section class="page">
+  <h2>Choosing what you see</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>Goal: BPCL CRC</h3>
+      <img src="05-goal-switcher.png" alt="Goal switcher" style="max-height:62mm;">
+      <p>Click the name at the top left and choose <b>BPCL CRC</b>. Other goals such as Contact Center or eKYC appear in the list but show no data for you.</p>
+    </div>
+    <div class="card">
+      <h3>Your CRC city</h3>
+      <img src="06-city-filter.png" alt="CRC office city filter" style="max-height:62mm;">
+      <p>Click the filter icon at the top right of a chart and pick your city under <b>Crc Office City</b>. <b>Clear all</b> shows every city again.</p>
+    </div>
+    <div class="card">
+      <h3>Date range</h3>
+      <img src="07-date-range-picker.png" alt="Date range picker" style="max-height:62mm;">
+      <p>Click the date button at the top right. Pick a preset such as <b>Today</b>, <b>Last 7 days</b> or <b>This month</b>, or click a start and an end date. Then click <b>OK</b>.</p>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="tip" style="margin-bottom:8px;">
+    <b>See exact numbers:</b> hover the mouse over any bar or point. A small box shows the city and its values. The Total Calls chart on page 6 shows an example.
+  </div>
+  <div class="warn">
+    <b>Do not double-click a chart.</b> It opens a report page that is not meant for you. If it opens by mistake, click <b>Home</b> in the left menu.
+  </div>
+</section>
+
+<!-- PAGE 5 — PICK UP RATE + 2 -->
+<section class="page">
+  <h2>The charts</h2>
+  <div class="card" style="margin-bottom:10px;">
+    <h3>Pick up Rate</h3>
+    <img src="10-chart-pickup-rate.png" alt="Pick up Rate chart" style="max-height:none;">
+    <p>For each city, this shows what happened to the calls, as a percentage. <b>Count</b> is the city's total. The other bars show where each call ended up:</p>
+    <div class="timeline">
+      <div class="t1">Recording playing<br>Hang up here = <b>Pending</b></div>
+      <div class="t2">Transferring to a human agent<br>Picked up = <b>Human</b> · Hang up here = <b>Hungup</b></div>
+      <div class="t3">Vaani takes the call<br>= <b>Vaani</b></div>
+    </div>
+    <div class="ticks"><span>0 sec</span><span>10 sec</span><span>30 sec</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Average Handle Time (In Sec)</h3>
+      <img src="11-chart-avg-handle-time.png" alt="Average Handle Time chart">
+      <p>On average, how many seconds it takes to handle one call in each city. A taller bar means calls in that city take longer.</p>
+    </div>
+    <div class="card">
+      <h3>Connected Calls</h3>
+      <img src="12-chart-connected-calls.png" alt="Connected Calls chart">
+      <p>Calls answered in each city, by who answered. <b>Human:</b> a BPCL human agent picked up the transferred call. <b>Vaani:</b> no human picked up, so Vaani answered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="grid2">
+    <div class="card">
+      <h3>Total Calls</h3>
+      <img src="14-chart-total-calls-hover.png" alt="Total Calls chart with hover box">
+      <p>Total number of calls from each city in the selected period. Here the mouse is over Indore, and the box shows it had <b>55</b> calls. Hover only, do not double-click.</p>
+    </div>
+    <div class="card">
+      <h3>Outcome</h3>
+      <img src="15-chart-outcome.png" alt="Outcome chart">
+      <p>How calls ended, for Vaani (<b>aiagent</b>) and for human agents (<b>humanagent</b>). <b>Resolved:</b> query answered. <b>Complaint Registered:</b> a complaint number was given. <b>Complaint Failed:</b> a complaint was tried but did not go through. <b>Unresolved:</b> the query was not solved. <b>Transferred:</b> Vaani handed the call to a human agent.</p>
+    </div>
+    <div class="card">
+      <h3>Call Duration (In Sec)</h3>
+      <img src="16-chart-call-duration.png" alt="Call Duration chart">
+      <p>Total talk time in seconds in each city, split into time spoken with Vaani and time spoken with human agents.</p>
+    </div>
+    <div class="card">
+      <h3>Resolution Count</h3>
+      <img src="17-chart-resolution-count.png" alt="Resolution Count chart">
+      <p>Number of calls resolved in each city, by human agents and by Vaani.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page">
+  <div class="grid2">
+    <div class="card">
+      <h3>QA score Human</h3>
+      <img src="18-chart-qa-score-human.png" alt="QA score Human chart">
+      <p>Average quality score, out of 10, of human agents' calls in each city. Each call is checked on 10 points, with 1 mark for each point met: greeting, verifying the consumer, listening, empathy, following the process, correct information, owning the issue, no false promises, closing, and letting the consumer speak.</p>
+    </div>
+    <div class="card">
+      <h3>Outcome By City</h3>
+      <img src="19-chart-outcome-by-city.png" alt="Outcome By City chart">
+      <p>Resolved and unresolved calls in each city, shown separately for human agents and for Vaani.</p>
+    </div>
+    <div class="card">
+      <h3>Greeting Human</h3>
+      <img src="20-chart-greeting-human.png" alt="Greeting Human chart">
+      <p>Whether human agents opened the call with a proper greeting that names Bharat Petroleum or Bharat Gas. <b>Greeting Yes</b> and <b>Greeting No</b> are counts of calls in each city.</p>
+    </div>
+    <div class="card">
+      <h3>CSAT Human</h3>
+      <img src="21-chart-csat-human.png" alt="CSAT Human chart">
+      <p>Average customer satisfaction, on a scale of 1 to 5, for calls handled by human agents in each city. Higher is better.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page">
+  <div class="grid2">
+    <div class="card">
+      <h3>Human Tone</h3>
+      <img src="22-chart-human-tone.png" alt="Human Tone chart">
+      <p>How human agents sounded on their calls, as a percentage of calls in each city: <b>Empathetic</b>, <b>Professional</b>, <b>Impatient</b> or <b>Rude</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Reason For Calling</h3>
+      <img src="23-chart-reason-for-calling.png" alt="Reason For Calling chart">
+      <p>Why consumers called, grouped by topic (delivery, connection, payment, subsidy, new connection, emergency, other). Each topic is split into calls handled by human agents and calls handled by Vaani.</p>
+    </div>
+    <div class="card">
+      <h3>Human Pickup Time in ms</h3>
+      <img src="24-chart-human-pickup-time.png" alt="Human Pickup Time chart">
+      <p>How fast human agents pick up a transferred call in each city, in milliseconds (1,000 ms = 1 second, so 12k = 12 seconds). Lower is faster.</p>
+    </div>
+    <div class="card">
+      <h3>Transfer Rate Vaani</h3>
+      <img src="25-chart-transfer-rate-vaani.png" alt="Transfer Rate Vaani chart">
+      <p><b>Total:</b> calls in each city. <b>Transfer Completed:</b> calls Vaani transferred to a BPCL human agent where the human picked up. A transfer counts only once a human answers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 9 — LOGOUT + HELP -->
+<section class="page">
+  <h2>Logging out</h2>
+  <div class="grid2" style="align-items:center;">
+    <img src="08-logout-menu.png" alt="Account menu with Log out" style="max-height:80mm; margin:0 auto;">
+    <div>
+      <p>Click your organisation name, <b>Bharat Petroleum Corporation</b>, at the bottom left. Then click <b>Log out</b>.</p>
+      <p class="muted">The same menu shows the email you are signed in with.</p>
+    </div>
+  </div>
+  <div class="spacer"></div><div class="spacer"></div>
+  <div class="box help">
+    <h3>Need help?</h3>
+    <p style="margin:0;">For login problems, missing data or any question about this dashboard, write to<br><b>vijay.c@voiceowl.ai</b> or <b>support@voiceowl.ai</b></p>
+  </div>
+</section>
+
+</body>
+</html>
