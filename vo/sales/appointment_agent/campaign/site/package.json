@@ -1,0 +1,14 @@
+{
+  "name": "voiceowl-campaign-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "db:local": "wrangler d1 execute voiceowl-campaign --local --file schema.sql",
+    "db:remote": "wrangler d1 execute voiceowl-campaign --remote --file schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

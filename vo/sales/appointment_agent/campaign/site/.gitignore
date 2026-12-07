@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.dev.vars
+# The video is large: it is deployed from here but not kept in git.
+public/media/*.mp4

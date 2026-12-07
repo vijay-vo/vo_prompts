@@ -1,0 +1,17 @@
+# VoiceOwl campaign site: the year-end landing page with the video, and tracking for the campaign mails.
+# Steps to create and deploy it are in README.md. No secrets in this file: STATS_TOKEN is set with
+# `npx wrangler secret put STATS_TOKEN` (and in .dev.vars for local runs, which is git-ignored).
+name = "voiceowl-campaign"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# The landing page, logo and video. Files here are served as they are; /v/<code> serves index.html through the Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "voiceowl-campaign"
+# Paste the id that `npx wrangler d1 create voiceowl-campaign` prints. Local runs (wrangler dev) work without it.
+database_id = "00000000-0000-0000-0000-000000000000"

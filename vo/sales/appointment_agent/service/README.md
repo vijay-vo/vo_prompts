@@ -92,3 +92,9 @@ the signed-in address is not the `"from"` address.
    Someone who books with a different address is missed.
 
 Send times are also kept in `campaign_data/` (git-ignored, it holds addresses). Tests: `node campaign.test.mjs`.
+
+**Tracking (optional).** With `"track": {"base": "https://<campaign site>", "openPixel": true}` in `campaign.json`, the links
+go through the campaign site (`../campaign/site`, a Cloudflare Worker; setup in its README): opens, clicks, the video
+page, how far the video was watched and unsubscribes are counted by an opaque code per person (the sheet's `Code`
+column; no address leaves the laptop). `node campaign.mjs stats <config>` joins the counts back to the sheet. It needs
+`CAMPAIGN_STATS_TOKEN` in `.env`. Without `"track"`, nothing changes.

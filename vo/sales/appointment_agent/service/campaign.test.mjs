@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { makeGoogle } from './google.mjs';
-import { loadConfig, parseCsv, markSheet, niceName, render, campaignMime, sendOne, booked } from './campaign.mjs';
+import { loadConfig, parseCsv, markSheet, niceName, render, campaignMime, sendOne, booked, ensureCodes, joinStats, fetchStats } from './campaign.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'camp-'));
 const env = { GOOGLE_MOCK: '1', CAMPAIGN_DATA_DIR: dir };
@@ -63,6 +63,58 @@ google.calEvents.push(
 const r = await booked({ env, google, cfg });
 assert.equal(r.sent, 2, 'test mails are not counted');
 assert.deepEqual(r.people.filter(p => p.booked).map(p => p.email), ['jane@acme.com'], 'only bookings made after the mail, by people on the list');
+
+// ---------- tracked campaigns ("track" in campaign.json) ----------
+// the base must be an https site address (or localhost for tests)
+const tdir = fs.mkdtempSync(path.join(os.tmpdir(), 'track-'));
+fs.writeFileSync(path.join(tdir, 'e.html'), '<html><body>x</body></html>'); fs.writeFileSync(path.join(tdir, 'e.txt'), 'x');
+const tcfg = (track) => { fs.writeFileSync(path.join(tdir, 'c.json'), JSON.stringify({ name: 't1', subject: 's', html: 'e.html', text: 'e.txt', track })); return loadConfig(path.join(tdir, 'c.json')); };
+assert.equal(tcfg({ base: 'https://go.voiceowl.ai/' }).track.base, 'https://go.voiceowl.ai', 'trailing slash dropped');
+assert.throws(() => tcfg({ base: 'http://go.voiceowl.ai' }), /https/);
+assert.throws(() => tcfg({ base: 'https://go.voiceowl.ai/x' }), /no path/);
+fs.rmSync(tdir, { recursive: true });
+
+const tracked = { ...cfg, track: { base: 'https://go.example.com', openPixel: true }, html: cfg.html.replace('</table>\n</td></tr></table>', '<a href="{{Video Link}}">Watch</a></table>\n</td></tr></table>') };
+assert.throws(() => render(tracked, rows[0]), /no tracking code/, 'a tracked mail needs its code');
+const tm = render(tracked, { ...rows[0], code: 'Code12345678' });
+const go = (id) => `https://go.example.com/c/Code12345678/${id}?k=sheet1_2026-12-01`;
+assert.ok(tm.html.includes(`href="${go('book')}"`) && tm.html.includes(`href="${go('site')}"`) && tm.html.includes(`href="${go('linkedin')}"`), 'links go through the site');
+assert.ok(tm.html.includes(`href="${go('video')}"`), '{{Video Link}} is the tracked landing page');
+assert.ok(!tm.html.includes('href="https://calendar.app.google') && !tm.text.includes('https://calendar.app.google'), 'no straight booking link left');
+assert.ok(tm.text.includes(go('book')) && tm.text.includes(go('linkedin')), 'the text version is tracked too');
+assert.ok(tm.html.includes('<img src="https://go.example.com/o/Code12345678.gif?k=sheet1_2026-12-01"'), 'open pixel');
+assert.ok(!render({ ...tracked, track: { ...tracked.track, openPixel: false } }, { ...rows[0], code: 'Code12345678' }).html.includes('/o/'), 'pixel can be turned off');
+assert.equal(tm.unsubscribeUrl, 'https://go.example.com/u/Code12345678?k=sheet1_2026-12-01');
+assert.ok(!tm.html.includes('jane@acme.com') && !tm.text.includes('jane@acme.com'), 'no address in any link');
+const tmime = campaignMime(tm, [], 'ruchika@voiceowl.ai');
+assert.match(tmime, /\r\nList-Unsubscribe: <https:\/\/go\.example\.com\/u\/Code12345678\?k=sheet1_2026-12-01>, <mailto:ruchika@voiceowl\.ai\?subject=unsubscribe>\r\nList-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n/);
+assert.ok(!/List-Unsubscribe-Post/.test(mime), 'untracked mails keep only the mailto');
+
+// codes: made once per address, kept in the sheet, the same on the next run; a repeated address shares one
+const csheet = path.join(os.tmpdir(), `codes-${process.pid}.csv`);
+fs.writeFileSync(csheet, 'First Name,Email\nAnn,ann@x.io\nBo,bo@x.io\nAnn2,ann@x.io\n,\n');
+const c1 = ensureCodes(csheet, parseCsv(fs.readFileSync(csheet, 'utf8')));
+assert.ok(c1.slice(0, 3).every(r => /^[A-Za-z0-9_-]{12}$/.test(r.code)) && c1[0].code !== c1[1].code && c1[2].code === c1[0].code);
+const c2 = ensureCodes(csheet, parseCsv(fs.readFileSync(csheet, 'utf8')));
+assert.deepEqual(c2.map(r => r.code), c1.map(r => r.code), 'codes kept across runs');
+assert.match(fs.readFileSync(csheet, 'utf8'), /^First Name,Email,Code\n/);
+fs.writeFileSync(csheet, 'First Name,Email,Unsubscribed\nAnn,ann@x.io,Yes\nBo,bo@x.io,\n');
+assert.deepEqual(parseCsv(fs.readFileSync(csheet, 'utf8')).map(r => !!r.unsubscribed), [true, false], 'unsubscribed rows are marked');
+fs.rmSync(csheet);
+
+// stats: the site's counts by code, joined back to the sheet on the laptop; other campaigns and test codes left out
+const sdata = { codes: [
+  { campaign: 'sheet1_2026-12-01', code: 'AnnCode12345', opens: 2, visits: 1, clicks: 2, video_clicks: 1, book_clicks: 1, plays: 1, watched_pct: 75, unsubscribed: 0, last_seen: '2026-12-08T10:00:00Z' },
+  { campaign: 'sheet1_2026-12-01', code: 'TestCode1234', opens: 1 },
+  { campaign: 'other', code: 'BoCode123456', opens: 1 },
+] };
+const joined = joinStats([{ firstName: 'Ann', email: 'ann@x.io', code: 'AnnCode12345' }, { firstName: 'Bo', email: 'bo@x.io', code: 'BoCode123456' }], sdata, 'sheet1_2026-12-01');
+assert.deepEqual(joined.map(p => [p.email, p.opened, p.clicked, p.video, p.booked_click, p.watched, p.unsubscribed]),
+  [['ann@x.io', true, true, true, true, '75%', false], ['bo@x.io', false, false, false, false, '', false]]);
+let asked;
+const got = await fetchStats(tracked, 'tok', async (url, opt) => { asked = [url, opt.headers.authorization]; return { ok: true, json: async () => sdata }; });
+assert.deepEqual(asked, ['https://go.example.com/stats?k=sheet1_2026-12-01', 'Bearer tok']); assert.equal(got, sdata);
+await assert.rejects(fetchStats(tracked, ''), /CAMPAIGN_STATS_TOKEN/);
 
 fs.rmSync(dir, { recursive: true });
 console.log('campaign tests passed');
