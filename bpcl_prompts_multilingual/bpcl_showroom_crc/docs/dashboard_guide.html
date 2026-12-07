@@ -25,7 +25,8 @@
   .rules { background: #fff7ed; border-color: #fed7aa; }
   .rules ol { margin: 4px 0 0 18px; padding: 0; }
   .rules li { margin-bottom: 4px; }
-  .url { font-weight: 700; color: #2563eb; }
+  .url { font-weight: 700; color: #2563eb; text-decoration: none; }
+  a { color: #2563eb; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: start; }
   img { max-width: 100%; display: block; }
@@ -61,17 +62,12 @@
 <section class="page">
   <div class="brand">VoiceOwl · Bharat Petroleum</div>
   <h1>BPCL CRC Dashboard</h1>
-  <p class="muted" style="font-size:11pt; margin-bottom:12px;">User guide for regional managers</p>
-
-  <div class="box help" style="margin-bottom:10px;">
-    <h3>Need help?</h3>
-    <p style="margin:0;">Write to <b>vijay.c@voiceowl.ai</b> or <b>support@voiceowl.ai</b></p>
-  </div>
+  <p class="muted" style="font-size:11pt; margin-bottom:12px;">User guide for Territory Managers</p>
 
   <div class="box" style="margin-bottom:10px;">
     <h3>What this dashboard is</h3>
     <p>Calls to the BPCL CRC are answered by a BPCL human agent or by <b>Vaani</b>, our AI voice agent. This dashboard shows how those calls went, city by city.</p>
-    <p style="margin:0;">Open it at <span class="url">https://console.voiceowl.ai/</span></p>
+    <p style="margin:0;">Open it at <a class="url" href="https://console.voiceowl.ai/">https://console.voiceowl.ai/</a></p>
   </div>
 
   <div class="box rules" style="margin-bottom:12px;">
@@ -139,7 +135,7 @@
     <div class="card">
       <h3><span class="step">1</span>Sign in</h3>
       <img class="shot" src="01-login-page.png" alt="Sign in page">
-      <p>Go to <span class="url">https://console.voiceowl.ai/</span>, enter your email and password, and click <b>Continue</b>. Use <b>Forgot Password?</b> if you need a new one.</p>
+      <p>Go to <a class="url" href="https://console.voiceowl.ai/">https://console.voiceowl.ai/</a>, enter your email and password, and click <b>Continue</b>. Use <b>Forgot Password?</b> if you need a new one.</p>
     </div>
     <div class="card">
       <h3><span class="step">2</span>Check your email</h3>
@@ -154,7 +150,8 @@
     <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
       <h3>Good to know</h3>
       <p>You stay signed in for <b>12 hours</b>. After that, sign in again with your password and a new email code.</p>
-      <p style="margin:0;">After signing in you land on the Home page. Check that <b>BPCL CRC</b> is selected at the top left.</p>
+      <p>After signing in you land on the Home page. Check that <b>BPCL CRC</b> is selected at the top left.</p>
+      <p style="margin:0;">If a page does not load properly or shows old data, please do a hard refresh first by pressing <b>Ctrl + Shift + R</b>. If the problem continues, write to us.</p>
     </div>
   </div>
 </section>
@@ -176,12 +173,12 @@
   <p class="muted">These always show figures for all CRCs together, for the selected date range. The charts below them show figures by city.</p>
   <table>
     <tr><th>Tile</th><th>What it means</th></tr>
-    <tr><td>CSAT Average</td><td>Average customer satisfaction, on a scale of 1 to 5. It is estimated from how the consumer spoke and what they received on the call.</td></tr>
+    <tr><td>CSAT Average</td><td>Average customer satisfaction, on a scale of 1 to 5. It is estimated from the consumer's issue and the solution they received on the call.</td></tr>
     <tr><td>Total Call Duration</td><td>Total talk time of all calls (hours : minutes : seconds).</td></tr>
-    <tr><td>Overall Score Average</td><td>Average call score out of 10. Every call is reviewed automatically after it ends. The score mainly reflects whether the query was resolved and how well the call was handled. A call left unresolved scores 6 or lower.</td></tr>
+    <tr><td>Unique Contacts</td><td>Number of different consumers who called.</td></tr>
     <tr><td>Average Call Duration</td><td>Average length of one call.</td></tr>
     <tr><td>FCR Achieved</td><td>First Call Resolution: the percentage of calls where the consumer's query was resolved in the first call itself.</td></tr>
-    <tr><td>Unique Contacts</td><td>Number of different consumers who called.</td></tr>
+    <tr><td>Overall Score Average</td><td>Average call score out of 10. Every call is reviewed automatically after it ends. The score mainly reflects whether the query was resolved and how well the call was handled. A call left unresolved scores 6 or lower.</td></tr>
     <tr><td>Resolved Count</td><td>Number of calls where the consumer's query was resolved.</td></tr>
     <tr><td>Complaint Count</td><td>Number of calls where a complaint was registered.</td></tr>
   </table>
@@ -197,14 +194,14 @@
       <p>Click the name at the top left and choose <b>BPCL CRC</b>. Other goals such as Contact Center or eKYC appear in the list but show no data for you.</p>
     </div>
     <div class="card">
-      <h3>Your CRC city</h3>
-      <img src="06-city-filter.png" alt="CRC office city filter" style="max-height:62mm;">
-      <p>Click the filter icon at the top right of a chart and pick your city under <b>Crc Office City</b>. <b>Clear all</b> shows every city again.</p>
-    </div>
-    <div class="card">
       <h3>Date range</h3>
       <img src="07-date-range-picker.png" alt="Date range picker" style="max-height:62mm;">
       <p>Click the date button at the top right. Pick a preset such as <b>Today</b>, <b>Last 7 days</b> or <b>This month</b>, or click a start and an end date. Then click <b>OK</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Your CRC city</h3>
+      <img src="06-city-filter.png" alt="CRC office city filter" style="max-height:62mm;">
+      <p>Click the filter icon at the top right of a chart and pick your city under <b>Crc Office City</b>. <b>Clear all</b> shows every city again.</p>
     </div>
   </div>
   <div class="spacer"></div>
@@ -222,7 +219,7 @@
   <div class="card" style="margin-bottom:10px;">
     <h3>Pick up Rate</h3>
     <img src="10-chart-pickup-rate.png" alt="Pick up Rate chart" style="max-height:none;">
-    <p>For each city, this shows what happened to the calls, as a percentage. <b>Count</b> is the city's total. The other bars show where each call ended up:</p>
+    <p>For each city, this shows what happened to the calls, as a percentage of that city's calls. Each bar is one of these four results:</p>
     <div class="timeline">
       <div class="t1">Recording playing<br>Hang up here = <b>Pending</b></div>
       <div class="t2">Transferring to a human agent<br>Picked up = <b>Human</b> · Hang up here = <b>Hungup</b></div>
@@ -335,7 +332,7 @@
   <div class="spacer"></div><div class="spacer"></div>
   <div class="box help">
     <h3>Need help?</h3>
-    <p style="margin:0;">For login problems, missing data or any question about this dashboard, write to<br><b>vijay.c@voiceowl.ai</b> or <b>support@voiceowl.ai</b></p>
+    <p style="margin:0;">For login problems, missing data or any question about this dashboard, write to<br><a href="mailto:vijay.c@voiceowl.ai"><b>vijay.c@voiceowl.ai</b></a> or <a href="mailto:support@voiceowl.ai"><b>support@voiceowl.ai</b></a></p>
   </div>
 </section>
 
