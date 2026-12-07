@@ -1,6 +1,6 @@
 // Email campaign: send one HTML template to a CSV list through the Gmail API, then find out from the calendar who on
 // the list booked a call. Without "track" in campaign.json no server is needed: the links go straight to their pages.
-// With "track": {"base": "https://<campaign site>", "openPixel": true} the links go through the campaign site
+// With "track": {"base": "https://<campaign site>", "statsBase": "https://<stats Worker>", "openPixel": true} the links go through the campaign site
 // (../campaign/site, a Cloudflare Worker) so opens, clicks, video plays and unsubscribes are counted, by an opaque
 // code per recipient (the sheet's Code column); no address ever leaves the laptop.
 // Campaign mails are built here, not by mimeMessage, and carry no X-VoiceOwl-Agent header, so Ruchika AI never
@@ -37,10 +37,15 @@ export function loadConfig(file) {
   const cfg = JSON.parse(fs.readFileSync(file, 'utf8')), dir = path.dirname(path.resolve(file));
   if (!NAME_RE.test(cfg.name || '')) throw new Error('config "name" must be lowercase letters, digits, _ or -');
   if (cfg.track) {
-    const base = String(cfg.track.base || '').replace(/\/+$/, '');
-    if (!/^https:\/\/[a-z0-9.-]+$/i.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base))
-      throw new Error('"track": {"base": "https://<campaign site>"}: base must be the site\'s https address, no path');
-    cfg.track = { ...cfg.track, base };
+    // base: the public site (links, pixel, unsubscribe). statsBase: the private stats Worker; base if not given.
+    const site = (v, key) => {
+      const u = String(v || '').replace(/\/+$/, '');
+      if (!/^https:\/\/[a-z0-9.-]+$/i.test(u) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u))
+        throw new Error(`"track": {"${key}": "https://<site>"}: ${key} must be the site's https address, no path`);
+      return u;
+    };
+    const base = site(cfg.track.base, 'base');
+    cfg.track = { ...cfg.track, base, statsBase: cfg.track.statsBase ? site(cfg.track.statsBase, 'statsBase') : base };
   }
   return { ...cfg, list: cfg.list ? path.resolve(dir, cfg.list) : '', html: fs.readFileSync(path.resolve(dir, cfg.html), 'utf8'), text: fs.readFileSync(path.resolve(dir, cfg.text), 'utf8'),
     images: Object.entries(cfg.inlineImages || {}).map(([cid, f]) => ({ cid, file: path.basename(f), data: fs.readFileSync(path.resolve(dir, f)) })) };
@@ -223,10 +228,16 @@ export function joinStats(rows, data, campaign) {
       booked_click: !!s.book_clicks, watched: s.watched_pct ? `${s.watched_pct}%` : (s.plays ? 'started' : ''), unsubscribed: !!s.unsubscribed, last_seen: s.last_seen || '' };
   });
 }
-export async function fetchStats(cfg, token, fetchFn = fetch) {
-  if (!token) throw new Error('no CAMPAIGN_STATS_TOKEN in .env: the STATS_TOKEN set on the campaign site');
-  const res = await fetchFn(`${cfg.track.base}/stats?k=${cfg.name}`, { headers: { authorization: `Bearer ${token}` } });
-  if (!res.ok) throw new Error(`campaign site stats: HTTP ${res.status}`);
+// The stats Worker sits behind Cloudflare Access, so a script needs an Access service token
+// (CAMPAIGN_ACCESS_CLIENT_ID / _SECRET in .env). A named User-Agent, because workers.dev's Browser Integrity Check
+// turns away default script user agents.
+export async function fetchStats(cfg, token, fetchFn = fetch, access = {}) {
+  if (!token) throw new Error('no CAMPAIGN_STATS_TOKEN in .env: the STATS_TOKEN set on the stats Worker');
+  const headers = { authorization: `Bearer ${token}`, 'user-agent': 'voiceowl-campaign-cli/1.0' };
+  if (access.id && access.secret) Object.assign(headers, { 'cf-access-client-id': access.id, 'cf-access-client-secret': access.secret });
+  const res = await fetchFn(`${cfg.track.statsBase || cfg.track.base}/stats?k=${cfg.name}`, { headers, redirect: 'manual' });
+  if (res.status >= 300 && res.status < 400) throw new Error('stats Worker: sent to the Cloudflare Access login: set CAMPAIGN_ACCESS_CLIENT_ID and CAMPAIGN_ACCESS_CLIENT_SECRET in .env (an Access service token)');
+  if (!res.ok) throw new Error(`stats Worker: HTTP ${res.status}`);
   return res.json();
 }
 
@@ -263,7 +274,7 @@ async function main() {
   }
   if (cmd === 'stats') {
     if (!cfg.track) throw new Error('this campaign is not tracked: no "track" in its campaign.json');
-    const data = await fetchStats(cfg, env.CAMPAIGN_STATS_TOKEN);
+    const data = await fetchStats(cfg, env.CAMPAIGN_STATS_TOKEN, fetch, { id: env.CAMPAIGN_ACCESS_CLIENT_ID, secret: env.CAMPAIGN_ACCESS_CLIENT_SECRET });
     const people = joinStats(cfg.list ? parseCsv(fs.readFileSync(cfg.list, 'utf8')) : [], data, cfg.name);
     const n = (k) => people.filter(p => p[k]).length;
     console.log(`${cfg.name}: ${people.length} people with a code. Opened ${n('opened')}, clicked ${n('clicked')}, opened the video page ${n('video')}, watched ${n('watched')}, clicked Book ${n('booked_click')}, unsubscribed ${n('unsubscribed')}.`);

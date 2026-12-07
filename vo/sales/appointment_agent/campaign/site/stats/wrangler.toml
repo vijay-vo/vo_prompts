@@ -1,0 +1,17 @@
+# VoiceOwl campaign stats: the PRIVATE Worker. Only GET /stats. Put Cloudflare Access on its whole workers.dev address
+# (allow only the owner's email); README.md in the folder above has the steps. No secrets here:
+#   npx wrangler secret put STATS_TOKEN --config stats/wrangler.toml
+# Optional extra check of Access's signed token: set ACCESS_TEAM and ACCESS_AUD below (not secrets) once Access is on.
+name = "voiceowl-stats"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# [vars]
+# ACCESS_TEAM = "<zero trust team name>"
+# ACCESS_AUD = "<Access application Audience tag>"
+
+# The same database as the public Worker (../wrangler.toml): copy database_id from there once it is created.
+[[d1_databases]]
+binding = "DB"
+database_name = "voiceowl-campaign"
+database_id = "00000000-0000-0000-0000-000000000000"

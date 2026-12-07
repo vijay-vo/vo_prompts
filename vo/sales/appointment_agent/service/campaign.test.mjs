@@ -72,6 +72,9 @@ const tcfg = (track) => { fs.writeFileSync(path.join(tdir, 'c.json'), JSON.strin
 assert.equal(tcfg({ base: 'https://go.voiceowl.ai/' }).track.base, 'https://go.voiceowl.ai', 'trailing slash dropped');
 assert.throws(() => tcfg({ base: 'http://go.voiceowl.ai' }), /https/);
 assert.throws(() => tcfg({ base: 'https://go.voiceowl.ai/x' }), /no path/);
+assert.equal(tcfg({ base: 'https://yearend.x.workers.dev' }).track.statsBase, 'https://yearend.x.workers.dev', 'statsBase defaults to base');
+assert.equal(tcfg({ base: 'https://yearend.x.workers.dev', statsBase: 'https://voiceowl-stats.x.workers.dev/' }).track.statsBase, 'https://voiceowl-stats.x.workers.dev');
+assert.throws(() => tcfg({ base: 'https://yearend.x.workers.dev', statsBase: 'http://evil.example' }), /statsBase/);
 fs.rmSync(tdir, { recursive: true });
 
 const tracked = { ...cfg, track: { base: 'https://go.example.com', openPixel: true }, html: cfg.html.replace('</table>\n</td></tr></table>', '<a href="{{Video Link}}">Watch</a></table>\n</td></tr></table>') };
@@ -112,8 +115,17 @@ const joined = joinStats([{ firstName: 'Ann', email: 'ann@x.io', code: 'AnnCode1
 assert.deepEqual(joined.map(p => [p.email, p.opened, p.clicked, p.video, p.booked_click, p.watched, p.unsubscribed]),
   [['ann@x.io', true, true, true, true, '75%', false], ['bo@x.io', false, false, false, false, '', false]]);
 let asked;
-const got = await fetchStats(tracked, 'tok', async (url, opt) => { asked = [url, opt.headers.authorization]; return { ok: true, json: async () => sdata }; });
-assert.deepEqual(asked, ['https://go.example.com/stats?k=sheet1_2026-12-01', 'Bearer tok']); assert.equal(got, sdata);
+const got = await fetchStats(tracked, 'tok', async (url, opt) => { asked = [url, opt.headers]; return { ok: true, status: 200, json: async () => sdata }; });
+assert.equal(asked[0], 'https://go.example.com/stats?k=sheet1_2026-12-01', 'no statsBase: stats from base'); assert.equal(got, sdata);
+assert.equal(asked[1].authorization, 'Bearer tok');
+assert.match(asked[1]['user-agent'], /^voiceowl-campaign-cli/, 'a named user agent (workers.dev Browser Integrity Check)');
+assert.ok(!('cf-access-client-id' in asked[1]), 'no Access headers without a service token');
+// statsBase: the private stats Worker; Access service token sent when set
+const priv = { ...tracked, track: { ...tracked.track, statsBase: 'https://voiceowl-stats.x.workers.dev' } };
+await fetchStats(priv, 'tok', async (url, opt) => { asked = [url, opt.headers]; return { ok: true, status: 200, json: async () => sdata }; }, { id: 'cid.access', secret: 'csecret' });
+assert.equal(asked[0], 'https://voiceowl-stats.x.workers.dev/stats?k=sheet1_2026-12-01');
+assert.equal(asked[1]['cf-access-client-id'], 'cid.access'); assert.equal(asked[1]['cf-access-client-secret'], 'csecret');
+await assert.rejects(fetchStats(priv, 'tok', async () => ({ ok: false, status: 302 })), /CAMPAIGN_ACCESS_CLIENT_ID/, 'an Access login redirect says what is missing');
 await assert.rejects(fetchStats(tracked, ''), /CAMPAIGN_STATS_TOKEN/);
 
 fs.rmSync(dir, { recursive: true });

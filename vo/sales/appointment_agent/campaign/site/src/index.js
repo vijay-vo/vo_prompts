@@ -7,8 +7,9 @@
 //   GET  /o/<code>.gif?k=      open pixel (1x1 GIF)
 //   POST /e                    beacon from the landing page: {k, code, type: play|progress, detail}
 //   GET  /u/<code>?k=          unsubscribe page with a button; POST (the button, or one-click from the mail app) unsubscribes
-//   GET  /stats?k=             counts per campaign and per code; needs STATS_TOKEN (Authorization: Bearer, or ?t=)
-//                              JSON by default, an HTML table with ?format=html
+// There are no stats here: they are served by the private stats Worker (stats/), which reads the same D1 database.
+
+import { CODE_RE, CAMPAIGN_RE, NO_STORE } from './shared.js';
 
 const BOOK = 'https://calendar.app.google/QPAsAjq8fW6FPv9o6';
 // The only places a tracked link can lead. "video" is our own landing page for the same code.
@@ -18,11 +19,8 @@ const LINKS = {
   linkedin: () => 'https://www.linkedin.com/company/voiceowlai',
   video: (origin, code, k) => `${origin}/v/${code}?k=${encodeURIComponent(k)}`,
 };
-const CODE_RE = /^[A-Za-z0-9_-]{8,32}$/;
-const CAMPAIGN_RE = /^[a-z0-9_-]{1,64}$/;
 const PROGRESS = new Set(['25', '50', '75', '100']);
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
-const NO_STORE = { 'cache-control': 'no-store, max-age=0' };
 
 export default {
   async fetch(request, env) {
@@ -74,13 +72,6 @@ export default {
       }
     }
 
-    if (route === 'stats' && request.method === 'GET') {
-      if (!(await authorized(request, url, env))) return new Response('Unauthorized', { status: 401, headers: { 'www-authenticate': 'Bearer' } });
-      const data = await stats(env, CAMPAIGN_RE.test(k) ? k : '');
-      if (url.searchParams.get('format') === 'html') return statsHtml(data);
-      return Response.json(data, { headers: NO_STORE });
-    }
-
     // Anything else: the files in public/ (the page at /, the logo, the video), or 404.
     return env.ASSETS.fetch(request);
   },
@@ -107,66 +98,6 @@ export function uaClass(ua) {
 }
 const isPrefetch = (r) => r.method === 'HEAD' || /prefetch|prerender/i.test(`${r.headers.get('sec-purpose') || ''} ${r.headers.get('purpose') || ''} ${r.headers.get('x-moz') || ''}`);
 
-// ---------- stats ----------
-async function authorized(request, url, env) {
-  const given = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') || url.searchParams.get('t') || '';
-  if (!env.STATS_TOKEN || !given) return false;
-  // Compare hashes, so both sides are the same length and the compare takes the same time whatever the input.
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([given, env.STATS_TOKEN].map(s => crypto.subtle.digest('SHA-256', enc.encode(s))));
-  return crypto.subtle.timingSafeEqual(a, b);
-}
-
-async function stats(env, campaign) {
-  const where = campaign ? 'WHERE campaign = ?' : '';
-  const q = (sql) => env.DB.prepare(sql).bind(...(campaign ? [campaign] : [])).all().then(r => r.results);
-  const perCode = await q(`SELECT campaign, code,
-      SUM(type = 'open' AND bot = 0) AS opens,
-      SUM(type = 'visit' AND bot = 0) AS visits,
-      SUM(type = 'click' AND bot = 0) AS clicks,
-      SUM(type = 'click' AND bot = 0 AND detail = 'video') AS video_clicks,
-      SUM(type = 'click' AND bot = 0 AND detail LIKE 'book%') AS book_clicks,
-      SUM(type = 'play' AND bot = 0) AS plays,
-      MAX(CASE WHEN type = 'progress' AND bot = 0 THEN CAST(detail AS INTEGER) ELSE 0 END) AS watched_pct,
-      MAX(type = 'unsubscribe') AS unsubscribed,
-      SUM(bot) AS bot_hits,
-      MIN(CASE WHEN bot = 0 THEN ts END) AS first_seen,
-      MAX(CASE WHEN bot = 0 THEN ts END) AS last_seen,
-      MAX(CASE WHEN bot = 0 THEN country END) AS country
-    FROM events ${where} GROUP BY campaign, code ORDER BY campaign, last_seen DESC`);
-  const campaigns = {};
-  for (const r of perCode) {
-    const c = campaigns[r.campaign] ||= { campaign: r.campaign, people: 0, opened: 0, visited: 0, clicked: 0, clicked_video: 0, clicked_book: 0, played: 0, watched_half: 0, watched_all: 0, unsubscribed: 0, bot_hits: 0 };
-    c.people++;
-    if (r.opens) c.opened++;
-    if (r.visits) c.visited++;
-    if (r.clicks) c.clicked++;
-    if (r.video_clicks) c.clicked_video++;
-    if (r.book_clicks) c.clicked_book++;
-    if (r.plays) c.played++;
-    if (r.watched_pct >= 50) c.watched_half++;
-    if (r.watched_pct >= 100) c.watched_all++;
-    if (r.unsubscribed) c.unsubscribed++;
-    c.bot_hits += r.bot_hits;
-  }
-  return { generated: new Date().toISOString(), campaigns: Object.values(campaigns), codes: perCode };
-}
-
-function statsHtml({ generated, campaigns, codes }) {
-  const table = (rows) => {
-    if (!rows.length) return '<p>No events yet.</p>';
-    const cols = Object.keys(rows[0]);
-    return `<table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c] ?? '')}</td>`).join('')}</tr>`).join('')}</table>`;
-  };
-  return new Response(`<!doctype html><html><head><meta charset="utf-8"><title>Campaign stats</title><style>
-    body{font-family:Arial,sans-serif;color:#1f2430;margin:24px} h1,h2{color:#0e1552} table{border-collapse:collapse;font-size:13px;margin-bottom:24px}
-    th,td{border:1px solid #e6e8ec;padding:5px 8px;text-align:left} th{background:#f3f6fd}</style></head><body>
-    <h1>Campaign stats</h1><p>${esc(generated)}. People are codes; the laptop's sheet joins them to names. Bot hits are not counted.</p>
-    <h2>Per campaign</h2>${table(campaigns)}<h2>Per recipient code</h2>${table(codes)}</body></html>`,
-  { headers: { 'content-type': 'text/html; charset=utf-8', ...NO_STORE } });
-}
-
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const html = (title, body) => new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>
 <body style="font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 16px;color:#1f2430"><h2 style="color:#0e1552">${title}</h2>${body}</body></html>`,
 { headers: { 'content-type': 'text/html; charset=utf-8', ...NO_STORE } });
