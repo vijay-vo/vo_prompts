@@ -17,14 +17,15 @@ VoiceOwl’s AI voice agents call your contacts at scale, get through IVRs, fron
 
 Fresher data | Fewer refund requests | Buyers who renew
 
->> So before the year ends, we’re giving 500K FREE AI CALLING MINUTES to a few data teams, and I’d love {{Company First Name}} to be one of them.
-
 YEAR-END OFFER, UNTIL THURSDAY, 31 DECEMBER
-500K free AI calling minutes. Take 15 minutes with us before 31 December and the minutes are yours to use in January.
+500K free AI calling minutes for {{Company First Name}}
+
+We’re giving them to a few data teams before the year ends, and I’d love {{Company First Name}} to be one of them. Could we set up a quick 15-minute call before 31 December to walk you through how it works? The minutes are yours to use in January.
 
 Book a 15-minute call: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 See it work in 30 seconds: {{Video Link}}
-Or just reply with a time that suits you.
+
+Or if it’s easier, reply with a time that suits you, or point me to the right person on your team and I’ll take it from there.
 
 Ruchika
 COO, VoiceOwl
