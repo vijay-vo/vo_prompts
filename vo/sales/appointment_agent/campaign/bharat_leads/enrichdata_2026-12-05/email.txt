@@ -4,8 +4,6 @@ While your team is still selling last year’s data and losing customers at rene
 
 Gartner report shows B2B contact data decays about 25% a year. That means roughly 1 in 4 records in the {{Company First Name}} database could go stale this year.
 
->> So before the year ends, we’re giving 500K FREE AI CALLING MINUTES to a few data teams, and I’d love {{Company First Name}} to be one of them.
-
 VoiceOwl’s AI voice agents call your contacts at scale, get through IVRs, front desks and voicemail, and in a natural conversation confirm:
 
 ✓ Name
@@ -17,15 +15,15 @@ VoiceOwl’s AI voice agents call your contacts at scale, get through IVRs, fron
 
 ...then write the updates straight back into your database.
 
-Fresher data | Fewer refund requests | Buyers who renew
-95% efficiency | 34 countries | 40+ languages | 100% calls recorded
+>> So before the year ends, we’re giving 500K FREE AI CALLING MINUTES to a few data teams, and I’d love {{Company First Name}} to be one of them.
 
-See it work in 30 seconds: {{Video Link}}
+Fresher data | Fewer refund requests | Buyers who renew
 
 YEAR-END OFFER, UNTIL THURSDAY, 31 DECEMBER
 500K free AI calling minutes. Take 15 minutes with us before 31 December and the minutes are yours to use in January.
 
 Book a 15-minute call: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+See it work in 30 seconds: {{Video Link}}
 Or just reply with a time that suits you.
 
 Ruchika
