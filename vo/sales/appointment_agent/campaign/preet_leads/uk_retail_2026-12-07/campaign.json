@@ -1,0 +1,12 @@
+{
+  "name": "uk_retail_2026-12-07",
+  "from": "ruchika@voiceowl.ai",
+  "list": "VoiceOwl_UK_USA_Retail_Prospects - emails.csv",
+  "subject": "{{First Name}}, 500,000 free calls for {{Company First Name}}",
+  "html": "email.html",
+  "text": "email.txt",
+  "inlineImages": {
+    "voiceowl-logo": "../voiceowl-logo.png"
+  },
+  "values": {}
+}
