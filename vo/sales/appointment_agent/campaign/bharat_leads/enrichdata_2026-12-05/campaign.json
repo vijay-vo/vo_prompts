@@ -8,5 +8,10 @@
   "inlineImages": {
     "voiceowl-logo": "../voiceowl-logo.png"
   },
-  "values": {}
+  "values": {},
+  "track": {
+    "base": "https://yearend.voiceowlai.workers.dev",
+    "statsBase": "https://voiceowl-stats.voiceowlai.workers.dev",
+    "openPixel": true
+  }
 }

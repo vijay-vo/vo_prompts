@@ -15,4 +15,4 @@ binding = "DB"
 database_name = "voiceowl-campaign"
 # `npx wrangler d1 create voiceowl-campaign --update-config` fills this in (or paste the id it prints); then copy
 # the same id into stats/wrangler.toml. Local runs (wrangler dev) work without it.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "daae38fc-4033-4437-bd40-57ea8e3865ae"
