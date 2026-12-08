@@ -20,7 +20,7 @@ Every request needs the header `x-api-key: <API_KEY from .env>`.
 
 Responses:
 - `/getAvailableSlots` → `{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: today, four in the evening, startTime 16:00. Option 2: ..."}`
-- `/bookAppointment` → always the same eight fields (returnCode first): `{"returnCode":200|500,"booked":true|false,"reason":"booked"|"slot_taken"|"not_offered"|"no_start_time"|"error","toolResponse":"...","prospectTime":"...","salesTime":"...","meetLink":"...","eventId":"..."}`;
+- `/bookAppointment` → always the same eight fields (returnCode first): `{"returnCode":200|500,"booked":true|false,"reason":"booked"|"slot_taken"|"not_offered"|"bad_format"|"no_start_time"|"error","toolResponse":"...","prospectTime":"...","salesTime":"...","meetLink":"...","eventId":"..."}`;
   when not booked the last four are "Not Available" (slot_taken and not_offered offer new times)
 
 ## Rules built in
@@ -30,9 +30,9 @@ Responses:
   first. The second offer is the first free slot at least 60 minutes after the first, else at
   least 30 minutes after it, else the next free slot, and never at the same time of day (HH:MM) as the first. `AVOID_FRIDAY=1` skips the prospect's Fridays when other days exist (off).
 - Every offer is remembered per email for `OFFER_TTL_MINUTES` (60); the newest replaces the older one, and a restart
-  forgets them. Booking reads only the time of day in startTime (`16:00`, `4 PM`, or a full date-time with a wrong date),
-  finds it among the offered times and books that one when it is still free; otherwise it offers times again. With no
-  offer remembered, a full free `YYYY-MM-DDTHH:MM:SS` still books. The model cannot book a time that was never free.
+  forgets them. startTime is accepted only as `HH:MM` (two digits each, 24-hour); any other form is `bad_format`.
+  Booking finds the HH:MM among the offered times and books that one when it is still free; otherwise it offers times
+  again. The model cannot book a time that was never offered or never free.
 - Booking creates the event with a Google Meet link and emails the invite at once
   (`sendUpdates=all`). A retried booking of the same slot and email answers "booked" again
   instead of creating a second event.

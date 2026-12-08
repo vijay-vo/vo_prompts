@@ -145,10 +145,10 @@ Example the service receives:
 ```
 
 The service finds the startTime's time of day among the times it last offered this email and books that one, with its
-full date, when it is still free (15-minute grid, both working hours, within 15 days, free in Google). Only the time of
-day counts: `16:00`, `16:00:00`, `4 PM`, or a full date-time with a wrong date or a `Z` (`2025-02-17T16:00:00Z`) all
-book the offered 4 PM. With no offer remembered (service restart, expired, no email on getAvailableSlots), a full
-`YYYY-MM-DDTHH:MM:SS` that is a free slot is still booked; anything else gets two options, which are remembered.
+full date, when it is still free (15-minute grid, both working hours, within 15 days, free in Google). startTime is
+accepted in one form only, `HH:MM` (two-digit hour, 24-hour, colon, two-digit minutes): `4 PM`, `9:15`, `16:00:00` or
+a date-time book nothing (`bad_format`) and get the offer again. With no offer remembered (service restart, expired, no
+email on getAvailableSlots) nothing is booked (`not_offered`); the reply's two options are remembered, so the next try books.
 The event is created in Google Calendar's own form, `start: { dateTime: <offered local date and time>, timeZone:
 <prospect's IANA timezone> }` (same for end), and Google shows it in Ruchika's calendar in IST. Result when booked:
 
@@ -165,13 +165,14 @@ For a New York prospect at 11:00 AM their time: `prospectTime` "Wednesday, 25 No
 
 Not booked (each comes with the two free times nearest the one asked, so the model offers them at once):
 - Taken meanwhile: `{"returnCode":200,"booked":false,"reason":"slot_taken","toolResponse":"Failure: That time was just taken. Option 1: …, startTime …. Option 2: …","prospectTime":"Not Available","salesTime":"Not Available","meetLink":"Not Available","eventId":"Not Available"}`
-- A time that is not one of the offered times, or no time at all: `{"returnCode":200,"booked":false,"reason":"not_offered","toolResponse":"Failure: That time is not one of the times offered. Option 1: …", …the same four "Not Available" fields}`
+- startTime not in the `HH:MM` form: `reason` `bad_format`, `"toolResponse":"Failure: startTime was not HH:MM (two-digit hour on a twenty-four-hour clock, a colon, two-digit minutes), so nothing was booked. Option 1: …"`, the same four "Not Available" fields
+- An `HH:MM` that is not one of the offered times: `{"returnCode":200,"booked":false,"reason":"not_offered","toolResponse":"Failure: That time is not one of the times offered. Option 1: …", …the same four "Not Available" fields}`
 - Error: `{"returnCode":500,"booked":false,"reason":"error","toolResponse":"Failure: The booking did not go through. Tell the prospect our team will send them the details on email and WhatsApp. Do not try to book again.", …the same four "Not Available" fields}`
 
 A repeat of a booking that already went through answers booked again, with no second event.
 
 Every reply, booked or not, has the same eight fields in the same order: `returnCode`, `booked`, `reason` (`booked`,
-`slot_taken`, `not_offered`, `no_start_time` or `error`), `toolResponse`, `prospectTime`, `salesTime`, `meetLink`, `eventId`. When
+`slot_taken`, `not_offered`, `bad_format`, `no_start_time` or `error`), `toolResponse`, `prospectTime`, `salesTime`, `meetLink`, `eventId`. When
 nothing was booked the last four are `Not Available`, so the call variables can be mapped once for every case.
 
 Platform field for this reply: **toolResponse** (changed 2026-11-27: the prompt reads only this field for both tools and ignores every other field, including Agent Message).

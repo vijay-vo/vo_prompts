@@ -52,16 +52,22 @@ const odd = (await call('/bookAppointment', { ...lead, startTime: a[0].replace(/
 assert.equal(odd.booked, false); assert.equal(odd.reason, 'not_offered'); assert.match(odd.toolResponse, /^Failure: That time is not one of the times offered\. Option 1: /);
 assert.deepEqual(starts(odd.toolResponse), a, 'a time not offered gets the same offer again');
 const garbled = (await call('/bookAppointment', { ...lead, startTime: 'tomorrow' })).j;
-assert.equal(garbled.reason, 'not_offered'); assert.equal(starts(garbled.toolResponse).length, 2, 'a startTime with no time gets two real options');
+assert.equal(garbled.reason, 'bad_format'); assert.equal(starts(garbled.toolResponse).length, 2, 'a startTime with no time gets two real options');
 for (const st of [undefined, '', '-']) {
   const r = (await call('/bookAppointment', { ...lead, startTime: st })).j;
   assert.equal(r.reason, 'no_start_time'); assert.match(r.toolResponse, /^Failure: No startTime was passed, so nothing was booked\. Option 1: /);
 }
 const KEYS = ['returnCode', 'booked', 'reason', 'toolResponse', 'prospectTime', 'salesTime', 'meetLink', 'eventId'];
 for (const r of [odd, garbled]) { assert.deepEqual(Object.keys(r), KEYS); assert.equal(r.returnCode, 200, 'a Failure answer is still 200'); assert.equal(r.prospectTime, 'Not Available'); assert.equal(r.eventId, 'Not Available'); }
-// The Nov 30 failure: year from training, seconds and Z added, hour right. Booked by its time of day.
-const b1 = await call('/bookAppointment', { ...lead, startTime: `2025-02-17T${a[0]}:00Z` });
-assert.equal(b1.j.booked, true, 'a self-written date with the offered hour books the offered time'); assert.match(b1.j.toolResponse, /^Success: The call is booked for .+ Do not push them/);
+// Only HH:MM is accepted: any other form books nothing, even with the offered hour, and gets the offer again.
+for (const st of [`2025-02-17T${a[0]}:00Z`, `${a[0]}:00`, '4 PM', a[0].replace(/^0/, ''), `2026-12-01T${a[0]}`]) {
+  if (st === a[0]) continue; // a[0] without a leading zero is only different when it starts with 0
+  const r = (await call('/bookAppointment', { ...lead, startTime: st })).j;
+  assert.equal(r.booked, false, `"${st}" is refused`); assert.equal(r.reason, 'bad_format');
+  assert.match(r.toolResponse, /^Failure: startTime was not HH:MM \(two-digit hour on a twenty-four-hour clock, a colon, two-digit minutes\), so nothing was booked\. Option 1: /); assert.deepEqual(starts(r.toolResponse), a);
+}
+const b1 = await call('/bookAppointment', { ...lead, startTime: a[0] });
+assert.equal(b1.j.booked, true, 'the offered HH:MM books the offered day'); assert.match(b1.j.toolResponse, /^Success: The call is booked for .+ Do not push them/);
 assert.match(b1.j.prospectTime, /^\w+day, \d+ \w+ \d{4}, \d+:\d\d (AM|PM) \(Asia\/Kolkata\)$/);
 assert.equal(b1.j.prospectTime.match(/\d+:\d\d (AM|PM)/)[0], (() => { const p = parts(aMs[0], 'Asia/Kolkata'); return `${p.h % 12 || 12}:${String(p.mi).padStart(2, '0')} ${p.h < 12 ? 'AM' : 'PM'}`; })());
 assert.match(b1.j.salesTime, /\(Asia\/Kolkata\)$/); assert.ok(b1.j.meetLink.startsWith('https://meet.google.com/')); assert.ok(b1.j.eventId);
@@ -77,29 +83,27 @@ offers.set('other@x.com', [{ startMs: aMs[0] }], Date.now());
 const b2 = await call('/bookAppointment', { ...lead, startTime: a[0], email: 'other@x.com' });
 assert.equal(b2.j.booked, false); assert.equal(b2.j.reason, 'slot_taken'); assert.deepEqual(Object.keys(b2.j), KEYS); assert.equal(b2.j.meetLink, 'Not Available');
 assert.match(b2.j.toolResponse, /^Failure: That time was just taken\. Option 1: /); assert.ok(!offers.get('other@x.com', Date.now()).includes(aMs[0]), 'taken time not re-offered');
-// The latest failure: "18:00" with no date, and "4 PM" style, both book the offered time with that HH:MM.
+// Option 2 in New York, by its HH:MM.
 const ny = 'dan@harbor.com';
 const nyOffer = starts((await call('/getAvailableSlots', { timezone: 'America/New_York', email: ny })).j.toolResponse);
 if (nyOffer.length === 2) {
   const nyMs = offers.get(ny, Date.now());
-  const [hh, mm] = nyOffer[1].split(':').map(Number);
-  const spoken = `${hh % 12 || 12}${mm ? `:${String(mm).padStart(2, '0')}` : ''} ${hh < 12 ? 'a.m.' : 'PM'}`;
-  const bn = (await call('/bookAppointment', { ...lead, timezone: 'America/New_York', email: ny, startTime: spoken })).j;
-  assert.equal(bn.booked, true, `"${spoken}" books option 2`); assert.match(bn.prospectTime, /\(America\/New_York\)$/); assert.match(bn.salesTime, /\(Asia\/Kolkata\)$/);
+  const bn = (await call('/bookAppointment', { ...lead, timezone: 'America/New_York', email: ny, startTime: nyOffer[1] })).j;
+  assert.equal(bn.booked, true, 'option 2 books'); assert.match(bn.prospectTime, /\(America\/New_York\)$/); assert.match(bn.salesTime, /\(Asia\/Kolkata\)$/);
   const p = parts(nyMs[1], 'America/New_York');
   assert.equal(bn.prospectTime.match(/\d+:\d\d (AM|PM)/)[0], `${p.h % 12 || 12}:${String(p.mi).padStart(2, '0')} ${p.h < 12 ? 'AM' : 'PM'}`);
 }
-// No offer remembered (restart, expired, no email on getAvailableSlots): the old full startTime still books a free slot;
-// an HH:MM gets options, which are remembered, so the next try books.
+// No offer remembered (restart, expired, no email on getAvailableSlots): nothing is booked, even a full free
+// date-time; the reply's options are remembered, so the next try books.
 const fresh = { ...lead, email: 'new@lead.com' };
 const lost = (await call('/bookAppointment', { ...fresh, startTime: '16:00' })).j;
 assert.equal(lost.reason, 'not_offered'); const lostOffer = starts(lost.toolResponse); assert.equal(lostOffer.length, 2);
 assert.equal((await call('/bookAppointment', { ...fresh, startTime: lostOffer[0] })).j.booked, true, 'the re-offered time books');
-const legacy = { ...lead, email: 'legacy@lead.com' };
 const free0 = offers.get('pm@x.com', Date.now())[0];
-assert.equal((await call('/bookAppointment', { ...legacy, startTime: localStartTime(free0, 'Asia/Kolkata') })).j.booked, true, 'full startTime with no offer remembered');
-assert.deepEqual([minuteOfDay('18:00'), minuteOfDay('18:00:00'), minuteOfDay('6 PM'), minuteOfDay('6:30 p.m.'), minuteOfDay('12 am'), minuteOfDay('2026-12-01T13:00:00+05:30'), minuteOfDay('16.15')], [1080, 1080, 1080, 1110, 0, 780, 975]);
-assert.deepEqual([minuteOfDay('2026-12-01'), minuteOfDay('tomorrow'), minuteOfDay('25:00'), minuteOfDay('13 pm'), minuteOfDay('Not Available')], [null, null, null, null, null]);
+const legacy = (await call('/bookAppointment', { ...lead, email: 'legacy@lead.com', startTime: localStartTime(free0, 'Asia/Kolkata') })).j;
+assert.equal(legacy.booked, false); assert.equal(legacy.reason, 'bad_format', 'a full date-time is never accepted');
+assert.deepEqual(['16:00', '09:15', '00:00', '23:45', ' 18:00 '].map(minuteOfDay), [960, 555, 0, 1425, 1080]);
+assert.deepEqual(['9:15', '16:00:00', '4 PM', '16.00', '24:00', '12:60', '2026-12-01T13:00', '1600', '', 'Not Available', undefined].map(minuteOfDay), Array(11).fill(null));
 console.log('booking tests passed');
 assert.equal((await call('/sendGmail', { to: 'a@b.com', subject: 'x', body: 'y' }, 'bad')).s, 401);
 const em = await call('/sendGmail', { to: 'priya@brightloans.com', subject: 'Your VoiceOwl demo is booked', body: 'Hi Priya,\n\nBooked.\n\nRuchika AI, VoiceOwl' });
@@ -367,8 +371,8 @@ assert.equal(SAY.none, 'Failure: No time is free for that request. Ask which oth
 const offT = makeOffers(60);
 const tokyo = await getAvailableSlots({ google: g2, cfg: cfgT, offers: offT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', preferredDay: 'tomorrow' }, now: mon3 });
 assert.match(tokyo.toolResponse, /Option 1: tomorrow, one thirty in the afternoon, startTime 13:30\./);
-const bt = await bookAppointment({ google: g2, cfg: cfgT, offers: offT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', startTime: '2024-11-20T13:30:00Z' }, now: mon3 });
-assert.equal(bt.out.booked, true, 'a wrong year with the offered HH:MM books the offered day');
+const bt = await bookAppointment({ google: g2, cfg: cfgT, offers: offT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', startTime: '13:30' }, now: mon3 });
+assert.equal(bt.out.booked, true, 'the offered HH:MM books the offered day');
 assert.equal(bt.out.prospectTime, 'Tuesday, 24 November 2026, 1:30 PM (Asia/Tokyo)');
 assert.equal(bt.out.salesTime, 'Tuesday, 24 November 2026, 10:00 AM (Asia/Kolkata)');
 console.log('day and time tests passed');

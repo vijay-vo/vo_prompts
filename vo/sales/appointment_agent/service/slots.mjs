@@ -1,6 +1,6 @@
 // Slot maths: all date, time and timezone work lives here, never in the model.
 import crypto from 'node:crypto';
-import { parts, spokenLabel, localDateString, writtenTime, localStartTime, parseStartTime } from './labels.mjs';
+import { parts, spokenLabel, localDateString, writtenTime, localStartTime } from './labels.mjs';
 
 const MIN = 60000;
 export function config(env) {
@@ -77,6 +77,7 @@ export const SAY = {
   calendarDown: 'Failure: The calendar could not be checked. Tell the prospect our team will send them the details on email and WhatsApp.',
   taken: (os) => `Failure: That time was just taken. ${os.length ? offer(os) : 'No other time is free nearby. Ask which other day suits them.'}`,
   noStart: (os) => `Failure: No startTime was passed, so nothing was booked. ${os.length ? offer(os) : 'Ask which other day suits them.'}`,
+  badFormat: (os) => `Failure: startTime was not HH:MM (two-digit hour on a twenty-four-hour clock, a colon, two-digit minutes), so nothing was booked. ${os.length ? offer(os) : 'Ask which other day suits them.'}`,
   notOffered: (os) => `Failure: That time is not one of the times offered. ${os.length ? offer(os) : 'Ask which other day suits them.'}`,
   bookError: 'Failure: The booking did not go through. Tell the prospect our team will send them the details on email and WhatsApp. Do not try to book again.',
 };
@@ -95,15 +96,11 @@ export function makeOffers(ttlMin = 60) {
     get(email, now) { const v = m.get(key(email)); return v && now - v.at <= ttlMin * MIN ? v.list : []; },
   };
 }
-// The time of day in a startTime, as minutes after midnight: "16:00", "16:00:00", "4 PM", "4:15 p.m.", or
-// the time inside a full date-time ("2025-02-17T16:00:00Z"; its date is ignored). null when there is none.
+// startTime accepts one form only: HH:MM, two digits each, 24-hour ("16:00", "09:15"). Minutes after
+// midnight, or null for anything else ("4 PM", "9:00", "16:00:00", a date-time, empty).
 export function minuteOfDay(v) {
-  const t = clean(v).toLowerCase().replace(/\b([ap])\.?\s?m\b\.?/g, '$1m');
-  const m = t.match(/(\d{1,2})(?:[:.](\d{2}))?(?::\d{2}(?:\.\d+)?)?\s*(am|pm)?\s*(?:z|[+-]\d{2}:?\d{2})?$/);
-  if (!m || (m[2] === undefined && !m[3])) return null;
-  let h = +m[1]; const mi = +(m[2] ?? 0);
-  if (m[3]) { if (h < 1 || h > 12) return null; h = h % 12 + (m[3] === 'pm' ? 12 : 0); }
-  return h < 24 && mi < 60 ? h * 60 + mi : null;
+  const m = String(v ?? '').trim().match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+  return m ? +m[1] * 60 + +m[2] : null;
 }
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const NUM = {}, ORDW = {};
@@ -199,11 +196,10 @@ export async function getAvailableSlots({ google, cfg, body, offers = makeOffers
 const NA = 'Not Available';
 export const bookReply = (o) => ({ booked: false, reason: 'error', toolResponse: SAY.bookError, prospectTime: NA, salesTime: NA, meetLink: NA, eventId: NA, ...o });
 
-// startTime is the time of day the prospect chose, as HH:MM in their local time ("16:00"). The service finds
-// it among the times last offered to this prospect (makeOffers) and books that one, with its full date, when
-// it is still free. A full date-time, a "4 PM" or a wrong date is read by its time of day only. With no offer
-// remembered, a full startTime that is a free slot is still booked (the old form). Anything else is answered
-// with options to offer again, which are remembered.
+// startTime is the time of day the prospect chose, as HH:MM in their local time ("16:00"), and nothing else.
+// The service finds it among the times last offered to this prospect (makeOffers) and books that one, with its
+// full date, when it is still free. Any other form (no_start_time, bad_format) or an HH:MM that was not offered
+// (not_offered) books nothing and is answered with options to offer again, which are remembered.
 export async function bookAppointment({ google, cfg, body, offers = makeOffers(), now = Date.now() }) {
   const tz = body.timezone;
   const busy = await google.busy(now, now + (cfg.windowDays + 1) * 86400000);
@@ -213,7 +209,6 @@ export async function bookAppointment({ google, cfg, body, offers = makeOffers()
   const minute = minuteOfDay(body.startTime);
   const hits = minute === null ? [] : offered.filter(ms => minuteIn(ms, tz) === minute);
   let startMs = hits.length === 1 ? hits[0] : null;
-  if (startMs === null && !offered.length) { const full = parseStartTime(body.startTime, tz); if (full !== null && isFree(full)) startMs = full; }
   const again = (cs) => { offers.set(body.email, cs, now); return cs.map(c => asOption(c.startMs, tz, now)); };
   const id = startMs === null ? '' : crypto.createHash('sha256').update(`${Math.round(startMs / MIN)}|${String(body.email).toLowerCase()}`).digest('hex').slice(0, 40);
   const ok = (ev) => bookReply({ booked: true, reason: 'booked',
@@ -232,7 +227,8 @@ export async function bookAppointment({ google, cfg, body, offers = makeOffers()
     const still = offered.filter(isFree).map(ms => ({ startMs: ms }));
     const opts = again(still.length ? still : nearest(free, now, tz));
     const missing = !clean(body.startTime) || /^[-\s]*$/.test(String(body.startTime));
-    return { status: 200, out: bookReply({ reason: missing ? 'no_start_time' : 'not_offered', toolResponse: (missing ? SAY.noStart : SAY.notOffered)(opts) }) };
+    const [reason, say] = missing ? ['no_start_time', SAY.noStart] : minute === null ? ['bad_format', SAY.badFormat] : ['not_offered', SAY.notOffered];
+    return { status: 200, out: bookReply({ reason, toolResponse: say(opts) }) };
   }
   const endMs = startMs + cfg.slotMin * MIN;
   const company = clean(body.company), notes = clean(body.appointmentNotes);

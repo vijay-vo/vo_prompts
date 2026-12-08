@@ -713,13 +713,17 @@ offered, in the form it already gets right; the service keeps the dates. The par
   replaces the older one. In memory only: a restart forgets them, and the next booking answers with fresh options.
 - The toolResponse shows `startTime HH:MM` (e.g. `startTime 16:00`), no date. Two offered times never share an HH:MM
   (pickTwo and the nearest-two picks skip a second time with the same time of day), so an HH:MM names one option.
-- bookAppointment reads only the time of day (`16:00`, `16:00:00`, `4 PM`, `6:30 p.m.`, or a full date-time with any
-  date or `Z`), books the remembered option with that HH:MM when still free, answers slot_taken with new options when
-  not, and otherwise not_offered with the offer again ("That time is not one of the times offered."). With no offer
-  remembered, a full free `YYYY-MM-DDTHH:MM:SS` still books (the old form).
+- bookAppointment accepts startTime ONLY as `HH:MM` (decided by the user the same day: one form, nothing more; the
+  first build also read `4 PM` or a date-time by its time of day, removed). Any other form books nothing (`bad_format`,
+  the offer again); an HH:MM not offered is `not_offered`; a taken one `slot_taken` with new options; with no offer
+  remembered nothing books, even a full free date-time.
 - Prompt: STARTTIME IS COPIED, NEVER WRITTEN became STARTTIME IS THE TIME THEY CHOSE, AS HH:MM (line 1); THE BOOKING,
   the failure path, the tool list and the pre-output check point to it; every "copied character for character" is gone.
 - Platform to do: add `email` (from the contact) to getAvailableSlots' body; change bookAppointment's startTime
-  description to "the HH:MM of the option the prospect chose, e.g. 16:00".
-- Tests (`node test.mjs`, mock calendar): the three live failures (`2025-02-17T..:..:00Z`, `18:00` style, `4 PM`) now book
-  the offered time; a time not offered gets the same offer again; a lost offer gets fresh options that then book.
+  description to "Only the HH:MM of the option the prospect chose (two-digit hour on a twenty-four-hour clock, a colon, two-digit minutes), nothing else.".
+- No sample time in the prompt or in a Failure reply: HH:MM is described in words (two-digit hour on a twenty-four-hour
+  clock, a colon, two-digit minutes), since the agent once copied example times.
+- default/default.txt keeps the {{placeholders}} (what ships); default/default_test.txt is the same prompt with the test
+  values filled in (Vijay, Brightloans Financial Services, Lending), for test calls. Change default.txt, then refill the test copy.
+- Tests (`node test.mjs`, mock calendar): the offered HH:MM books its day; the live failure forms (`2025-02-17T..:..:00Z`,
+  `HH:MM:00`, `4 PM`, `9:15`) are bad_format with the offer again; a lost offer gets fresh options that then book.
