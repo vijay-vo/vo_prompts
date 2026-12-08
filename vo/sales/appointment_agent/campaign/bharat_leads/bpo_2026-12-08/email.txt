@@ -6,16 +6,16 @@ Gartner predicts that by 2029, agentic AI will resolve 80% of common customer se
 
 Yet most BPOs are still stuck with three problems:
 
-● Employee attrition: 30 to 45% a year, so they are always hiring and retraining.
-● Customer attrition: uneven service quality drives customers away.
-● Technology lag: competitors automate what they still do by hand.
+🔴 Employee attrition: 30 to 45% a year, so they are always hiring and retraining.
+🔴 Customer attrition: uneven service quality drives customers away.
+🔴 Technology lag: competitors automate what they still do by hand.
 
 All three can be fixed, and none needs a big budget to start.
 
 Here’s how VoiceOwl helps:
-✓ Zero attrition: AI agents never quit.
-✓ Consistent quality: the same tone on every call, even in regional dialects.
-✓ Always on: high-volume outbound calling from 9am to 9pm, 7 days a week.
+✅ Zero attrition: AI agents never quit.
+✅ Consistent quality: the same tone on every call, even in regional dialects.
+✅ Always on: high-volume outbound calling from 9am to 9pm, 7 days a week.
 
 Your platform + our voice agents = a lot more connected calls for your clients.
 
