@@ -7,11 +7,9 @@ Most developers don’t lose buyers to better projects. They lose them to whoeve
 • Sales teams spend hours chasing missed calls instead of meeting serious buyers.
 
 At VoiceOwl.ai, we’ve built an omnichannel conversational AI platform that manages the end-to-end buyer journey, from the first enquiry to site visit booking, working alongside your sales team:
-→ Every new enquiry gets a call within a minute, day or night, in the buyer’s preferred language.
-→ Interested buyers get their site visits booked and confirmed while their interest is still fresh.
-→ Undecided buyers receive timely follow-ups across calls and WhatsApp until they are ready to visit.
-
-Would you be open to a 15-minute call later this week or early next week to explore how this could work for {{Company First Name}}?
+✓ Every new enquiry gets a call within a minute, day or night, in the buyer’s preferred language.
+✓ Interested buyers get their site visits booked and confirmed while their interest is still fresh.
+✓ Undecided buyers receive timely follow-ups across calls and WhatsApp until they are ready to visit.
 
 YEAR-END OFFER, UNTIL 31 DECEMBER
 500K free AI calling minutes for {{Company First Name}}
