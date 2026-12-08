@@ -67,6 +67,8 @@ export function makeApp(env, google = makeGoogle(env), offers) {
     const tool = ['/getAvailableSlots', '/bookAppointment'].includes(req.url);
     const send = (code, obj) => {
       if (tool) obj = { returnCode: code === 200 && obj.reason !== 'error' ? 200 : 500, ...obj };
+      // The booking tools' reply goes to the terminal too, under the request line; email addresses masked.
+      if (tool) console.log(new Date().toISOString(), req.url, '->', JSON.stringify(obj).replace(/[^\s"@]+@[^\s"@]+\.[^\s"@]+/g, '***'));
       res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj));
     };
     try {
