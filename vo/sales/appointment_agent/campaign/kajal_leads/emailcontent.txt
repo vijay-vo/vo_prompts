@@ -1,0 +1,14 @@
+Hi {First name},
+
+Most developers don’t lose buyers to better projects. They lose them to whoever calls first.
+
+• Many enquiries come from overseas buyers and land after office hours.
+• Callbacks happen the next morning, often after the buyer has already spoken to another developer.
+• Sales teams spend hours chasing missed calls instead of meeting serious buyers.
+
+At VoiceOwl.ai, we’ve built an omnichannel conversational AI platform that manages the end-to-end buyer journey, from the first enquiry to site visit booking, working alongside your sales team:
+→ Every new enquiry gets a call within a minute, day or night, in the buyer’s preferred language.
+→ Interested buyers get their site visits booked and confirmed while their interest is still fresh.
+→ Undecided buyers receive timely follow-ups across calls and WhatsApp until they are ready to visit.
+
+Would you be open to a 20-minute call later this week or early next week to explore how this could work for {Company}?
