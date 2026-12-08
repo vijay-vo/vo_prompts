@@ -8,5 +8,5 @@
   "inlineImages": {
     "voiceowl-logo": "../voiceowl-logo.png"
   },
-  "values": {}
+  "values": { "Company First Name": "Currys" }
 }
