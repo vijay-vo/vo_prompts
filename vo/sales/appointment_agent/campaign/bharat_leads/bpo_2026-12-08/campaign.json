@@ -1,0 +1,12 @@
+{
+  "name": "bpo_2026-12-08",
+  "from": "ruchika@voiceowl.ai",
+  "list": "bpo.csv",
+  "subject": "{{First Name}}, 3.8x the conversations for your BPO clients, at no extra cost",
+  "html": "email.html",
+  "text": "email.txt",
+  "inlineImages": {
+    "voiceowl-logo": "../voiceowl-logo.png"
+  },
+  "values": { "Company First Name": "UiPath" }
+}
