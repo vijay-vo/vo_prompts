@@ -73,6 +73,7 @@ Everything is in the **prospect's own time**: the model never sees IST or UTC.
 | Body key | Set by | Accepted values |
 |---|---|---|
 | timezone | platform, from the contact (hidden from the model) | an IANA name: Asia/Kolkata, America/New_York, Asia/Tokyo (required) |
+| email | platform, from the contact (hidden from the model) | the prospect's email, the same value bookAppointment gets (needed since 2026-12-08: the service remembers the times it offered under it) |
 | preferredDay | model, only when the prospect named a day | exactly one of: `today`, `tomorrow`, `day after tomorrow`, `monday` ... `sunday`, `in N days` (digits, e.g. `in 4 days`), or the date of the month as digits `1` to `31` (e.g. `30`) |
 | preferredTime | model, only when the prospect named a time | `morning` (before 12), `afternoon` (12 to 4 PM), `evening` (4 PM on), or an exact 24-hour time `HH:MM` such as `16:00`. The model confirms an hour like "at four" (morning or afternoon?) before passing it |
 
@@ -91,11 +92,13 @@ Examples the service receives:
 - "On the 27th, afternoon": `{"timezone":"America/New_York","preferredDay":"27","preferredTime":"afternoon"}`
 - "In three days": `{"timezone":"Asia/Tokyo","preferredDay":"in 3 days"}`
 
-Result: `returnCode`, then the toolResponse. Each option has its time in words (spoken) and its `startTime` (copied into
-bookAppointment, never spoken), the prospect's local time:
+Result: `returnCode`, then the toolResponse. Each option has its time in words (spoken) and its `startTime` as `HH:MM`
+(passed to bookAppointment, never spoken), the prospect's local time of day. The service remembers the full date and
+time of every option it offered, per email, for 60 minutes (`OFFER_TTL_MINUTES`); a newer offer replaces the older one.
+Two offered times never share an HH:MM, so the HH:MM always names exactly one of them:
 
 ```json
-{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: tomorrow, four in the evening, startTime 2026-11-25T16:00:00. Option 2: tomorrow, five in the evening, startTime 2026-11-25T17:00:00. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose."}
+{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: tomorrow, four in the evening, startTime 16:00. Option 2: tomorrow, five in the evening, startTime 17:00. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose."}
 ```
 
 Platform field for this reply: **toolResponse** (changed 2026-11-27: the prompt reads only this field for both tools and ignores every other field, including Agent Message).
@@ -107,9 +110,9 @@ Every toolResponse starts with `Success:` or `Failure:`. All of them:
 | Case | toolResponse |
 |---|---|
 | Two free | `Success: Two times are free. Option 1: …, startTime …. Option 2: …, startTime …. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose.` |
-| One free | `Success: One time is free. The one free time is Wednesday, twelve noon, startTime 2026-11-25T12:00:00. Offer it in words, never the startTime, and ask if it works. To book, pass this startTime.` |
+| One free | `Success: One time is free. The one free time is Wednesday, twelve noon, startTime 12:00. Offer it in words, never the startTime, and ask if it works. To book, pass this startTime.` |
 | Nothing free | `Failure: No time is free for that request. Ask which other day suits them.` |
-| Exact time asked, free | `Success: That time is free: tomorrow, four in the evening, startTime 2026-11-25T16:00:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.` |
+| Exact time asked, free | `Success: That time is free: tomorrow, four in the evening, startTime 16:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.` |
 | Exact time asked, not available | `Failure: That time is not available. Option 1: …, startTime …. Option 2: …, startTime …. Offer both in words, never the startTime, and ask which works better. To book, pass the startTime of the option they choose.` |
 | Weekend asked (Saturday, Sunday, or a date that falls on one) | `Failure: Calls are Monday to Friday only. Ask which weekday suits them.` |
 | Day already passed (yesterday, or a date earlier this month) | `Failure: That day has passed. Ask which day suits them.` |
@@ -125,7 +128,7 @@ Every toolResponse starts with `Success:` or `Failure:`. All of them:
 
 | Body key | Set by | Value | Required |
 |---|---|---|---|
-| startTime | model | copied from the chosen option, e.g. `2026-11-25T16:00:00` (prospect's local time) | yes |
+| startTime | model | the `HH:MM` of the chosen option, e.g. `16:00` (prospect's local time of day, 24-hour) | yes |
 | appointmentNotes | model | one English line: their problem, any colleague, any email request, or "none" | no |
 | email | platform, from the contact | priya@brightloans.com | yes |
 | timezone | platform, from the contact | Asia/Kolkata | yes |
@@ -136,16 +139,18 @@ Every toolResponse starts with `Success:` or `Failure:`. All of them:
 Example the service receives:
 
 ```json
-{"startTime":"2026-11-25T16:00:00","appointmentNotes":"weekend leads wait until Monday, half are lost",
+{"startTime":"16:00","appointmentNotes":"weekend leads wait until Monday, half are lost",
  "email":"priya@brightloans.com","timezone":"Asia/Kolkata","fname":"Priya","lname":"Sharma",
  "company":"BrightLoans Financial Services Pvt Ltd"}
 ```
 
-The service books the startTime only when it is still one of the free slots (15-minute grid, both working hours,
-within 15 days, free in Google).
-startTime is Google Calendar's own `dateTime` form with no offset (`YYYY-MM-DDTHH:MM:SS`, prospect's local time). The
-event is created with `start: { dateTime: startTime, timeZone: <prospect's IANA timezone> }` (same for end), and Google
-shows it in Ruchika's calendar in IST. A startTime ending in `Z` or an offset is a different moment and is refused. Result when booked:
+The service finds the startTime's time of day among the times it last offered this email and books that one, with its
+full date, when it is still free (15-minute grid, both working hours, within 15 days, free in Google). Only the time of
+day counts: `16:00`, `16:00:00`, `4 PM`, or a full date-time with a wrong date or a `Z` (`2025-02-17T16:00:00Z`) all
+book the offered 4 PM. With no offer remembered (service restart, expired, no email on getAvailableSlots), a full
+`YYYY-MM-DDTHH:MM:SS` that is a free slot is still booked; anything else gets two options, which are remembered.
+The event is created in Google Calendar's own form, `start: { dateTime: <offered local date and time>, timeZone:
+<prospect's IANA timezone> }` (same for end), and Google shows it in Ruchika's calendar in IST. Result when booked:
 
 ```json
 {"returnCode":200,"booked":true,"reason":"booked",
@@ -160,7 +165,7 @@ For a New York prospect at 11:00 AM their time: `prospectTime` "Wednesday, 25 No
 
 Not booked (each comes with the two free times nearest the one asked, so the model offers them at once):
 - Taken meanwhile: `{"returnCode":200,"booked":false,"reason":"slot_taken","toolResponse":"Failure: That time was just taken. Option 1: …, startTime …. Option 2: …","prospectTime":"Not Available","salesTime":"Not Available","meetLink":"Not Available","eventId":"Not Available"}`
-- Wrong or garbled startTime: `{"returnCode":200,"booked":false,"reason":"not_offered","toolResponse":"Failure: That startTime is not a free time. Option 1: …", …the same four "Not Available" fields}`
+- A time that is not one of the offered times, or no time at all: `{"returnCode":200,"booked":false,"reason":"not_offered","toolResponse":"Failure: That time is not one of the times offered. Option 1: …", …the same four "Not Available" fields}`
 - Error: `{"returnCode":500,"booked":false,"reason":"error","toolResponse":"Failure: The booking did not go through. Tell the prospect our team will send them the details on email and WhatsApp. Do not try to book again.", …the same four "Not Available" fields}`
 
 A repeat of a booking that already went through answers booked again, with no second event.
@@ -280,8 +285,8 @@ wrongNumber: no message; the journey ends.
 1. Upload columns: Contact, fname, lname, company, industry, industryPitch, email, timezone, defaultLanguage, priorContext.
    Not Available where unknown; valid timezone and email.
 2. Agent variables: fname, company, industry, industryPitch, priorContext. Nothing else. defaultLanguage is set on the platform as the first message's language and the ASR language hint.
-3. getAvailableSlots: timezone added by the platform; preferredDay and preferredTime from the model.
-4. bookAppointment: startTime and appointmentNotes from the model; email, timezone, fname, lname, company added by the platform.
+3. getAvailableSlots: timezone and email added by the platform; preferredDay and preferredTime from the model.
+4. bookAppointment: startTime (HH:MM) and appointmentNotes from the model; email, timezone, fname, lname, company added by the platform.
 5. Save bookAppointment's `prospectTime`, `salesTime` and `meetLink` as call variables `bookedTime`, `salesTime` and `meetLink`.
 6. PCA inputs as in section 6 (bookedSlot, inviteAccepted, askedIfAI removed 2026-11-25); three message fields mapped; emailStatus and correctedEmail gone.
 7. sendGmail tool after the PCA: to, subject, body (section 5a). Token from `node auth.mjs` with the Gmail scopes.

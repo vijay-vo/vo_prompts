@@ -700,3 +700,26 @@ answers, and the pre-output check never checked length. Decided by the user (APP
 - Pre-output check asks the length.
 - KNOWLEDGE BASE: WHY VOICE AI (urgent calls, no wait, own language, peaks without hiring, logged in their systems,
   people free for calls that need a person, voice vs chat bots). Facts approved by the user.
+
+## 28. startTime is the HH:MM of the chosen option; the service remembers the offer (2026-12-08)
+The third time the model wrote startTime itself: sections 19 and 21 (a year from its training, `Z` added, hour right),
+and now `18:00` with no date. Every time the hour was right and the date was not: the model rebuilds the value from the
+time it spoke and agreed with the prospect, not from the toolResponse, so more copy rules in the prompt could not fix it.
+`18:00` is also the HH:MM form the prompt gives for preferredTime. The platform keeps the full toolResponse in context
+(confirmed by the user), so the value was there to copy. Decided by the user: the agent passes only the time of day it
+offered, in the form it already gets right; the service keeps the dates. The parameter is still named startTime.
+- getAvailableSlots also gets `email` from the platform. Every toolResponse that offers times (getAvailableSlots and the
+  failed bookAppointment replies) is remembered per email as moments, for `OFFER_TTL_MINUTES` (60); a newer offer
+  replaces the older one. In memory only: a restart forgets them, and the next booking answers with fresh options.
+- The toolResponse shows `startTime HH:MM` (e.g. `startTime 16:00`), no date. Two offered times never share an HH:MM
+  (pickTwo and the nearest-two picks skip a second time with the same time of day), so an HH:MM names one option.
+- bookAppointment reads only the time of day (`16:00`, `16:00:00`, `4 PM`, `6:30 p.m.`, or a full date-time with any
+  date or `Z`), books the remembered option with that HH:MM when still free, answers slot_taken with new options when
+  not, and otherwise not_offered with the offer again ("That time is not one of the times offered."). With no offer
+  remembered, a full free `YYYY-MM-DDTHH:MM:SS` still books (the old form).
+- Prompt: STARTTIME IS COPIED, NEVER WRITTEN became STARTTIME IS THE TIME THEY CHOSE, AS HH:MM (line 1); THE BOOKING,
+  the failure path, the tool list and the pre-output check point to it; every "copied character for character" is gone.
+- Platform to do: add `email` (from the contact) to getAvailableSlots' body; change bookAppointment's startTime
+  description to "the HH:MM of the option the prospect chose, e.g. 16:00".
+- Tests (`node test.mjs`, mock calendar): the three live failures (`2025-02-17T..:..:00Z`, `18:00` style, `4 PM`) now book
+  the offered time; a time not offered gets the same offer again; a lost offer gets fresh options that then book.

@@ -5,8 +5,8 @@ never by the model. Plain Node 20, no packages to install.
 
 | Platform tool | Route | Body the platform sends |
 |---|---|---|
-| getAvailableSlots | `POST /getAvailableSlots` | injected by the platform: `timezone`; from the model: `preferredDay` (one of: today, tomorrow, day after tomorrow, monday...sunday, `in N days`, or a date `1`-`31`), `preferredTime` (morning/afternoon/evening or `HH:MM` 24-hour) |
-| bookAppointment | `POST /bookAppointment` | from the model: `startTime` (copied from the chosen option), `appointmentNotes`; injected by the platform: `email`, `timezone`, `fname`, `lname`, `company` |
+| getAvailableSlots | `POST /getAvailableSlots` | injected by the platform: `timezone`, `email`; from the model: `preferredDay` (one of: today, tomorrow, day after tomorrow, monday...sunday, `in N days`, or a date `1`-`31`), `preferredTime` (morning/afternoon/evening or `HH:MM` 24-hour) |
+| bookAppointment | `POST /bookAppointment` | from the model: `startTime` (the chosen option's `HH:MM`), `appointmentNotes`; injected by the platform: `email`, `timezone`, `fname`, `lname`, `company` |
 | sendGmail (after the PCA) | `POST /sendGmail` | `to` (contact email), `subject` (PCA emailSubject), `body` (PCA emailMessage), optional `html` (sent with `body` as the plain-text version); "none" sends nothing. Every mail carries the header `X-VoiceOwl-Agent: ruchika-ai` (older mails with `tanya` still count as the agent's); the reply has `messageId` and `threadId`. See docs/GMAIL_SETUP.md |
 | email replies | `POST /checkReplies`, `POST /pendingReplies`, `POST /replyInThread` | `{}`, `{}`, `{messageId, body}`. New mail is checked against the gate; mails Ruchika AI may answer wait in `/pendingReplies`; her answer goes out in the same thread. See docs/GMAIL_SETUP.md section 8 |
 | emailContext (before a call) | `POST /emailContext` | `email`, optional `threadId`; returns the last 5 emails with that address as dated lines, for priorContext. See docs/GMAIL_SETUP.md section 7 |
@@ -19,7 +19,7 @@ also has `prospectTime`, `salesTime`, `meetLink` and `eventId`. Full mapping wit
 Every request needs the header `x-api-key: <API_KEY from .env>`.
 
 Responses:
-- `/getAvailableSlots` → `{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: today, four in the evening, startTime 2026-11-24T16:00. Option 2: ..."}`
+- `/getAvailableSlots` → `{"returnCode":200,"toolResponse":"Success: Two times are free. Option 1: today, four in the evening, startTime 16:00. Option 2: ..."}`
 - `/bookAppointment` → always the same eight fields (returnCode first): `{"returnCode":200|500,"booked":true|false,"reason":"booked"|"slot_taken"|"not_offered"|"no_start_time"|"error","toolResponse":"...","prospectTime":"...","salesTime":"...","meetLink":"...","eventId":"..."}`;
   when not booked the last four are "Not Available" (slot_taken and not_offered offer new times)
 
@@ -28,9 +28,11 @@ Responses:
   11 PM, Monday to Friday) AND the prospect's own 9 AM to 7 PM, Monday to Friday.
 - At least 10 minutes' notice (a call at 3:00 PM can book 3:15 PM), up to 15 days ahead, earliest
   first. The second offer is the first free slot at least 60 minutes after the first, else at
-  least 30 minutes after it, else the next free slot. `AVOID_FRIDAY=1` skips the prospect's Fridays when other days exist (off).
-- Booking takes the startTime only when it is still one of the free slots; otherwise it offers the two
-  free slots nearest to it. The model cannot book a time that was never free.
+  least 30 minutes after it, else the next free slot, and never at the same time of day (HH:MM) as the first. `AVOID_FRIDAY=1` skips the prospect's Fridays when other days exist (off).
+- Every offer is remembered per email for `OFFER_TTL_MINUTES` (60); the newest replaces the older one, and a restart
+  forgets them. Booking reads only the time of day in startTime (`16:00`, `4 PM`, or a full date-time with a wrong date),
+  finds it among the offered times and books that one when it is still free; otherwise it offers times again. With no
+  offer remembered, a full free `YYYY-MM-DDTHH:MM:SS` still books. The model cannot book a time that was never free.
 - Booking creates the event with a Google Meet link and emails the invite at once
   (`sendUpdates=all`). A retried booking of the same slot and email answers "booked" again
   instead of creating a second event.

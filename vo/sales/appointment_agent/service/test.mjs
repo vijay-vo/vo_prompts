@@ -2,77 +2,105 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import { makeApp } from './server.mjs';
 import { makeGoogle } from './google.mjs';
-import { parts } from './labels.mjs';
+import { parts, localStartTime } from './labels.mjs';
+import { makeOffers, minuteOfDay } from './slots.mjs';
 
 const env = { GOOGLE_MOCK: '1', API_KEY: 'k' };
 const google = makeGoogle(env);
-const srv = http.createServer(makeApp(env, google));
+const offers = makeOffers(60);
+const srv = http.createServer(makeApp(env, google, offers));
 await new Promise(r => srv.listen(0, r));
 const base = `http://127.0.0.1:${srv.address().port}`;
 const call = async (path, body, key = 'k') => { const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key }, body: JSON.stringify(body) }); return { s: r.status, j: await r.json() }; };
 
-const starts = (tr) => [...tr.matchAll(/startTime (\d{4}-\d\d-\d\dT\d\d:\d\d:00)/g)].map(m => m[1]);
+const starts = (tr) => [...tr.matchAll(/startTime (\d\d:\d\d)\b/g)].map(m => m[1]);
 const unauth = await call('/getAvailableSlots', { timezone: 'Asia/Kolkata' }, 'bad');
 assert.equal(unauth.s, 401); assert.equal(unauth.j.returnCode, 500, 'returnCode is only 200 or 500');
 const badTz = await call('/getAvailableSlots', { timezone: 'Nope/Zone' });
 assert.equal(badTz.s, 400); assert.equal(badTz.j.returnCode, 500);
 
+// startTime in a toolResponse is the HH:MM of a remembered offer (the full time stays in the service).
 for (const tz of ['Asia/Kolkata', 'America/New_York', 'Europe/London', 'Asia/Dubai', 'America/Los_Angeles', 'Asia/Tokyo']) {
-  const { j } = await call('/getAvailableSlots', { timezone: tz });
+  const who = `x@${tz.replace('/', '-').toLowerCase()}.com`;
+  const { j } = await call('/getAvailableSlots', { timezone: tz, email: who });
   assert.deepEqual(Object.keys(j), ['returnCode', 'toolResponse'], 'returnCode first, then the toolResponse');
   assert.equal(j.returnCode, 200);
   console.log(tz.padEnd(20), j.toolResponse);
-  for (const st of starts(j.toolResponse)) {
-    const ms = parseStartTime(st, tz);
+  assert.ok(!/\d{4}-\d\d-\d\d/.test(j.toolResponse), 'no date in the toolResponse');
+  const kept = offers.get(who, Date.now());
+  assert.deepEqual(kept.map(ms => localStartTime(ms, tz).slice(11, 16)), starts(j.toolResponse), 'the offer is remembered, in the order offered');
+  assert.notEqual(starts(j.toolResponse)[0], starts(j.toolResponse)[1], 'two offered times never share an HH:MM');
+  for (const ms of kept) {
     const p = parts(ms, tz), q = parts(ms, 'Asia/Kolkata');
-    assert.equal(localStartTime(ms, tz), st, 'startTime is the prospect local time');
     assert.ok(p.h >= 9 && p.h * 60 + p.mi + 15 <= 19 * 60, `${tz} prospect hours`);
     assert.ok(q.h >= 9 && q.h * 60 + q.mi + 15 <= 23 * 60, 'sales hours');
     assert.ok(p.wd >= 1 && p.wd <= 5 && q.wd >= 1 && q.wd <= 5, 'weekdays');
   }
 }
-const first = (await call('/getAvailableSlots', { timezone: 'Asia/Kolkata' })).j.toolResponse;
-assert.match(first, /^Success: Two times are free\. Option 1: .+, startTime \S+\. Option 2: .+, startTime \S+\. Offer both in words, never the startTime/);
-const a = starts(first);
-assert.equal(a.length, 2);
-assert.ok(parseStartTime(a[1], 'Asia/Kolkata') - parseStartTime(a[0], 'Asia/Kolkata') >= 3600000, 'two slots 1h apart');
-for (const st of starts((await call('/getAvailableSlots', { timezone: 'Asia/Kolkata', preferredTime: 'afternoon' })).j.toolResponse)) {
-  const h = parts(parseStartTime(st, 'Asia/Kolkata'), 'Asia/Kolkata').h; assert.ok(h >= 12 && h < 16);
-}
-
 const lead = { timezone: 'Asia/Kolkata', email: 'priya@brightloans.com', fname: 'Priya', lname: 'Not Available', company: 'BrightLoans', appointmentNotes: 'weekend leads' };
-assert.equal((await call('/bookAppointment', { ...lead, startTime: a[0], email: 'not-an-email' })).j.reason, 'error');
-const odd = (await call('/bookAppointment', { ...lead, startTime: a[0].replace(/:\d\d:00$/, ':07:00') })).j;
-assert.equal(odd.booked, false); assert.equal(odd.reason, 'not_offered'); assert.match(odd.toolResponse, /^Failure: That startTime is not a free time\. Option 1: /);
-const garbled = (await call('/bookAppointment', { ...lead, startTime: 'tomorrow 4 PM' })).j;
-assert.equal(garbled.reason, 'not_offered'); assert.equal(starts(garbled.toolResponse).length, 2, 'a garbled startTime gets two real options');
+const first = (await call('/getAvailableSlots', { timezone: 'Asia/Kolkata', email: lead.email })).j.toolResponse;
+assert.match(first, /^Success: Two times are free\. Option 1: .+, startTime \d\d:\d\d\. Option 2: .+, startTime \d\d:\d\d\. Offer both in words, never the startTime/);
+const a = starts(first), aMs = offers.get(lead.email, Date.now());
+assert.equal(a.length, 2);
+assert.ok(aMs[1] - aMs[0] >= 3600000, 'two slots 1h apart');
+await call('/getAvailableSlots', { timezone: 'Asia/Kolkata', email: 'pm@x.com', preferredTime: 'afternoon' });
+for (const ms of offers.get('pm@x.com', Date.now())) { const h = parts(ms, 'Asia/Kolkata').h; assert.ok(h >= 12 && h < 16); }
+
+assert.equal((await call('/bookAppointment', { ...lead, startTime: a[1], email: 'not-an-email' })).j.reason, 'error');
+// What the model got wrong on live calls: a time not offered, nothing, a self-written date with the right hour.
+const odd = (await call('/bookAppointment', { ...lead, startTime: a[0].replace(/:\d\d$/, ':07') })).j;
+assert.equal(odd.booked, false); assert.equal(odd.reason, 'not_offered'); assert.match(odd.toolResponse, /^Failure: That time is not one of the times offered\. Option 1: /);
+assert.deepEqual(starts(odd.toolResponse), a, 'a time not offered gets the same offer again');
+const garbled = (await call('/bookAppointment', { ...lead, startTime: 'tomorrow' })).j;
+assert.equal(garbled.reason, 'not_offered'); assert.equal(starts(garbled.toolResponse).length, 2, 'a startTime with no time gets two real options');
 for (const st of [undefined, '', '-']) {
   const r = (await call('/bookAppointment', { ...lead, startTime: st })).j;
   assert.equal(r.reason, 'no_start_time'); assert.match(r.toolResponse, /^Failure: No startTime was passed, so nothing was booked\. Option 1: /);
 }
-const b1 = await call('/bookAppointment', { ...lead, startTime: a[0] });
-assert.equal(b1.j.booked, true); assert.match(b1.j.toolResponse, /^Success: The call is booked for .+ Do not push them/);
-assert.match(b1.j.prospectTime, /^\w+day, \d+ \w+ \d{4}, \d+:\d\d (AM|PM) \(Asia\/Kolkata\)$/);
-assert.match(b1.j.salesTime, /\(Asia\/Kolkata\)$/); assert.ok(b1.j.meetLink.startsWith('https://meet.google.com/')); assert.ok(b1.j.eventId);
 const KEYS = ['returnCode', 'booked', 'reason', 'toolResponse', 'prospectTime', 'salesTime', 'meetLink', 'eventId'];
-assert.deepEqual(Object.keys(b1.j), KEYS); assert.equal(b1.j.reason, 'booked'); assert.equal(b1.j.returnCode, 200);
 for (const r of [odd, garbled]) { assert.deepEqual(Object.keys(r), KEYS); assert.equal(r.returnCode, 200, 'a Failure answer is still 200'); assert.equal(r.prospectTime, 'Not Available'); assert.equal(r.eventId, 'Not Available'); }
+// The Nov 30 failure: year from training, seconds and Z added, hour right. Booked by its time of day.
+const b1 = await call('/bookAppointment', { ...lead, startTime: `2025-02-17T${a[0]}:00Z` });
+assert.equal(b1.j.booked, true, 'a self-written date with the offered hour books the offered time'); assert.match(b1.j.toolResponse, /^Success: The call is booked for .+ Do not push them/);
+assert.match(b1.j.prospectTime, /^\w+day, \d+ \w+ \d{4}, \d+:\d\d (AM|PM) \(Asia\/Kolkata\)$/);
+assert.equal(b1.j.prospectTime.match(/\d+:\d\d (AM|PM)/)[0], (() => { const p = parts(aMs[0], 'Asia/Kolkata'); return `${p.h % 12 || 12}:${String(p.mi).padStart(2, '0')} ${p.h < 12 ? 'AM' : 'PM'}`; })());
+assert.match(b1.j.salesTime, /\(Asia\/Kolkata\)$/); assert.ok(b1.j.meetLink.startsWith('https://meet.google.com/')); assert.ok(b1.j.eventId);
+assert.deepEqual(Object.keys(b1.j), KEYS); assert.equal(b1.j.reason, 'booked'); assert.equal(b1.j.returnCode, 200);
 const badMail = (await call('/bookAppointment', { ...lead, startTime: a[0], email: 'nope' }));
 assert.equal(badMail.s, 400); assert.deepEqual(Object.keys(badMail.j), KEYS); assert.equal(badMail.j.reason, 'error'); assert.equal(badMail.j.returnCode, 500);
 const retry = await call('/bookAppointment', { ...lead, startTime: a[0] });
 assert.equal(retry.j.booked, true, 'retried booking answers booked');
+// Someone else who was offered the same time finds it taken, and gets two other times.
+await call('/getAvailableSlots', { timezone: 'Asia/Kolkata', email: 'other@x.com' });
+assert.ok(!offers.get('other@x.com', Date.now()).includes(aMs[0]), 'the booked slot is no longer offered');
+offers.set('other@x.com', [{ startMs: aMs[0] }], Date.now());
 const b2 = await call('/bookAppointment', { ...lead, startTime: a[0], email: 'other@x.com' });
 assert.equal(b2.j.booked, false); assert.equal(b2.j.reason, 'slot_taken'); assert.deepEqual(Object.keys(b2.j), KEYS); assert.equal(b2.j.meetLink, 'Not Available');
-assert.match(b2.j.toolResponse, /^Failure: That time was just taken\. Option 1: /); assert.ok(!starts(b2.j.toolResponse).includes(a[0]), 'taken time not re-offered');
-assert.ok(!starts((await call('/getAvailableSlots', { timezone: 'Asia/Kolkata' })).j.toolResponse).includes(a[0]), 'booked slot no longer offered');
-
-// New York: startTime and the read-back are New York time; salesTime is IST.
-const ny = starts((await call('/getAvailableSlots', { timezone: 'America/New_York' })).j.toolResponse);
-if (ny.length) {
-  const bn = (await call('/bookAppointment', { ...lead, timezone: 'America/New_York', email: 'dan@harbor.com', startTime: ny[0] })).j;
-  assert.equal(bn.booked, true); assert.match(bn.prospectTime, /\(America\/New_York\)$/); assert.match(bn.salesTime, /\(Asia\/Kolkata\)$/);
-  assert.equal(bn.prospectTime.match(/\d+:\d\d (AM|PM)/)[0], (() => { const p = parts(parseStartTime(ny[0], 'America/New_York'), 'America/New_York'); return `${p.h % 12 || 12}:${String(p.mi).padStart(2, '0')} ${p.h < 12 ? 'AM' : 'PM'}`; })());
+assert.match(b2.j.toolResponse, /^Failure: That time was just taken\. Option 1: /); assert.ok(!offers.get('other@x.com', Date.now()).includes(aMs[0]), 'taken time not re-offered');
+// The latest failure: "18:00" with no date, and "4 PM" style, both book the offered time with that HH:MM.
+const ny = 'dan@harbor.com';
+const nyOffer = starts((await call('/getAvailableSlots', { timezone: 'America/New_York', email: ny })).j.toolResponse);
+if (nyOffer.length === 2) {
+  const nyMs = offers.get(ny, Date.now());
+  const [hh, mm] = nyOffer[1].split(':').map(Number);
+  const spoken = `${hh % 12 || 12}${mm ? `:${String(mm).padStart(2, '0')}` : ''} ${hh < 12 ? 'a.m.' : 'PM'}`;
+  const bn = (await call('/bookAppointment', { ...lead, timezone: 'America/New_York', email: ny, startTime: spoken })).j;
+  assert.equal(bn.booked, true, `"${spoken}" books option 2`); assert.match(bn.prospectTime, /\(America\/New_York\)$/); assert.match(bn.salesTime, /\(Asia\/Kolkata\)$/);
+  const p = parts(nyMs[1], 'America/New_York');
+  assert.equal(bn.prospectTime.match(/\d+:\d\d (AM|PM)/)[0], `${p.h % 12 || 12}:${String(p.mi).padStart(2, '0')} ${p.h < 12 ? 'AM' : 'PM'}`);
 }
+// No offer remembered (restart, expired, no email on getAvailableSlots): the old full startTime still books a free slot;
+// an HH:MM gets options, which are remembered, so the next try books.
+const fresh = { ...lead, email: 'new@lead.com' };
+const lost = (await call('/bookAppointment', { ...fresh, startTime: '16:00' })).j;
+assert.equal(lost.reason, 'not_offered'); const lostOffer = starts(lost.toolResponse); assert.equal(lostOffer.length, 2);
+assert.equal((await call('/bookAppointment', { ...fresh, startTime: lostOffer[0] })).j.booked, true, 'the re-offered time books');
+const legacy = { ...lead, email: 'legacy@lead.com' };
+const free0 = offers.get('pm@x.com', Date.now())[0];
+assert.equal((await call('/bookAppointment', { ...legacy, startTime: localStartTime(free0, 'Asia/Kolkata') })).j.booked, true, 'full startTime with no offer remembered');
+assert.deepEqual([minuteOfDay('18:00'), minuteOfDay('18:00:00'), minuteOfDay('6 PM'), minuteOfDay('6:30 p.m.'), minuteOfDay('12 am'), minuteOfDay('2026-12-01T13:00:00+05:30'), minuteOfDay('16.15')], [1080, 1080, 1080, 1110, 0, 780, 975]);
+assert.deepEqual([minuteOfDay('2026-12-01'), minuteOfDay('tomorrow'), minuteOfDay('25:00'), minuteOfDay('13 pm'), minuteOfDay('Not Available')], [null, null, null, null, null]);
+console.log('booking tests passed');
 assert.equal((await call('/sendGmail', { to: 'a@b.com', subject: 'x', body: 'y' }, 'bad')).s, 401);
 const em = await call('/sendGmail', { to: 'priya@brightloans.com', subject: 'Your VoiceOwl demo is booked', body: 'Hi Priya,\n\nBooked.\n\nRuchika AI, VoiceOwl' });
 assert.equal(em.s, 200); assert.equal(em.j.sent, true); assert.match(em.j.toolResponse, /^Success: The email was sent/); assert.ok(em.j.messageId);
@@ -269,12 +297,14 @@ console.log('\nall tests passed'); srv.close();
 // Fallback: no slot 2h after the first, so the next free slot is offered instead of only one.
 import { pickTwo, config } from './slots.mjs';
 const cfgT = config({});
-const near = pickTwo([{ startMs: 0, wd: 2 }, { startMs: 30 * 60000, wd: 2 }], cfgT);
+const near = pickTwo([{ startMs: 0, wd: 2, min: 600 }, { startMs: 30 * 60000, wd: 2, min: 630 }], cfgT);
 assert.equal(near.length, 2, 'fallback offers a second, closer slot');
-const q = (m) => ({ startMs: m * 60000, wd: 2 });
+const q = (m) => ({ startMs: m * 60000, wd: 2, min: (600 + m) % 1440 });
 assert.equal(pickTwo([q(0), q(15), q(30), q(60)], cfgT)[1].startMs, 60 * 60000, '60 minutes apart preferred');
 assert.equal(pickTwo([q(0), q(15), q(30), q(45)], cfgT)[1].startMs, 30 * 60000, 'then 30 minutes apart');
 assert.equal(pickTwo([q(0), q(15)], cfgT)[1].startMs, 15 * 60000, 'then the next free slot');
+assert.equal(pickTwo([q(0), q(1440), q(1455)], cfgT)[1].startMs, 1455 * 60000, 'never the same time of day on another day');
+assert.equal(pickTwo([q(0), q(1440)], cfgT).length, 1, 'one option rather than two at the same HH:MM');
 // Calling at 3:00 PM IST on a free weekday offers 3:15 PM first, then 4:15 PM.
 import { candidates } from './slots.mjs';
 const now3 = Date.parse('2026-11-23T09:30:00Z'); // Monday 3:00 PM IST
@@ -285,7 +315,7 @@ console.log('fallback tests passed');
 
 // Day words resolve in the prospect's timezone; exact times give the nearest free slots.
 import { resolveDay, parseTime, getAvailableSlots, bookAppointment, SAY } from './slots.mjs';
-import { parseStartTime, localStartTime } from './labels.mjs';
+import { parseStartTime } from './labels.mjs';
 const mon3 = Date.parse('2026-11-23T09:30:00Z'); // Monday 23 Nov 3:00 PM IST, Monday 4:30 AM New York
 const D = (v, tz = 'Asia/Kolkata', now = mon3) => resolveDay(v, tz, now, cfgT);
 assert.equal(D('today').date, '2026-11-23');
@@ -320,23 +350,25 @@ assert.equal(localStartTime(Date.parse('2026-11-25T16:00:00Z'), 'America/New_Yor
 const g2 = makeGoogle({ GOOGLE_MOCK: '1' });
 const ask = async (body, now = mon3) => (await getAvailableSlots({ google: g2, cfg: cfgT, body: { timezone: 'Asia/Kolkata', ...body }, now })).toolResponse;
 const at4 = await ask({ preferredDay: 'tomorrow', preferredTime: '16:00' });
-assert.equal(at4, 'Success: That time is free: tomorrow, four in the evening, startTime 2026-11-24T16:00:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.', 'a free exact time is offered alone');
+assert.equal(at4, 'Success: That time is free: tomorrow, four in the evening, startTime 16:00. Say it in words, never the startTime, and ask if they want it. On a yes, book this startTime.', 'a free exact time is offered alone');
 g2.seedBusy(Date.parse('2026-11-25T10:30:00Z'), Date.parse('2026-11-25T10:45:00Z'));
-assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '16:00' }), /^Failure: That time is not available\. Option 1: Wednesday the twenty-fifth of November, three forty-five in the afternoon, startTime 2026-11-25T15:45:00\. Option 2: .+startTime 2026-11-25T16:15:00\./, 'a taken exact time gets the two nearest');
-assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '21:00' }), /^Failure: That time is not available\. Option 1: .+T18:30:00\. Option 2: .+T18:45:00\./, 'outside hours gets the same reply');
+assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '16:00' }), /^Failure: That time is not available\. Option 1: Wednesday the twenty-fifth of November, three forty-five in the afternoon, startTime 15:45\. Option 2: .+startTime 16:15\./, 'a taken exact time gets the two nearest');
+assert.match(await ask({ preferredDay: 'wednesday', preferredTime: '21:00' }), /^Failure: That time is not available\. Option 1: .+startTime 18:30\. Option 2: .+startTime 18:45\./, 'outside hours gets the same reply');
 assert.equal(await ask({ preferredDay: 'next week' }), 'Failure: That day was not understood. Ask which day suits them.');
 assert.equal(await ask({ preferredDay: '20' }), 'Failure: That day has passed. Ask which day suits them.');
 assert.match(await ask({ preferredDay: 'saturday' }), /^Failure: Calls are Monday to Friday/);
 assert.match(await ask({ preferredDay: '28' }), /^Failure: Calls are Monday to Friday/, 'the 28th is a Saturday');
 assert.equal(await ask({ preferredDay: '31' }), 'Failure: That day is more than 15 days away. Ask for a day in the next 15 days.');
-assert.match(await ask({ preferredDay: '27' }), /Option 1: Friday the twenty-seventh of November, .+startTime 2026-11-27T/);
-assert.match(await ask({ preferredDay: '4' }), /Option 1: Friday the fourth of December, ten in the morning, startTime 2026-12-04T10:00:00\./, 'beyond a week the label names the date');
+assert.match(await ask({ preferredDay: '27' }), /Option 1: Friday the twenty-seventh of November, .+startTime \d\d:\d\d\./);
+assert.match(await ask({ preferredDay: '4' }), /Option 1: Friday the fourth of December, ten in the morning, startTime 10:00\./, 'beyond a week the label names the date');
 assert.equal(SAY.none, 'Failure: No time is free for that request. Ask which other day suits them.');
 
 // Japan: Ruchika's 10 AM IST is 1:30 PM in Tokyo, so the earliest Tokyo slot is 1:30 PM.
-const tokyo = await getAvailableSlots({ google: g2, cfg: cfgT, body: { timezone: 'Asia/Tokyo', preferredDay: 'tomorrow' }, now: mon3 });
-assert.match(tokyo.toolResponse, /Option 1: tomorrow, one thirty in the afternoon, startTime 2026-11-24T13:30:00\./);
-const bt = await bookAppointment({ google: g2, cfg: cfgT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', startTime: '2026-11-24T13:30' }, now: mon3 });
+const offT = makeOffers(60);
+const tokyo = await getAvailableSlots({ google: g2, cfg: cfgT, offers: offT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', preferredDay: 'tomorrow' }, now: mon3 });
+assert.match(tokyo.toolResponse, /Option 1: tomorrow, one thirty in the afternoon, startTime 13:30\./);
+const bt = await bookAppointment({ google: g2, cfg: cfgT, offers: offT, body: { timezone: 'Asia/Tokyo', email: 'k@jp.co', startTime: '2024-11-20T13:30:00Z' }, now: mon3 });
+assert.equal(bt.out.booked, true, 'a wrong year with the offered HH:MM books the offered day');
 assert.equal(bt.out.prospectTime, 'Tuesday, 24 November 2026, 1:30 PM (Asia/Tokyo)');
 assert.equal(bt.out.salesTime, 'Tuesday, 24 November 2026, 10:00 AM (Asia/Kolkata)');
 console.log('day and time tests passed');

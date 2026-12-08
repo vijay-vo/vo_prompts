@@ -7,7 +7,7 @@ import net from 'node:net';
 // Slow networks: Node 20 gives each address only 250 ms to connect, then fails with ETIMEDOUT. Give it 5 s.
 net.setDefaultAutoSelectFamilyAttemptTimeout(5000);
 import { makeGoogle } from './google.mjs';
-import { config, getAvailableSlots, bookAppointment, bookReply, SAY, clean } from './slots.mjs';
+import { config, getAvailableSlots, bookAppointment, bookReply, SAY, clean, makeOffers } from './slots.mjs';
 import { validTz } from './labels.mjs';
 import { contextFrom, involves, searchFor } from './mail.mjs';
 import { checkReplies, pendingReplies, replyInThread } from './replies.mjs';
@@ -57,8 +57,9 @@ const ctxReply = (c, source) => ({ found: c.found, reason: c.found ? 'found' : '
 const REPLY_ROUTES = { '/checkReplies': checkReplies, '/pendingReplies': pendingReplies, '/replyInThread': replyInThread };
 const ROUTES = ['/getAvailableSlots', '/bookAppointment', '/sendGmail', '/emailContext', ...Object.keys(REPLY_ROUTES)];
 
-export function makeApp(env, google = makeGoogle(env)) {
+export function makeApp(env, google = makeGoogle(env), offers) {
   const cfg = config(env);
+  offers ||= makeOffers(cfg.offerTtlMin);
   return async (req, res) => {
     // The two booking tools lead every reply with returnCode, only ever 200 or 500: 200 when the API
     // worked and returned data (any Success or Failure answer), 500 for anything else (calendar not
@@ -88,9 +89,9 @@ export function makeApp(env, google = makeGoogle(env)) {
       }
       console.log(new Date().toISOString(), req.url, JSON.stringify({ ...body, email: body.email ? '***' : undefined }));
       if (!validTz(body.timezone)) return send(400, { error: 'timezone must be an IANA name such as Asia/Kolkata' });
-      if (req.url === '/getAvailableSlots') return send(200, await getAvailableSlots({ google, cfg, body }));
+      if (req.url === '/getAvailableSlots') return send(200, await getAvailableSlots({ google, cfg, body, offers }));
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email || '')) return send(400, bookReply({}));
-      const r = await bookAppointment({ google, cfg, body });
+      const r = await bookAppointment({ google, cfg, body, offers });
       return send(r.status, r.out);
     } catch (e) {
       console.error('ERROR', e.message);

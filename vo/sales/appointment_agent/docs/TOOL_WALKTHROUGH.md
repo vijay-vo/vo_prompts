@@ -1,6 +1,7 @@
 # One call, step by step, with every tool call
 
-Updated 2026-11-25 for the startTime design, the preferredDay list and the single-time offer. Every toolResponse below is the real output of the service
+Since 2026-12-08 (DESIGN.md section 28) startTime is the option's `HH:MM` (`startTime 11:00`, not `2026-11-25T11:00`) and
+getAvailableSlots also gets the email; the full dates below are from the earlier form. Updated 2026-11-25 for the startTime design, the preferredDay list and the single-time offer. Every toolResponse below is the real output of the service
 code (`service/slots.mjs`) run with a fixed date and time and an in-memory calendar. Only the Meet link
 and the event id are made up.
 
