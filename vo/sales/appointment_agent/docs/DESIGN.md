@@ -756,3 +756,6 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
   doNotCall adds "no more calls"), MISSED (couldn't connect, industry line, link), wrongNumber = none. Subjects fixed
   as before; English; under 80 words; signed "Ruchika AI, VoiceOwl". Not carried over from the reference: the 500K
   offer, the video link, "COO", the industry theme table (industryPitch does that job).
+- Busy calls skip the PCA and go straight to email (user): second writer link_only/email_gen/email_gen_missed.txt,
+  contact fields only, always the "Sorry we missed you" email. Every other call: call → PCA → condition node →
+  email_gen.txt (which keeps MISSED for gatekeeper, voicemail and disconnected).

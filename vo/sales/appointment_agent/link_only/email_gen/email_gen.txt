@@ -27,7 +27,7 @@ STEP 1: PICK THE CASE FROM callResult
 - BOOKED: callResult is booked. They said yes to a call with Ruchika on the phone, and this email brings them the link to book it.
 - CALLBACK: callResult is callbackLater. They were busy or asked to talk later.
 - NO: callResult is notInterested or doNotCall.
-- MISSED: callResult is gatekeeper, voicemail or disconnected, or callResult is missing. We did not reach them.
+- MISSED: callResult is gatekeeper, voicemail or disconnected, or callResult is missing. We did not reach the prospect.
 - NO EMAIL: callResult is wrongNumber.
 
 STEP 2: WRITE THE EMAIL
