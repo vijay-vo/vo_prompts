@@ -751,7 +751,7 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
   sentence, always filled for booked/callbackLater, with a fixed default) and the platform fills the email and the
   WhatsApp template. Exact templates in link_only/README.md.
 - Email writer, same day (user): every email is now written by an LLM step (link_only/email_gen/email_gen.txt, modelled on
-  the user's refemailgen.txt) from the PCA fields and the contact, saved with updateContact as emailsubject/emailbody.
+  the user's refemailgen.txt) from the PCA fields and the contact, saved with updateContact as emailSubject/emailMessage.
   Cases by callResult: BOOKED and CALLBACK (thanks, personal line, booking link), NO (thanks, industry line, link;
   doNotCall adds "no more calls"), MISSED (couldn't connect, industry line, link), wrongNumber = none. Subjects fixed
   as before; English; under 80 words; signed "Ruchika AI, VoiceOwl". Not carried over from the reference: the 500K

@@ -29,12 +29,12 @@ updateContact writes one field to the contact. One field per call:
 {"field": "<field name>", "value": "<text>"}
 
 Make exactly two calls, in this order:
-1. {"field": "emailsubject", "value": "<the subject from STEP 2>"}
-2. {"field": "emailbody", "value": "<the full email from STEP 1>"}
+1. {"field": "emailSubject", "value": "<the subject from STEP 2>"}
+2. {"field": "emailMessage", "value": "<the full email from STEP 1>"}
 
 Rules:
-- Field names are exactly emailsubject and emailbody, lowercase. Never write any other field.
+- Field names are exactly emailSubject and emailMessage, spelled exactly like this. Never write any other field.
 - The value is only the text itself: no JSON, no quotes around it, no labels like "Subject:", no code fences.
-- Keep the line breaks of the email in the emailbody value (write them as \n).
+- Keep the line breaks of the email in the emailMessage value (write them as \n).
 - If a call fails, retry it once with the same value. Never call a field a second time after it succeeded.
 - After both calls, reply with one word: done. Do not paste the email in your reply.

@@ -19,7 +19,7 @@ is done.
 | `default/default.txt` | Voice agent prompt with `{{placeholders}}`. This is the file that ships. |
 | `default/default_test.txt` | The same prompt filled with test values (Vijay, Brightloans Financial Services, Lending). Edit default.txt, then refill this copy. |
 | `pca/pca.txt` | Post-call analysis. |
-| `email_gen/email_gen.txt` | Email writer for every call that goes through the PCA (call → PCA → condition node → email). Copies one of three fixed emails by callResult (A booked/callbackLater, B notInterested/doNotCall, C gatekeeper/voicemail/disconnected), filling only fname and, in A, the PCA's personalline, so the email matches the WhatsApp text. Saves `emailsubject` and `emailbody` (`none` for wrongNumber). Inputs: fname, callResult, personalline. |
+| `email_gen/email_gen.txt` | Email writer for every call that goes through the PCA (call → PCA → condition node → email). Copies one of three fixed emails by callResult (A booked/callbackLater, B notInterested/doNotCall, C gatekeeper/voicemail/disconnected), filling only fname and, in A, the PCA's personalline, so the email matches the WhatsApp text. Saves `emailSubject` and `emailMessage` (`none` for wrongNumber). Inputs: fname, callResult, personalline. |
 | `email_gen/email_gen_missed.txt` | Email writer for busy calls, which skip the PCA: always the fixed "Sorry we missed you" email, word for word the WhatsApp missed-call template, with only fname filled in. Saves the same two fields. |
 
 These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pca/`, `prior_context/`, `filler/`,
