@@ -737,9 +737,10 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
 - No time on the call: she never asks for, offers or confirms a day or time; a time they name can be picked on the
   link if free; the PCA notes it in the summary only (no new field).
 - The link goes on WhatsApp and email (both), written by the PCA, booking link https://calendar.app.google/QPAsAjq8fW6FPv9o6.
-- Prompt: BOOKING TOOLS became NO CALENDAR ON THIS CALL (line 1); THE TIME and THE BOOKING became THE LINK and AFTER THE
-  LINK; the busy, call-later and timing objections offer the link instead of a time; only tool is callhangup; CLOSING
-  LINE D follows THE LINK. Everything else is word for word the calendar version.
+- Prompt: written fresh and short (user, same day: the first version, edited down from the calendar prompt, kept
+  hinting at a calendar that is not there). It describes only this call: talk about voice AI and its benefits, ask for
+  fifteen minutes with Ruchika, and on a yes say the calendar link comes on WhatsApp and email right after the call.
+  Kept from the calendar version: persona, language, short turns, opener, knowledge base facts, objections (busy, later
+  and send-me-an-email now offer the calendar link), voicemail, goodbye only in callhangup's preToolMessage.
 - PCA: no bookedTime/meetLink; callResult booked/bookingFailed replaced by linkSent (priority doNotCall > linkSent >
   callbackLater ...); one LINK SENT message plus the unchanged CALLBACK LATER message.
-- SEND ME AN EMAIL objection left as it is (still on hold from 2026-11-27).

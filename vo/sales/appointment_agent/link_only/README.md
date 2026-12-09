@@ -9,9 +9,9 @@ is done.
 - Ruchika AI holds the same conversation: opener, value line, their problem, then THE ASK (fifteen minutes with the real Ruchika).
 - On a clear yes she says that, right after the call, she is sending a link on WhatsApp and email where they can
   pick a time that suits them, and asks whether there is anything Ruchika should cover.
-- She never offers, checks or confirms a day or time, and never says the demo is booked. If they name a time, she
-  says they can pick it on the link if it is free.
-- For "busy" or "call me later", she can offer the same link instead of a callback.
+- If they name a time, she says they can pick it on the link.
+- For "busy", "call me later" or "send me an email", she offers the same link.
+- The prompt is written fresh and short for this flow; it is not an edit of the calendar prompt.
 - The prospect books on the link (https://calendar.app.google/QPAsAjq8fW6FPv9o6), and Google sends them the invite with the Meet link.
 
 ## Files
