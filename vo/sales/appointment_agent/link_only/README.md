@@ -20,7 +20,7 @@ is done.
 | `default/default_test.txt` | The same prompt filled with test values (Vijay, Brightloans Financial Services, Lending). Edit default.txt, then refill this copy. |
 | `pca/pca.txt` | Post-call analysis. |
 | `email_gen/email_gen.txt` | Email writer for every call that goes through the PCA (call → PCA → condition node → email): writes the email for every callResult and saves it with updateContact as `emailsubject` and `emailbody` (`none` for wrongNumber). Inputs: fname, company, industry, industryPitch and the PCA's callResult, painDetail, summary, colleagueToInvite. |
-| `email_gen/email_gen_missed.txt` | Email writer for busy calls, which skip the PCA: always the "Sorry we missed you" email, from the contact fields only (fname, company, industry, industryPitch). Saves the same two fields. |
+| `email_gen/email_gen_missed.txt` | Email writer for busy calls, which skip the PCA: always the fixed "Sorry we missed you" email, word for word the WhatsApp missed-call template, with only fname filled in. Saves the same two fields. |
 
 These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pca/`, `prior_context/`, `filler/`,
 `industry_pitch.json`.

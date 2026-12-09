@@ -759,3 +759,6 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
 - Busy calls skip the PCA and go straight to email (user): second writer link_only/email_gen/email_gen_missed.txt,
   contact fields only, always the "Sorry we missed you" email. Every other call: call → PCA → condition node →
   email_gen.txt (which keeps MISSED for gatekeeper, voicemail and disconnected).
+- Missed-call email is FIXED text (user, same day; the WhatsApp template is already submitted): email and WhatsApp
+  word for word the same, only fname filled, no industry or personal line. Applies to email_gen_missed.txt and to the
+  MISSED case in email_gen.txt.
