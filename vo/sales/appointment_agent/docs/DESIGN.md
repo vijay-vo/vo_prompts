@@ -744,3 +744,9 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
   and send-me-an-email now offer the calendar link), voicemail, goodbye only in callhangup's preToolMessage.
 - PCA: also written fresh and short (same day). Same JSON fields; no bookedTime/meetLink; callResult booked/bookingFailed replaced by linkSent (priority doNotCall > linkSent >
   callbackLater ...); one LINK SENT message plus the unchanged CALLBACK LATER message.
+- Messages, same day (user): one short English body for both `booked` and `callbackLater`, only the subject differs; the
+  "as promised" and "invite comes to your email" lines are gone. callResult `linkSent` renamed back to `booked` (= said
+  yes, link sent); `bookingFailed` unused; a no stays `notInterested`. WhatsApp after a call needs a Meta-approved
+  template, so the PCA no longer writes whatsappMessage/emailSubject/emailMessage: it writes `personalLine` (one English
+  sentence, always filled for booked/callbackLater, with a fixed default) and the platform fills the email and the
+  WhatsApp template. Exact templates in link_only/README.md.

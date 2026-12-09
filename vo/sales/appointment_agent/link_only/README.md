@@ -4,15 +4,13 @@ This is a temporary version, used while the team builds the calendar integration
 bookAppointment). The calendar version in `../default/` and `../pca/` stays as it is, ready for when that work
 is done.
 
-## What changes on the call
+## The call
 
-- Ruchika AI holds the same conversation: opener, value line, their problem, then THE ASK (fifteen minutes with the real Ruchika).
-- On a clear yes she says that, right after the call, she is sending a link on WhatsApp and email where they can
-  pick a time that suits them, and asks whether there is anything Ruchika should cover.
-- If they name a time, she says they can pick it on the link.
+- Ruchika AI talks about voice AI and how it helps their business, asks about their problem, and asks whether they
+  would like fifteen minutes with the real Ruchika.
+- On a yes, she says a calendar link is coming on WhatsApp and email right after the call, where they book a time.
 - For "busy", "call me later" or "send me an email", she offers the same link.
-- The prompt is written fresh and short for this flow; it is not an edit of the calendar prompt.
-- The prospect books on the link (https://calendar.app.google/QPAsAjq8fW6FPv9o6), and Google sends them the invite with the Meet link.
+- The prospect books on https://calendar.app.google/QPAsAjq8fW6FPv9o6, and Google sends them the invite with the Meet link.
 
 ## Files
 
@@ -20,17 +18,66 @@ is done.
 |---|---|
 | `default/default.txt` | Voice agent prompt with `{{placeholders}}`. This is the file that ships. |
 | `default/default_test.txt` | The same prompt filled with test values (Vijay, Brightloans Financial Services, Lending). Edit default.txt, then refill this copy. |
-| `pca/pca.txt` | Post-call analysis: writes the WhatsApp and email messages with the booking link. |
+| `pca/pca.txt` | Post-call analysis. |
 
 These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pca/`, `prior_context/`, `filler/`,
-`industry_pitch.json`. Those prompts were already link-only.
+`industry_pitch.json`.
 
-## Platform setup, compared with the calendar version
+## Platform setup
 
-- Agent tools: **callhangup only**. Remove getAvailableSlots and bookAppointment from this agent.
-- Variables for the agent: unchanged (`fname`, `company`, `industry`, `industryPitch`, `priorContext`).
-- PCA: `bookedTime` and `meetLink` are no longer used.
-- PCA `callResult` values: **`booked` and `bookingFailed` are replaced by `linkSent`**. Any dashboard, filter or
-  message rule that looks for `booked` needs to look for `linkSent`.
-- Messages: the PCA writes whatsappMessage and emailSubject/emailMessage for `linkSent` and `callbackLater`, each
-  with the booking link. Everything else gets `none`, as before.
+- Agent tools: **callhangup only**. Remove getAvailableSlots and bookAppointment.
+- Agent variables: `fname`, `company`, `industry`, `industryPitch`, `priorContext`.
+- PCA inputs: transcript, `fname`, `company`, `priorContext`. `bookedTime` and `meetLink` are not used.
+
+### PCA output
+
+| Field | Values |
+|---|---|
+| callResult | `booked` (said yes to the call with Ruchika; the link is sent, the booking itself happens on the link), `callbackLater`, `notInterested`, `doNotCall`, `gatekeeper`, `wrongNumber`, `voicemail`, `disconnected`. `bookingFailed` is not used. |
+| painPoint, painDetail, mainObjection, colleagueToInvite, callbackTime, interestLevel, noAICalls, doNotCall, summary | as before |
+| personalLine | One English sentence for the messages, always filled for `booked` and `callbackLater`; `none` otherwise. Replaces whatsappMessage, emailSubject and emailMessage. |
+
+### Which message goes out
+
+All messages are in English. Email and WhatsApp carry the same text.
+
+| callResult | Message | Filled by |
+|---|---|---|
+| `booked` | Calendar-link template, subject A | platform, with `personalLine` from the PCA |
+| `callbackLater` | Calendar-link template, subject B | platform, with `personalLine` from the PCA |
+| `notInterested`, `doNotCall` | Thank-you template (unchanged, ../docs/PLATFORM_SETUP.md) | platform |
+| `gatekeeper`, `voicemail`, `disconnected`, no answer, busy | Missed-call template (unchanged, ../docs/PLATFORM_SETUP.md) | platform |
+| `wrongNumber` | none | |
+
+No message when doNotCall or noAICalls is `yes`, except the thank-you template as before.
+
+### Calendar-link template
+
+Email subject A (`booked`): `Your link to book a call with Ruchika - VoiceOwl`
+Email subject B (`callbackLater`): `Thanks for your time - VoiceOwl`
+
+Email body:
+```
+Hi {{fname}},
+
+This is Ruchika AI from VoiceOwl. Thank you for your time today.
+
+{{personalLine}} You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+
+Ruchika AI, VoiceOwl
+```
+
+WhatsApp template (to submit to Meta, language English):
+```
+Hi {{1}}, this is Ruchika AI from VoiceOwl. Thank you for your time today.
+
+{{2}} You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+
+Ruchika AI, VoiceOwl
+```
+- `{{1}}` = fname, `{{2}}` = personalLine. Sample for approval: `{{1}}` Vijay, `{{2}}` "Ruchika will show you how
+  VoiceOwl can answer your customers in their own language at any hour."
+- When fname is absent, send `there` as `{{1}}` (a variable can never be empty).
+- personalLine is always filled with one sentence and has no line breaks, as WhatsApp variables require.
+- The link can instead be a static URL button ("Book a call") with the same URL; then drop it from the body.
+- Category: Meta will most likely class this as Marketing. Check delivery to US numbers before relying on it.
