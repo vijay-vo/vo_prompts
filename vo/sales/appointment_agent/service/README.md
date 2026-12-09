@@ -3,6 +3,8 @@
 Three HTTP routes that the platform's tools call. All date, time and timezone work is done here,
 never by the model. Plain Node 20, no packages to install.
 
+**Booking flow, step by step with exact requests, responses and the offer cache: [BOOKING_FLOW.md](BOOKING_FLOW.md).**
+
 | Platform tool | Route | Body the platform sends |
 |---|---|---|
 | getAvailableSlots | `POST /getAvailableSlots` | injected by the platform: `timezone`, `email`; from the model: `preferredDay` (one of: today, tomorrow, day after tomorrow, monday...sunday, `in N days`, or a date `1`-`31`), `preferredTime` (morning/afternoon/evening or `HH:MM` 24-hour) |
