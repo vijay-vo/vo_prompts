@@ -762,3 +762,7 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
 - Missed-call email is FIXED text (user, same day; the WhatsApp template is already submitted): email and WhatsApp
   word for word the same, only fname filled, no industry or personal line. Applies to email_gen_missed.txt and to the
   MISSED case in email_gen.txt.
+- Both email writers rewritten in the reference prompt's style (user, same day): each email shown as plain lines to
+  copy, nothing generated. email_gen.txt: A (booked, callbackLater) uses the PCA's personalline as given, B
+  (notInterested, doNotCall) and C (missed) are fixed; inputs only fname, callResult, personalline. The earlier
+  colleague sentence and doNotCall "no more calls" line are gone, so every email equals its WhatsApp text.
