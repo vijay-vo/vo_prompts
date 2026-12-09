@@ -747,6 +747,6 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
 - Messages, same day (user): one short English body for both `booked` and `callbackLater`, only the subject differs; the
   "as promised" and "invite comes to your email" lines are gone. callResult `linkSent` renamed back to `booked` (= said
   yes, link sent); `bookingFailed` unused; a no stays `notInterested`. WhatsApp after a call needs a Meta-approved
-  template, so the PCA no longer writes whatsappMessage/emailSubject/emailMessage: it writes `personalLine` (one English
+  template, so the PCA no longer writes whatsappMessage/emailSubject/emailMessage: it writes `personalline` (one English
   sentence, always filled for booked/callbackLater, with a fixed default) and the platform fills the email and the
   WhatsApp template. Exact templates in link_only/README.md.

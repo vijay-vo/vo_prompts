@@ -35,7 +35,7 @@ These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pc
 |---|---|
 | callResult | `booked` (said yes to the call with Ruchika; the link is sent, the booking itself happens on the link), `callbackLater`, `notInterested`, `doNotCall`, `gatekeeper`, `wrongNumber`, `voicemail`, `disconnected`. `bookingFailed` is not used. |
 | painPoint, painDetail, mainObjection, colleagueToInvite, callbackTime, interestLevel, noAICalls, doNotCall, summary | as before |
-| personalLine | One English sentence for the messages, always filled for `booked` and `callbackLater`; `none` otherwise. Replaces whatsappMessage, emailSubject and emailMessage. |
+| personalline | One English sentence for the messages, always filled for `booked` and `callbackLater`; `none` otherwise. Replaces whatsappMessage, emailSubject and emailMessage. |
 
 ### Which message goes out
 
@@ -43,8 +43,8 @@ All messages are in English. Email and WhatsApp carry the same text.
 
 | callResult | Message | Filled by |
 |---|---|---|
-| `booked` | Calendar-link template, subject A | platform, with `personalLine` from the PCA |
-| `callbackLater` | Calendar-link template, subject B | platform, with `personalLine` from the PCA |
+| `booked` | Calendar-link template, subject A | platform, with `personalline` from the PCA |
+| `callbackLater` | Calendar-link template, subject B | platform, with `personalline` from the PCA |
 | `notInterested`, `doNotCall` | Thank-you template (unchanged, ../docs/PLATFORM_SETUP.md) | platform |
 | `gatekeeper`, `voicemail`, `disconnected`, no answer, busy | Missed-call template (unchanged, ../docs/PLATFORM_SETUP.md) | platform |
 | `wrongNumber` | none | |
@@ -62,7 +62,7 @@ Hi {{fname}},
 
 This is Ruchika AI from VoiceOwl. Thank you for your time today.
 
-{{personalLine}} You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+{{personalline}} You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 
 Ruchika AI, VoiceOwl
 ```
@@ -75,9 +75,9 @@ Hi {{1}}, this is Ruchika AI from VoiceOwl. Thank you for your time today.
 
 Ruchika AI, VoiceOwl
 ```
-- `{{1}}` = fname, `{{2}}` = personalLine. Sample for approval: `{{1}}` Vijay, `{{2}}` "Ruchika will show you how
+- `{{1}}` = fname, `{{2}}` = personalline. Sample for approval: `{{1}}` Vijay, `{{2}}` "Ruchika will show you how
   VoiceOwl can answer your customers in their own language at any hour."
 - When fname is absent, send `there` as `{{1}}` (a variable can never be empty).
-- personalLine is always filled with one sentence and has no line breaks, as WhatsApp variables require.
+- personalline is always filled with one sentence and has no line breaks, as WhatsApp variables require.
 - The link can instead be a static URL button ("Book a call") with the same URL; then drop it from the body.
 - Category: Meta will most likely class this as Marketing. Check delivery to US numbers before relying on it.

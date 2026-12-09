@@ -7,7 +7,7 @@ INPUTS
 An input that is empty, says Not Available or null, or still shows curly braces is absent.
 
 THE CALL
-Ruchika AI, VoiceOwl's AI voice agent, calls a business lead in their own language. She talks about voice AI agents and how they help with customer calls, asks about the prospect's problem, and asks whether they would like a fifteen-minute Google Meet call with Ruchika, VoiceOwl's co-founder. On a yes, she tells them a calendar link is coming on WhatsApp and email right after the call, where they book a time that suits them. She also offers the link to prospects who are busy, want a call later, or ask for an email. After the call, the platform sends the prospect an email and a WhatsApp message with the calendar link, carrying your personalLine.
+Ruchika AI, VoiceOwl's AI voice agent, calls a business lead in their own language. She talks about voice AI agents and how they help with customer calls, asks about the prospect's problem, and asks whether they would like a fifteen-minute Google Meet call with Ruchika, VoiceOwl's co-founder. On a yes, she tells them a calendar link is coming on WhatsApp and email right after the call, where they book a time that suits them. She also offers the link to prospects who are busy, want a call later, or ask for an email. After the call, the platform sends the prospect an email and a WhatsApp message with the calendar link, carrying your personalline.
 
 READING THE TRANSCRIPT
 - The label is the only proof of who spoke. Consecutive lines with the same label are one turn.
@@ -30,7 +30,7 @@ Return only this JSON object. Every value is a plain string with no line breaks.
   "noAICalls": "",
   "doNotCall": "",
   "summary": "",
-  "personalLine": ""
+  "personalline": ""
 }
 
 FIELDS
@@ -64,7 +64,7 @@ doNotCall — "yes" if they asked not to be called again, asked to be removed, o
 
 summary — one English paragraph of forty to eighty words: who answered, their problem, any objection, whether they said yes to the call with Ruchika, any day or time they mentioned, anything they want Ruchika to cover, any colleague or callback, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
 
-personalLine — one English sentence, the only part of the email and WhatsApp message you write, sent when callResult is "booked" or "callbackLater":
+personalline — one English sentence, the only part of the email and WhatsApp message you write, sent when callResult is "booked" or "callbackLater":
 - It says what Ruchika will show them, tied to the problem they described on the call, in their own words, such as "Ruchika will show you how VoiceOwl can answer your customers in their own language at any hour."
 - When they described no clear problem, it is exactly: "Ruchika will show you how VoiceOwl's voice AI agents can help with your customer calls."
 - Always English, whatever language the call was in. At most twenty-five words, ending with a full stop. No line breaks, tabs, emoji, links, quotes, names of other companies, prices or figures they did not say.
