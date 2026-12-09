@@ -19,6 +19,7 @@ is done.
 | `default/default.txt` | Voice agent prompt with `{{placeholders}}`. This is the file that ships. |
 | `default/default_test.txt` | The same prompt filled with test values (Vijay, Brightloans Financial Services, Lending). Edit default.txt, then refill this copy. |
 | `pca/pca.txt` | Post-call analysis. |
+| `email_gen/email_gen.txt` | Email writer, run after the PCA: writes the email for every callResult and saves it with updateContact as `emailsubject` and `emailbody` (`none` for wrongNumber). Inputs: fname, company, industry, industryPitch and the PCA's callResult, painDetail, summary, colleagueToInvite. |
 
 These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pca/`, `prior_context/`, `filler/`,
 `industry_pitch.json`.
