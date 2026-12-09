@@ -727,3 +727,19 @@ offered, in the form it already gets right; the service keeps the dates. The par
   values filled in (Vijay, Brightloans Financial Services, Lending), for test calls. Change default.txt, then refill the test copy.
 - Tests (`node test.mjs`, mock calendar): the offered HH:MM books its day; the live failure forms (`2025-02-17T..:..:00Z`,
   `HH:MM:00`, `4 PM`, `9:15`) are bad_format with the offer again; a lost offer gets fresh options that then book.
+
+## 29. Link-only version while the calendar integration is built (2026-12-09)
+Booking on Ruchika's calendar during the call is not working yet, and the team needs time to build it. Decided by the
+user: for now Ruchika AI only holds the conversation and, on a yes to THE ASK, says she is sending a link to book.
+The calendar version (`default/`, `pca/`) is untouched; the link-only version lives in `link_only/` (see its README).
+- Folder: `link_only/` inside appointment_agent (user's choice), with default/default.txt, default/default_test.txt
+  (same test values), pca/pca.txt.
+- No time on the call: she never asks for, offers or confirms a day or time; a time they name can be picked on the
+  link if free; the PCA notes it in the summary only (no new field).
+- The link goes on WhatsApp and email (both), written by the PCA, booking link https://calendar.app.google/QPAsAjq8fW6FPv9o6.
+- Prompt: BOOKING TOOLS became NO CALENDAR ON THIS CALL (line 1); THE TIME and THE BOOKING became THE LINK and AFTER THE
+  LINK; the busy, call-later and timing objections offer the link instead of a time; only tool is callhangup; CLOSING
+  LINE D follows THE LINK. Everything else is word for word the calendar version.
+- PCA: no bookedTime/meetLink; callResult booked/bookingFailed replaced by linkSent (priority doNotCall > linkSent >
+  callbackLater ...); one LINK SENT message plus the unchanged CALLBACK LATER message.
+- SEND ME AN EMAIL objection left as it is (still on hold from 2026-11-27).
