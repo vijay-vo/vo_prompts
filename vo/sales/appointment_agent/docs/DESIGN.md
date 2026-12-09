@@ -742,5 +742,5 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
   fifteen minutes with Ruchika, and on a yes say the calendar link comes on WhatsApp and email right after the call.
   Kept from the calendar version: persona, language, short turns, opener, knowledge base facts, objections (busy, later
   and send-me-an-email now offer the calendar link), voicemail, goodbye only in callhangup's preToolMessage.
-- PCA: no bookedTime/meetLink; callResult booked/bookingFailed replaced by linkSent (priority doNotCall > linkSent >
+- PCA: also written fresh and short (same day). Same JSON fields; no bookedTime/meetLink; callResult booked/bookingFailed replaced by linkSent (priority doNotCall > linkSent >
   callbackLater ...); one LINK SENT message plus the unchanged CALLBACK LATER message.
