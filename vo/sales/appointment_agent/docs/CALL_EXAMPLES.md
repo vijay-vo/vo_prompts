@@ -2,7 +2,7 @@
 
 These are for discussion only, not the prompt. They are written in English, and the
 real lines get written per language. AI disclosure happens only when the prospect asks
-(decided). Ruchika, co-founder, runs the demo. Names, companies and times are made up.
+(decided). Ruchika, founder, runs the demo. Names, companies and times are made up.
 
 Examples A to D show the four ways the call can open. Examples E to H show the same
 call meeting the common situations.
@@ -17,7 +17,7 @@ Ruchika AI: You asked about a demo on our website on Monday, so I'm getting back
 Priya: We get a lot of leads from ads, and the team can't call them all fast enough.
 Ruchika AI: That's exactly what we fix. Our agents call every new lead within a minute, in their own language, and book the meeting. Roughly how many leads a day come in?
 Priya: Around three hundred.
-Ruchika AI: Would it make sense to spend fifteen minutes with Ruchika, our co-founder, and hear it calling leads like yours?
+Ruchika AI: Would it make sense to spend fifteen minutes with Ruchika, our founder, and hear it calling leads like yours?
 Priya: Sure.
 Ruchika AI: I have tomorrow at eleven in the morning, or Thursday at four in the afternoon, your time. Which works better?
 Priya: Tomorrow at eleven.
@@ -41,7 +41,7 @@ Ruchika AI: Most teams we talk to say one of three things: leads get called too 
 Daniel: Too late, honestly. Weekend leads wait until Monday.
 Ruchika AI: Weekend leads waiting till Monday. What happens to them by then?
 Daniel: By Monday, half of them have already gone with someone else.
-Ruchika AI: That's the exact gap we close. Our agents call those weekend leads within a minute and book them. Would it make sense to spend fifteen minutes with Ruchika, our co-founder, to see it working on leads like yours?
+Ruchika AI: That's the exact gap we close. Our agents call those weekend leads within a minute and book them. Would it make sense to spend fifteen minutes with Ruchika, our founder, to see it working on leads like yours?
 Daniel: Maybe. What does it cost?
 Ruchika AI: It depends on your volumes, and Ruchika walks you through it in the demo. I have Thursday at ten in the morning or Thursday at three in the afternoon, your time. Which is better?
 Daniel: Three.
@@ -62,7 +62,7 @@ Ruchika AI: We build voice agents that call every new lead within a minute, in t
 Daniel: Too few. We only get to maybe half.
 Ruchika AI: What happens to the other half?
 Daniel: Honestly, nothing.
-Ruchika AI: That's the half we'd call for you. Would it make sense to spend fifteen minutes with Ruchika, our co-founder, to see how?
+Ruchika AI: That's the half we'd call for you. Would it make sense to spend fifteen minutes with Ruchika, our founder, to see how?
 (Booking continues as in B.)
 
 Why it is an option: in Gong's data the permission opener has an 11% meeting rate.
@@ -77,7 +77,7 @@ Ruchika AI: Hi Daniel, it's Ruchika AI from VoiceOwl. A quick question to start:
 Daniel: Uh, Monday usually.
 Ruchika AI: That's what we hear most. By Monday, how many of them still pick up?
 Daniel: Not many.
-Ruchika AI: We build voice agents that call within a minute, any day, and book the meeting. Would it make sense to spend fifteen minutes with Ruchika, our co-founder, to see it on leads like yours?
+Ruchika AI: We build voice agents that call within a minute, any day, and book the meeting. Would it make sense to spend fifteen minutes with Ruchika, our founder, to see it on leads like yours?
 (Booking continues as in B.)
 
 Why it is an option: it is the fastest route into the prospect's own problem (Josh

@@ -265,7 +265,7 @@ and the platform's missed-call template.
 
 WhatsApp body and email body:
 ```
-Hi {{contact.fname}},\n\nThis is Ruchika AI from VoiceOwl. I tried to reach you by phone but we couldn't connect.\n\nVoiceOwl builds voice AI agents that talk to your customers in their own language. If you'd like to see it working, you can book a 15-minute call with Ruchika (Co-founder) here: https://calendar.app.google/QPAsAjq8fW6FPv9o6\n\nRuchika AI, VoiceOwl
+Hi {{contact.fname}},\n\nThis is Ruchika AI from VoiceOwl. I tried to reach you by phone but we couldn't connect.\n\nVoiceOwl builds voice AI agents that talk to your customers in their own language. If you'd like to see it working, you can book a 15-minute call with Ruchika (Founder) here: https://calendar.app.google/QPAsAjq8fW6FPv9o6\n\nRuchika AI, VoiceOwl
 ```
 Email subject: `Sorry we missed you - VoiceOwl`
 
@@ -273,7 +273,7 @@ Email subject: `Sorry we missed you - VoiceOwl`
 
 WhatsApp body and email body:
 ```
-Hi {{contact.fname}},\n\nThis is Ruchika AI from VoiceOwl. Thanks for taking my call today.\n\nVoiceOwl builds voice AI agents that talk to your customers in their own language. If it's ever useful, you can book a 15-minute call with Ruchika (Co-founder) here: https://calendar.app.google/QPAsAjq8fW6FPv9o6\n\nRuchika AI, VoiceOwl
+Hi {{contact.fname}},\n\nThis is Ruchika AI from VoiceOwl. Thanks for taking my call today.\n\nVoiceOwl builds voice AI agents that talk to your customers in their own language. If it's ever useful, you can book a 15-minute call with Ruchika (Founder) here: https://calendar.app.google/QPAsAjq8fW6FPv9o6\n\nRuchika AI, VoiceOwl
 ```
 Email subject: `Thanks for your time - VoiceOwl`
 

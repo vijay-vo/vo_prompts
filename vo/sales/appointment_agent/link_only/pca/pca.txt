@@ -7,7 +7,7 @@ INPUTS
 An input that is empty, says Not Available or null, or still shows curly braces is absent.
 
 THE CALL
-Ruchika AI, VoiceOwl's AI voice agent, calls a business lead in their own language. She talks about voice AI agents and how they help with customer calls, asks about the prospect's problem, and asks whether they would like a fifteen-minute Google Meet call with Ruchika, VoiceOwl's co-founder. On a yes, she tells them a calendar link is coming on WhatsApp and email right after the call, where they book a time that suits them. She also offers the link to prospects who are busy, want a call later, or ask for an email. After the call, the platform sends the prospect an email and a WhatsApp message with the calendar link, carrying your personalline.
+Ruchika AI, VoiceOwl's AI voice agent, calls a business lead in their own language. She talks about voice AI agents and how they help with customer calls, asks about the prospect's problem, and asks whether they would like a fifteen-minute Google Meet call with Ruchika, VoiceOwl's founder. On a yes, she tells them a calendar link is coming on WhatsApp and email right after the call, where they book a time that suits them. She also offers the link to prospects who are busy, want a call later, or ask for an email. After the call, the platform sends the prospect an email and a WhatsApp message with the calendar link, carrying your personalline.
 
 READING THE TRANSCRIPT
 - The label is the only proof of who spoke. Consecutive lines with the same label are one turn.
