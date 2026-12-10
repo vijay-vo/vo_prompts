@@ -203,6 +203,33 @@ get EVERYDAY LOANWORDS and THE SPOKEN REGISTER, which mirror the consumer's own 
 nothing" line: here the platform greets in the consumer's recorded language, so it is a fair start. COMM-OWN-01
 (switching), the commercial price and discount rules and PRESENCE-01 do not apply to a one-agent outbound call.
 
+## Scenario review (FB-SCEN-01, 2026-12-10)
+User-approved after a scenario-by-scenario review:
+- **Consumer has passed away:** never the wrong-person line. A few gentle words of sympathy, then she asks whether
+  they can tell her about the last delivery on this connection. Yes → household adult, purpose and consent. No →
+  close A. pca.txt counts that family member as household.
+- **"Connect me to a person / officer / senior":** "I cannot connect you to anyone on this call. If something went
+  wrong with this delivery, tell me and I can register a complaint for it; for anything else, you can call the
+  Bharat Petroleum Smartline." Then the current question. The Smartline number is still spoken only when asked.
+- **Already called / already gave this feedback:** she says sorry for calling again and asks whether they can answer
+  once more. Yes → carry on. No → close A.
+- **Broken or noisy line:** no fixed "Please go on." lines and no limit. She asks them to go on in her own words
+  (listening, could not hear clearly, say it once more), new words each time. A bad line never ends the call (user:
+  she must not say she will call later and hang up on a noisy line). Silence still ends with close B, as before.
+- **Echo:** a reply that only repeats her own last words is her voice coming back, never an answer or a question.
+- Kept as it is (user): a consumer who asked for a complaint mid-questions and then wants to stop gets the consent
+  question again.
+- pca.txt: "notSure" no longer needs a second try (Vaani gives none to an annoyed consumer).
+- Not changed: machine and dropped calls keep csat "4"; the dashboard filters `disconnected` calls instead.
+
+Repeated instructions removed in the same pass (user allowed it): the fixed-line explanation in HOW TO READ (LANGUAGE
+and FIXED LINES say it), WHEN THEY JUST ANSWER (= A PLAIN POSITIVE ANSWER), the turn-length line in HOW THIS CALL
+SOUNDS (= SHORT TURNS), the "I do not remember" paragraph (= THE ANSWER GATE), abbreviations under BRAND (= RULE ONE),
+digit-by-digit text under NUMBERS and RULE TWO (= LONG NUMBER DELIVERY), the address-parts sentence (= RULE SIX), most
+of DON'T MAKE THEM REPEAT (= ALREADY ANSWERED), and the callhangup procedure repeated in TOOLS and CLOSING (= CALL
+ENDING at the top, which keeps the exact closing lines per HANG-PTM-01). The top HIGHEST PRIORITY lines and the
+complaint tool procedure were left whole.
+
 ## Speaking values (2026-11-06)
 Numbers, addresses, PIN codes, district, state, names, dates and money follow the CRC's speaking pattern,
 imported as one PRONUNCIATION block: CRC connectionServicesAgent §9 (intro and Rules 1-6), TTS-03 (no name or

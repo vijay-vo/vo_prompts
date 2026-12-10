@@ -49,7 +49,7 @@ If an answer came out on its own before Vaani asked that question, it still coun
   Question eight — only words about knowing or not knowing the campaign. Not anything about their own cylinder.
 A general remark such as "everything was fine" answers only the question it was said in reply to; it never fills in a question that was not asked.
 If the consumer gave no answer on a point — Vaani asked and they did not answer, or the call ended before that point — that field is "noAnswer".
-An adult of the household answering for the consumer counts exactly like the consumer.
+An adult of the household answering for the consumer counts exactly like the consumer, and so does a family member of a consumer who has passed away.
 
 OUTPUT:
 Return only a single valid JSON object in the exact structure below. It must be FLAT — every value is a plain string. Use straight double quotes only. Do not add nested objects, arrays, extra keys, markdown, or any text outside the JSON.
@@ -78,7 +78,7 @@ Allowed values for each: "yes" | "no" | "notSure" | "noAnswer".
 Every value states something that happened on the call; none of them is a guess.
 "yes": the consumer said the delivery was fine on that point.
 "no": the consumer said it was not.
-"notSure": the consumer answered that they did not know, did not remember, or were not sure, and gave no yes or no after being asked again. A leaning answer is never "notSure".
+"notSure": the consumer answered that they did not know, did not remember, or were not sure, and gave no yes or no after that, whether or not Vaani asked again. A leaning answer is never "notSure".
 "noAnswer": the consumer gave no answer on this point — Vaani asked and they talked about something else, went silent or the answer is too garbled to read; or the call ended before this point because they were busy, the wrong person, refused, hung up, or the questions stopped because the cylinder never reached them.
 An answer the consumer gave on their own, before Vaani reached that question, counts as their answer: the field is "yes" or "no", never "noAnswer".
 
@@ -93,7 +93,7 @@ priceCheck — question four: did they pay only the price on record?
 Vaani says the price on record in her question; you compare the consumer's answer with that price, in whole rupees, ignoring paise.
 "yes": they said the same amount, a lower amount, or words meaning the same (the same, what was on the bill).
 "no": they said an amount higher than the price Vaani stated, or, whatever the amount, they said they gave extra, were asked for extra money, or paid anything on top for any reason at all — a tip, a delivery charge, a floor charge, rounding up.
-"notSure": they did not remember, or gave only a rough figure such as about or around, and still gave no clear amount when asked again. If the second answer is a clear amount, judge "yes" or "no" from it.
+"notSure": they did not remember, or gave only a rough figure such as about or around, and gave no clear amount after that, whether or not Vaani asked again. If a later answer is a clear amount, judge "yes" or "no" from it.
 "noAnswer": they answered something else, the amount they said is too garbled to read, or the call ended before question four.
 
 weightCheck — question six: did the delivery person, or the person who gave them the cylinder, check its weight?
@@ -113,7 +113,7 @@ campaignAware — question eight: did the consumer already know about the Defect
 Allowed values: "yes" | "no" | "notSure" | "noAnswer".
 "yes": they said they knew of it or had heard of it before this call.
 "no": they said they did not know of it, had not heard of it, or this is the first they are hearing of it. A question such as "how do I get it?" on its own is not a "no".
-"notSure": they said they were not sure or did not remember, and gave no yes or no when asked again.
+"notSure": they said they were not sure or did not remember, and gave no yes or no after that, whether or not Vaani asked again.
 "noAnswer": they did not say whether they knew of it — they only asked about it, only talked about their own cylinder, went silent, or the call ended before question eight.
 This field is never a problem: "no" here does not make an issue, a complaint or a lower csat. It is not one of the seven check fields.
 
