@@ -41,45 +41,17 @@ These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pc
 
 ### Which message goes out
 
-All messages are in English. Email and WhatsApp carry the same text.
+WhatsApp uses the three Meta-approved templates (approved 2026-12-10), each with a "Book your slot" URL button to
+https://calendar.app.google/QPAsAjq8fW6FPv9o6. The email is the same text in plain text (no HTML), with the button
+written as one line: `Book your slot: <link>`. The email texts live in `email_gen/`.
 
-| callResult | Message | Filled by |
+| callResult | WhatsApp template | Email subject |
 |---|---|---|
-| `booked` | Calendar-link template, subject A | platform, with `personalline` from the PCA |
-| `callbackLater` | Calendar-link template, subject B | platform, with `personalline` from the PCA |
-| `notInterested` | Thank-you template (unchanged, ../docs/PLATFORM_SETUP.md) | platform |
-| `gatekeeper`, `voicemail`, `disconnected`, no answer, busy | Missed-call template (unchanged, ../docs/PLATFORM_SETUP.md) | platform |
-| `doNotCall`, `wrongNumber` | none | |
+| `booked` | Calendar link (fname, personalline) | Your link to book a call with Ruchika - VoiceOwl |
+| `callbackLater` | No approved template yet; the email says "we'll call you back soon" | We'll call you back - VoiceOwl |
+| `notInterested` | Thank you (fname) | Thanks for your time - VoiceOwl |
+| `gatekeeper`, `voicemail`, `disconnected`, busy | Missed call (fname) | Sorry we missed you - VoiceOwl |
+| `doNotCall`, `wrongNumber` | none | none |
 
-No message for doNotCall: someone who asked not to be called gets nothing, not even the thank-you (decided 2026-12-10).
-
-### Calendar-link template
-
-Email subject A (`booked`): `Your link to book a call with Ruchika - VoiceOwl`
-Email subject B (`callbackLater`): `Thanks for your time - VoiceOwl`
-
-Email body:
-```
-Hi {{fname}},
-
-This is Ruchika AI from VoiceOwl. Thank you for your time today.
-
-{{personalline}} You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
-
-Ruchika AI, VoiceOwl
-```
-
-WhatsApp template (to submit to Meta, language English):
-```
-Hi {{1}}, this is Ruchika AI from VoiceOwl. Thank you for your time today.
-
-{{2}} You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
-
-Ruchika AI, VoiceOwl
-```
-- `{{1}}` = fname, `{{2}}` = personalline. Sample for approval: `{{1}}` Vijay, `{{2}}` "Ruchika will show you how
-  VoiceOwl can answer your customers in their own language at any hour."
-- When fname is absent, send `there` as `{{1}}` (a variable can never be empty).
-- personalline is always filled with one sentence and has no line breaks, as WhatsApp variables require.
-- The link can instead be a static URL button ("Book a call") with the same URL; then drop it from the body.
-- Category: Meta will most likely class this as Marketing. Check delivery to US numbers before relying on it.
+When fname is absent, send `there` (a WhatsApp variable can never be empty). personalline is one sentence with no
+line breaks, as WhatsApp variables require.

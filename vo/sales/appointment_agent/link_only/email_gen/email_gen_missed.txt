@@ -12,12 +12,14 @@ Hi <first name>,
 
 This is Ruchika AI from VoiceOwl. I tried to reach you by phone but we couldn't connect.
 
-VoiceOwl builds voice AI agents that talk to your customers in their own language. If you'd like to see it working, you can book a 15-minute call with Ruchika (Founder) here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+VoiceOwl builds voice AI agents that talk to your customers in their own language. If you'd like to see it working, you can book a 15-minute call with Ruchika (Founder).
+
+Book your slot: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 
 Ruchika AI, VoiceOwl
 
 Rules:
-- Do not add, remove or change any word, line or punctuation. The same text goes out on WhatsApp.
+- Do not add, remove or change any word, line or punctuation. The same text goes out on WhatsApp, where the Book your slot line is a button.
 - Plain text only: no markdown, no HTML, no emojis.
 
 STEP 2: WRITE THE SUBJECT

@@ -25,7 +25,9 @@ Hi <first name>,
 
 This is Ruchika AI from VoiceOwl. Thank you for your time today.
 
-<personal line> You can book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+<personal line> You can book your 15-minute call with Ruchika (Founder).
+
+Book your slot: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 
 Ruchika AI, VoiceOwl
 
@@ -35,7 +37,9 @@ Hi <first name>,
 
 This is Ruchika AI from VoiceOwl. Thanks for taking my call today.
 
-VoiceOwl builds voice AI agents that talk to your customers in their own language. If it's ever useful, you can book a 15-minute call with Ruchika (Founder) here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+VoiceOwl builds voice AI agents that talk to your customers in their own language. If it's ever useful, you can book a 15-minute call with Ruchika (Founder).
+
+Book your slot: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 
 Ruchika AI, VoiceOwl
 
@@ -45,12 +49,14 @@ Hi <first name>,
 
 This is Ruchika AI from VoiceOwl. Thank you for your time today, we'll call you back soon.
 
-<personal line> If it's easier, you can also book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+<personal line> If it's easier, you can also book your 15-minute call with Ruchika (Founder).
+
+Book your slot: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 
 Ruchika AI, VoiceOwl
 
 Rules:
-- Do not add, remove or change any other word, line or punctuation. The same text goes out on WhatsApp.
+- Do not add, remove or change any other word, line or punctuation. The same text goes out on WhatsApp, where the Book your slot line is a button.
 - Plain text only: no markdown, no HTML, no emojis.
 
 STEP 3: WRITE THE SUBJECT
