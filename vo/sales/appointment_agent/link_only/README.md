@@ -19,7 +19,7 @@ is done.
 | `default/default.txt` | Voice agent prompt with `{{placeholders}}`. This is the file that ships. |
 | `default/default_test.txt` | The same prompt filled with test values (Vijay, Brightloans Financial Services, Lending). Edit default.txt, then refill this copy. |
 | `pca/pca.txt` | Post-call analysis. |
-| `email_gen/email_gen.txt` | Email writer for every call that goes through the PCA (call → PCA → condition node → email). Copies one of three fixed emails by callResult (A booked, B notInterested and anything unexpected, C callbackLater: "we'll call you back soon" plus the link), filling only fname and, in A and C, the PCA's personalline, so the email matches the WhatsApp text. Saves `emailSubject` and `emailMessage` (`none` for doNotCall and wrongNumber). gatekeeper, voicemail and disconnected go to email_gen_missed.txt instead. Inputs: fname, callResult, personalline. |
+| `email_gen/email_gen.txt` | Email writer for every call that goes through the PCA (call → PCA → condition node → email). Copies one of two fixed emails by callResult (A booked; B callbackLater, notInterested, doNotCall and anything unexpected), filling only fname and, in A, the PCA's personalline, so the email matches the WhatsApp text. Saves `emailSubject` and `emailMessage` (`none` for wrongNumber). gatekeeper, voicemail and disconnected go to email_gen_missed.txt instead. Inputs: fname, callResult, personalline. |
 | `email_gen/email_gen_missed.txt` | Email writer for busy calls, which skip the PCA: always the fixed "Sorry we missed you" email, word for word the WhatsApp missed-call template, with only fname filled in. Saves the same two fields. |
 
 These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pca/`, `prior_context/`, `filler/`,
@@ -48,10 +48,9 @@ written as one line: `Book your slot: <link>`. The email texts live in `email_ge
 | callResult | WhatsApp template | Email subject |
 |---|---|---|
 | `booked` | Calendar link (fname, personalline) | Your link to book a call with Ruchika - VoiceOwl |
-| `callbackLater` | No approved template yet; the email says "we'll call you back soon" | We'll call you back - VoiceOwl |
-| `notInterested` | Thank you (fname) | Thanks for your time - VoiceOwl |
+| `callbackLater`, `notInterested`, `doNotCall` | Thank you (fname) | Thanks for your time - VoiceOwl |
 | `gatekeeper`, `voicemail`, `disconnected`, busy | Missed call (fname) | Sorry we missed you - VoiceOwl |
-| `doNotCall`, `wrongNumber` | none | none |
+| `wrongNumber` | none | none |
 
 When fname is absent, send `there` (a WhatsApp variable can never be empty). personalline is one sentence with no
 line breaks, as WhatsApp variables require.
