@@ -1,0 +1,189 @@
+# Making VoiceOwl promo videos with ElevenLabs: handoff
+
+Read this before you make or change a promo video for the user (Aryan, VoiceOwl).
+It covers how the existing videos are built, where the working code lives, the ElevenLabs details that matter,
+and the user's preferences learned so far. Last updated 7 December 2026.
+
+---
+
+## 1. What we make
+
+Short promo videos (about 30 to 45 seconds) for VoiceOwl's AI calling offers, sent to B2B lists by email and LinkedIn.
+
+- Format: 1920×1080 MP4, H.264 + AAC, 30 fps, loudness −16 LUFS, usually 3 to 17 MB.
+- Structure: a hook, the product shown working (usually a call), 3 or 4 proof points, then the offer and a call to action.
+- Each video so far has a folder in `VerifyAgent/` with the same three scripts:
+
+| Folder | Video | Notes |
+|---|---|---|
+| `yearend_video/` | Year-end 500K offer, with US, UK, India and other cuts | **Best template.** Env-var driven (voice, country cut, theme). |
+| `nevermiss_video_b2b/` | Inbound AI agent for B2B (Black Friday) | Caller + AI agent dialogue, multilingual greetings. |
+| `nevermiss_video/` | Inbound AI receptionist, B2C version (dental booking) | Approved B2C cut is in `v1_b2c/`. |
+| `blackfriday_video/` | Contact verification (Black Friday) | First pipeline; `v1_backup/` and `v3_backup/` hold older cuts. |
+
+Start a new video by **copying the closest folder**. Don't edit a folder another session is working in: only one session per folder.
+
+---
+
+## 2. The pipeline
+
+```
+script lines ──► gen.py ──► audio/*.mp3 + audio/timings.json (word timings)
+                                   │
+scenes.html  ◄── timings.js ◄── build.py (sets every start time from the timings)
+   │ window.render(t)
+   ▼
+Playwright screenshots, one per frame (30 fps) ──► ffmpeg: frames + voice + SFX + music ──► loudnorm ──► OUT.mp4
+```
+
+1. **`gen.py`**: calls ElevenLabs text-to-speech **with timestamps** for each line and saves `audio/<key>.mp3`.
+   It also turns the character alignment into word timings, `[[word, start, end], …]` per line, saved in `audio/timings.json`.
+   Run with the system python: `python3 -I gen.py [keys…]`. It regenerates only the keys you name.
+2. **`scenes.html`**: one HTML page that draws the whole video as a function of time.
+   It must expose `window.render(t)`, which sets every element's state for time `t` **deterministically**.
+   No CSS animations, transitions or `Date.now()`, because frames are rendered out of real time.
+   It loads `timings.js`, which defines `window.TM` (word timings), `window.OFF` (start time of each line) and `window.DUR`.
+3. **`build.py`** (run with the Harness venv python, which has Playwright):
+   `/home/vo-01/Desktop/Prompts/Harness/backend/.venv/bin/python build.py OUT.mp4 [preview]`
+   - Places each line on the timeline (`O[...]`) from its measured length plus small gaps, and writes `timings.js`.
+   - With `preview`, renders ~6 key frames only. Always do this first and look at them.
+   - Otherwise it renders every frame to a scratch folder as JPEG (quality 93), then mixes the audio with one ffmpeg
+     `filter_complex`:
+     - `adelay` puts each clip at its start time.
+     - `amix=normalize=0` mixes them, then `alimiter`, then `loudnorm=I=-16:TP=-1.5:LRA=11`.
+   - Encodes with libx264 `-preset slow -crf 18 -pix_fmt yuv420p`, AAC 192k at 48 kHz, `-movflags +faststart`.
+
+A full render takes about 1 minute for 900 frames, so about 3 to 4 minutes end to end.
+
+**Fix before reusing a folder:** `build.py` has the frames folder (`FR = "/tmp/claude-1000/…/scratchpad/frames_…"`) hard-coded
+to an old session's scratchpad. Point it at your own scratchpad.
+
+---
+
+## 3. ElevenLabs: what you need to know
+
+**Key:** in `VerifyAgent/.env` as the line `elevenlabs = "sk_…"`. It has a leading space and quotes, so strip both, or
+the API says "Invalid API key". Every `gen.py` already parses it with
+`re.match(r'\s*elevenlabs\s*=\s*["\']?([^"\'\s]+)', line)`.
+**Never print the key or put it in a file you share.** It is VoiceOwl's enterprise workspace, shared with colleagues.
+It has hundreds of millions of characters left, so cost isn't a concern for videos.
+
+**Endpoints used:**
+
+| Purpose | Call |
+|---|---|
+| Voice + word timings | `POST /v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128`. The response has `audio_base64` and `alignment` (characters + start/end times). Fall back to `normalized_alignment`. |
+| Sound effects / music loop | `POST /v1/sound-generation` with `{"text", "duration_seconds" (≤22), "prompt_influence", "loop": true}`. This is how we make background music. |
+| List voices | `GET /v1/voices` (412 incl. library voices), `GET /v1/shared-voices?search=…` |
+| List models | `GET /v1/models` |
+| **Music** | `POST /v1/music` returns **403**: Eleven Music needs extra terms accepted by VoiceOwl's account team. Don't accept them yourself; use the sound-generation loop instead. |
+
+**Models:** `eleven_v4_turbo` (default now), `eleven_v4`, `eleven_v3`, `eleven_v3_conversational`, `eleven_multilingual_v2`,
+`eleven_flash_v2_5`, `eleven_turbo_v2_5`. There is no "v4 conversational".
+
+**Voices and the user's verdicts:**
+
+| Voice | ID | Verdict |
+|---|---|---|
+| **Siren**: natural, conversational, US female | `eXpIbVcVbLo8ZJQDlDnl` | **Liked. Default narrator** (with `eleven_v4_turbo`). |
+| Monika Sogam: premium Hindi commercial | `f1abxvIEijusskcPWE5x` | **Used for India cuts.** |
+| Bella (premade) | look up by name | Used as the "AI agent" voice in dialogue. |
+| Chris (premade) | look up by name | Used as the caller / prospect. |
+| Jessica (premade) | look up by name | Used as a receptionist on a phone line. |
+| Eric (premade) | look up by name | Rejected ("audio is not good"). |
+| Janet (`iRlLmG7QZgNJbINNPZx3`), VO-Janet (`Yt0jSK3y01z9C5htGnnk`) | | Rejected ("not a good voice"). |
+| Ruchika voice clone | `iIrhKaGwmwSixZGoDQ3s` | Tried, then the user went back to Siren. |
+
+**Settings that work:**
+- Narrator, expressive: `{"stability": 0.3, "similarity_boost": 0.85, "style": 0.45, "use_speaker_boost": true, "speed": 1.0}`.
+- Simpler, used in earlier videos: `{"stability": 0.5, "similarity_boost": 0.8}`.
+- `speed` (about 0.7 to 1.2) in `voice_settings` sounds more natural than speeding the audio up afterwards with ffmpeg.
+- Siren is slow, with natural pauses. Plan about 2.3 words per second.
+
+**Parsing word timings:** walk `alignment.characters` with their start and end times. A space closes a word, so the word's start is its
+first character's start and its end is its last character's end. Write numbers as words in the script ("five hundred
+thousand", "voiceowl dot A I") and map them back to display text ("500K", "voiceowl.ai") in the captions.
+
+---
+
+## 4. Making a new video, step by step
+
+1. **Agree the script and the plan with the user before building.** List each scene with its time, what's on screen and what's said, then ask.
+   They often send a draft script. Tighten it, keep their message, and flag any claims.
+2. **Estimate the length first.** Generate the lines, sum the word-timing ends, add about 0.3 s per gap.
+   If it's over the target (usually 30 s), **ask**: offer to trim lines, merge lines or cut a scene. Don't silently speed up past 1.10×.
+   `blackfriday_video/build.py` auto-raises the tempo up to a cap; others place lines at natural pace.
+3. **Copy the closest folder**, update `LINES` in `gen.py`, run it, then rewrite `scenes.html` scene by scene.
+   Tie every animation to `OFF[...]` or to a specific word's start (`W("n3")[i][1]`), never to hard-coded seconds,
+   so a new voice or script re-syncs on its own.
+4. **Preview**: `build.py x.mp4 preview`. Make a contact sheet of the frames (PIL) and look at it.
+   Fix overlaps (text under the price tag, captions over cards, wrapped numbers), then preview again.
+5. **Full build**, then pull 6 to 8 frames from the finished MP4 with `ffmpeg -ss T -frames:v 1` and check them.
+   Also check the duration and loudness (`ffprobe`, `volumedetect`).
+6. **Back up before changing anything the user has seen** (`v1_backup/` etc.). They often want an older version back.
+7. **Deliver:** copy to `~/Downloads/`, give a **clickable markdown link** (`[name.mp4](/home/vo-01/Downloads/name.mp4)`),
+   and open it with `xdg-open`. Paths in backticks aren't clickable in their VS Code panel.
+   Say plainly that you **can't hear audio**, so they should play it once with sound.
+
+---
+
+## 5. Look and feel that has worked
+
+- **Visual language:**
+  - VoiceOwl white logo (`logo-white.png`) top left. Brand red `#e5194b`, teal `#2fbf9b` for "verified / done", yellow `#f9c80e` for big stats.
+  - Black Friday cuts: black `#07070a` ground with a slowly drifting red glow and a faint grid.
+  - Year-end cuts: navy ground with gold `#e8c88a`.
+  - Type: Outfit 800/900 + Inter; year-end used Plus Jakarta Sans + Instrument Serif italic.
+  - For non-Latin greetings, load Noto Sans Devanagari / JP / KR / SC / Arabic from Google Fonts.
+- **What the user called "wow":**
+  - Captions lit word by word in sync with the voice; the video must also work muted.
+  - Kinetic headline words that slam in with a slight camera shake.
+  - Cards tilted in 3D, and a call card with pulsing rings, a circle of sound bars and live transcript bubbles.
+  - A stamp slam with a white flash.
+  - A dial that draws to a percentage, and rows flipping to ✓ Verified.
+  - A finale with confetti, a light sweep across the headline, and the red price tag swinging in on a string.
+- **Audio bed:**
+  - A quiet music loop at volume 0.12 to 0.22, faded in and out.
+  - SFX from sound-generation: ring, pickup, ding, whoosh, chime.
+  - Phone voices get `highpass=f=300,lowpass=f=3400` so they sound like a call.
+- **Scene transitions:** fade with a slight blur and scale over 0.3 to 0.5 s. Set `visibility:hidden` on scenes outside their window.
+- **What they disliked:**
+  - Busy, overly technical screens.
+  - Heavy blended gradients (in the brochure).
+  - A purely decorative audio waveform (in the brochure).
+  - Too many claims in one video.
+  - They asked for "aesthetic" and minimal at times, then for more "wow". Show options as previews.
+
+---
+
+## 6. Content rules (important)
+
+- **Audience is B2B.** Frame everything for companies:
+  - their clients' calls never going unanswered;
+  - agents without adding headcount;
+  - verified contact lists.
+  Avoid consumer examples, such as dental bookings, unless asked.
+- **Use only numbers the user has given or approved,** and say which ones you used. Current approved figures:
+  - **500K free AI calling minutes** (Black Friday and year-end offers);
+  - **95% efficiency** (verification; earlier 87%, then changed by the user);
+  - **98% of calls connect** (year-end, with India named first for India);
+  - **34 countries** (rate sheet).
+- **Languages:** the brochure says 6 languages, while the inbound script said "40+ languages". That conflict is unresolved, so confirm before reusing either.
+- Never invent results, testimonials or client names. Demo companies (Redline Media, Northline Logistics, Bright Smile Dental…)
+  are made up and use 555 numbers. Don't name real clients (BPCL, HDFC, TechDogs, MachBizz, Accelegize) without permission.
+- **Year-end lessons:**
+  - Don't use "qualify / verify" claims for broad lists.
+  - Don't say "outbound"; the line became "Our AI agents make calls for you."
+  - **India cuts have no Christmas** (New Year theme instead).
+- Dates: check the weekday of any deadline (for example, Friday 4 December 2026).
+
+---
+
+## 7. Gotchas
+
+- `scenes.html` must be deterministic. Seed any randomness (`s = s*16807 % 2147483647`).
+- Wait for fonts before rendering: `document.fonts.ready`, then about 1.5 to 2 s.
+- If text depends on the words of a line (for example `n5[9]` = "up"), re-check the indices after changing that line, or find words by regex.
+- `-stream_loop N` on the bed input, then `atrim` to the video length.
+- A long video at 13 to 17 MB is fine for links. For email, use a thumbnail or GIF linking to the hosted video; email apps won't play inline video.
+- Check `ffmpeg`/`ffprobe` exist (they do on this machine). Playwright lives only in the Harness backend venv.
