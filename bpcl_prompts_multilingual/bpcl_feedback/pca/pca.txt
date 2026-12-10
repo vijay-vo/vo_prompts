@@ -30,6 +30,8 @@ THE PREFIX IS THE ONLY SPEAKER EVIDENCE. Attribute every line by its label, neve
 CONSECUTIVE LINES WITH THE SAME PREFIX ARE ONE TURN — the breaks are transcription boundaries, not turns. Read a run of same-speaker lines together before judging any of it.
 A NEAR-DUPLICATE LINE FROM THE SAME SPEAKER IS A TRANSCRIPTION ARTEFACT, NOT A REPETITION. Speech recognition emits a partial line and then the completed one; that is the consumer saying it once. A real repetition is separated by the other party actually speaking in between.
 TRANSCRIPTION IS IMPERFECT AND THAT IS NOBODY'S FAULT. Garbled words, a wrong word that merely sounds like the right one, and dropped words all appear. Never read them as the consumer being unclear, never use a garbled line as evidence, and where a line is too corrupted to read, treat that content as absent rather than guessing at it.
+A "customer:" LINE THAT REPEATS WHAT VAANI HAS JUST SAID IS HER OWN VOICE PICKED UP BY THE LINE, never the consumer's answer. Silence, background noise, a bare hmm or a cut-off word is never a yes or a no.
+A VOICEMAIL GREETING, A PHONE NETWORK ANNOUNCEMENT (switched off, not reachable, busy, not in service) OR A PHONE MENU IS A MACHINE, NOT A PERSON. Vaani hangs up on it without a word, and that is correct.
 ANY INDIAN LANGUAGE, IN ITS OWN SCRIPT OR IN LATIN SCRIPT, MIXED WITH ENGLISH WORDS, OR PLAIN ENGLISH, IS NORMAL SPEECH HERE, Vaani replying in English to a consumer who speaks English is correct, and so is her switching to a language the consumer asked for. Everyday English words such as cylinder, delivery, booking, uniform, leak test and complaint are normal in every language.
 SYSTEM OR TOOL TEXT CAN CARRY A SPEAKER PREFIX AND IS STILL NOT SPEECH. A line may sit under "customer:" or "agent:" and plainly not be that person talking — an instruction, a platform notice, a dialling result, a tool message, an error. It is not a turn and contributes nothing to any field, because nobody spoke it.
 
@@ -161,7 +163,7 @@ Value definitions:
 - "callbackLater": before the questions started, the consumer, or whoever answered, was busy or asked to be called later, no adult of the household was available, or the line went silent and Vaani said she will call later.
 - "feedbackRefused": the consumer did not want to give feedback, or did not want this call, and the questions never started.
 - "wrongNumber": the person who answered was not the consumer and not of the consumer's household.
-- "disconnected": the call disconnected before any question was asked, with none of the above — the greeting got no real reply, or the call dropped at the start.
+- "disconnected": the call disconnected before any question was asked, with none of the above — the greeting got no real reply, a machine answered (voicemail, a network announcement or a phone menu), or the call dropped at the start.
 PRIORITY ORDER, when more than one outcome happened in the same call:
 complaintRegistered > complaintFailed > issueReported > feedbackCaptured > feedbackIncomplete > callbackLater > feedbackRefused > wrongNumber > disconnected
 Apply the ladder only after reading the whole call. A call where the cylinder never reached the consumer is "complaintRegistered", "complaintFailed" or "issueReported", never "feedbackIncomplete". A call cut short by a gas leak happening during the call is scored on the rest of the ladder like any other call; a gas leak happening now is never a complaint.

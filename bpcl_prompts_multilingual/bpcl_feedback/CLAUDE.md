@@ -113,6 +113,8 @@ the consumer's own answer, and the agent never does date arithmetic.
      close answered a question as text, put the goodbye in text, then put it in preToolMessage too. Text is now
      empty on that turn; an answer goes at the start of preToolMessage. Closing line C carries a meaning hint for
      "inconvenience" after it was translated as "disagreement".
+   - **Superseded 2026-12-10 (FB-SYNC-01):** an answer no longer goes at the start of preToolMessage. She never
+     answers and closes on the same turn; see the section below.
 
 ## Platform first message, per language (static, no name)
 Spoken with each language's own greeting word. The second column is only what the prompt's first turn
@@ -177,6 +179,30 @@ in the consumer's language, and only complaintSummary and complaintReason are En
 pca.txt describes the same policy: Vaani speaks the consumer's language, a requested language holds, and both
 an English reply to an English speaker and a switch to a requested language are correct. pcaHindi.txt is not
 used and is not kept in step.
+
+## Ported from ivrs_commercial and the VO appointment agent (FB-SYNC-01, 2026-12-10)
+User asked for the week's language and call-handling changes to come to this agent too. Ported:
+- **Language checked before every reply** (COMM-LANG-05): the LANGUAGE block says to look at the consumer's
+  latest words before every reply; a real sentence in another language changes it, a single yes, no or okay
+  does not. LAST CHECK says "the language of the consumer's latest words".
+- **She hears only what they say** (VO 7b98260): a top HIGHEST PRIORITY line. Silence, noise, a hmm or a
+  cut-off word is never a yes or a no, so it never confirms the name, the consent to talk, an answer or the
+  complaint consent. Not understood: ask again in a few words.
+- **Never answer and close on one turn** (VO 5c6200c, 3ad35d4): a turn is speech or callhangup, never both.
+  She closes only on a reply that shows they are done (busy, refusal, wrong person, nothing more). A question
+  or something new gets a spoken answer and the call goes on. This replaces the 2026-11-11 rule that put an
+  answer at the start of preToolMessage. CALL ENDING, TOOLS, CLOSING and LAST CHECK all say it.
+- **Voicemail or machine** (VO 71ddcd7): voicemail, a network announcement or a phone menu gets callhangup with
+  no text and no preToolMessage; a call screening voice gets "I am Vaani from Bharat Petroleum, calling for
+  [consumer name]."; unsure means a person. The consumer name may now be said there too.
+- **pca.txt** (VO 5c6200c): a "customer:" line that repeats Vaani's last words is her own voice picked up by the
+  line, never an answer; silence or noise is never a yes or no; a machine is not a person, and a machine call
+  is "disconnected".
+
+Not ported: the VO agent's Hinglish (every meaning word in English) is for business calls; L P G households
+get EVERYDAY LOANWORDS and THE SPOKEN REGISTER, which mirror the consumer's own words. The "greeting decides
+nothing" line: here the platform greets in the consumer's recorded language, so it is a fair start. COMM-OWN-01
+(switching), the commercial price and discount rules and PRESENCE-01 do not apply to a one-agent outbound call.
 
 ## Speaking values (2026-11-06)
 Numbers, addresses, PIN codes, district, state, names, dates and money follow the CRC's speaking pattern,
