@@ -10,8 +10,8 @@ is `pca/pca.txt`.
 ## Layout
 - `Default/Default.txt`: the agent. **Deployed version.**
 - `pca/pca.txt`: post-call analysis, run on the transcript after the call. **Deployed version.**
-- `Default/DefaultHindi.txt`, `pca/pcaHindi.txt`: the old Hindi prompts, **NOT DEPLOYED**, kept only as
-  reference (renamed in cdc7dbe). Never edit them, never port from them without checking this file.
+- The old Hindi prompts (DefaultHindi.txt, pcaHindi.txt) were deleted on 2026-12-10 (user): this line is
+  fully multilingual now. They stay in git history only.
 
 There is no `BPCL_QUESTIONS.md` here (user decision).
 
@@ -177,8 +177,7 @@ complaintReason and every tool parameter stay in English" made her treat preTool
 send the callhangup closing line in English. LANGUAGE and LAST CHECK now say preToolMessage is her own voice,
 in the consumer's language, and only complaintSummary and complaintReason are English.
 pca.txt describes the same policy: Vaani speaks the consumer's language, a requested language holds, and both
-an English reply to an English speaker and a switch to a requested language are correct. pcaHindi.txt is not
-used and is not kept in step.
+an English reply to an English speaker and a switch to a requested language are correct.
 
 ## Ported from ivrs_commercial and the VO appointment agent (FB-SYNC-01, 2026-12-10)
 User asked for the week's language and call-handling changes to come to this agent too. Ported:
