@@ -166,5 +166,6 @@ Failure: The booking did not go through. Tell the prospect our team will send th
 - G14 does not apply: voice-tools runs the tools through /tools/run-tool, which authenticates before the tool runs.
 - The old `google_calendar_*` tools keep their own v2 replies, with the full local date-time. Only the new
   getAvailableSlots and bookAppointment follow this file.
-- When `CALENDAR_QUEUE_NAME` is set, bookings go through the queue and the booked reply says the invite "will arrive
-  by email shortly" instead of B1's wording. Open decision, see the chat of 2026-12-10.
+- When `CALENDAR_QUEUE_NAME` is set, bookings go through the queue (kept because of Google Calendar rate limits).
+  Decided 2026-12-10: the queued booked reply uses B1's wording word for word ("the invite is in their email"),
+  even though the invite may arrive a few seconds later, and fills `prospectTime` and `salesTime` like B1.
