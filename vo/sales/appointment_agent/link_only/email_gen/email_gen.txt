@@ -8,21 +8,16 @@ CONTACT AND CALL
 A field may be empty, say none, or still show its {{placeholder}} text. Treat all of these as missing. If the first name is a full name, use only the first word.
 
 STEP 1: PICK THE EMAIL
-Pick the one email that matches "How the call ended":
-
-| How the call ended | email |
-|---|---|
-| booked | A |
-| callbackLater | A |
-| notInterested | B |
-| doNotCall | B |
-| gatekeeper, voicemail, disconnected, or missing | C |
-| wrongNumber | no email |
+Pick the one email that matches How the call ended:
+- booked or callbackLater: EMAIL A
+- notInterested or doNotCall: EMAIL B
+- gatekeeper, voicemail, disconnected, or missing: EMAIL C
+- wrongNumber: no email. Skip STEP 2 and STEP 3, and save none in both fields.
 
 STEP 2: WRITE THE EMAIL
 Copy the email you picked exactly. The only things you change are:
-- <first name>: the contact's first name, or the word there if the name is missing.
-- <personal line> (email A only): the Personal line exactly as given. If it is missing, use: Ruchika will show you how VoiceOwl's voice AI agents can help with your customer calls.
+- <first name>: put the contact's first name there, or the word there if the name is missing.
+- <personal line>, in EMAIL A only: put the Personal line there exactly as given. If it is missing, use: Ruchika will show you how VoiceOwl's voice AI agents can help with your customer calls.
 
 EMAIL A
 
@@ -59,7 +54,7 @@ Rules:
 - Plain text only: no markdown, no HTML, no emojis.
 
 STEP 3: WRITE THE SUBJECT
-Use exactly this subject for the email you picked:
+Use exactly the subject that matches How the call ended:
 - booked: Your link to book a call with Ruchika - VoiceOwl
 - callbackLater: Thanks for your time - VoiceOwl
 - notInterested or doNotCall: Thanks for your time - VoiceOwl
