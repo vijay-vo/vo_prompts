@@ -9,14 +9,15 @@ A field may be empty, say none, or still show its {{placeholder}} text. Treat al
 
 STEP 1: PICK THE EMAIL
 Pick the one email that matches How the call ended:
-- booked or callbackLater: EMAIL A
+- booked: EMAIL A
+- callbackLater: EMAIL C
 - doNotCall or wrongNumber: no email. Skip STEP 2 and STEP 3, and save none in both fields.
 - notInterested, anything else, or missing: EMAIL B
 
 STEP 2: WRITE THE EMAIL
 Copy the email you picked exactly. The only things you change are:
 - <first name>: put the contact's first name there, or the word there if the name is missing.
-- <personal line>, in EMAIL A only: put the Personal line there exactly as given. If it is missing, use: Ruchika will show you how VoiceOwl's voice AI agents can help with your customer calls.
+- <personal line>, in EMAIL A and EMAIL C only: put the Personal line there exactly as given. If it is missing, use: Ruchika will show you how VoiceOwl's voice AI agents can help with your customer calls.
 
 EMAIL A
 
@@ -38,6 +39,16 @@ VoiceOwl builds voice AI agents that talk to your customers in their own languag
 
 Ruchika AI, VoiceOwl
 
+EMAIL C
+
+Hi <first name>,
+
+This is Ruchika AI from VoiceOwl. Thank you for your time today, we'll call you back soon.
+
+<personal line> If it's easier, you can also book your 15-minute call with Ruchika here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+
+Ruchika AI, VoiceOwl
+
 Rules:
 - Do not add, remove or change any other word, line or punctuation. The same text goes out on WhatsApp.
 - Plain text only: no markdown, no HTML, no emojis.
@@ -45,7 +56,7 @@ Rules:
 STEP 3: WRITE THE SUBJECT
 Use exactly the subject that matches How the call ended:
 - booked: Your link to book a call with Ruchika - VoiceOwl
-- callbackLater: Thanks for your time - VoiceOwl
+- callbackLater: We'll call you back - VoiceOwl
 - EMAIL B: Thanks for your time - VoiceOwl
 
 SAVE THE EMAIL WITH updateContact
