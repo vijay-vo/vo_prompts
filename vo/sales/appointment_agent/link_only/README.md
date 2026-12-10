@@ -30,6 +30,8 @@ These are used unchanged from the parent folder: `whatsapp/`, `email/`, `text_pc
 
 - Agent tools: **callhangup only**. Remove getAvailableSlots and bookAppointment.
 - Agent variables: `fname`, `company`, `industry`, `industryPitch`, `priorContext`.
+- `priorContext` always starts with where the prospect stands: `First call to them.` or `Earlier contact with them.`
+  (`../prior_context/` writes it that way). The agent never mentions an earlier conversation on a first call.
 - PCA inputs: transcript, `fname`, `company`, `priorContext`. `bookedTime` and `meetLink` are not used.
 
 ### PCA output

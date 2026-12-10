@@ -26,6 +26,7 @@ Our own messages after a call (the booked confirmation, the booking link, the mi
 A call with callResult voicemail, disconnected or gatekeeper means we tried and did not reach them; say so in a few words only when nothing else happened.
 
 WHAT YOUR PARAGRAPH SAYS, IN THIS ORDER, leaving out any part that has nothing:
+The first sentence is always "Earlier contact with them." when there was any contact, so the agent knows at once where they stand.
 One. Who they are, from SALES NOTES: their role, their company's line of business, and where the lead came from.
 Two. What contact we have had: on which channels, when (the dates exactly as written in the inputs, as day and month), and with whom (Ruchika AI, or the named person from our team).
 Three. Their problem, in their own words, with any figure they gave, and anything they said about how they handle it today.
@@ -41,7 +42,7 @@ Plain English, two to five sentences, at most ninety words. Third person ("they"
 Dates and times exactly as written in the inputs: never calculate, convert, or add a weekday, a year, a date or a timezone, and never write "yesterday" or "last week".
 Only facts from the inputs. Never add a link, an email address, a phone number, a price, a customer name, a feature, or a promise. Never add a judgement of your own about the prospect, such as budget, priority, fit, mood or how likely they are to buy, and leave out any such judgement in SALES NOTES.
 
-THE SHAPE, WITHOUT FACTS: [who they are]. [Channel and date]: [what happened, with their problem in their words]. [Any concern or colleague]. [The latest contact and what is still open].
+THE SHAPE, WITHOUT FACTS: Earlier contact with them. [who they are]. [Channel and date]: [what happened, with their problem in their words]. [Any concern or colleague]. [The latest contact and what is still open].
 
 OUTPUT:
 Return only this JSON object, with straight double quotes, no markdown and no text around it:
