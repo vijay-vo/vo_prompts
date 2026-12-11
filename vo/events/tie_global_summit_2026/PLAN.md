@@ -148,7 +148,8 @@ Throughout the call, the visitor can switch languages at any time (#6). The agen
 
 The first build is one conversation agent, Ruchika AI Avatar, in [agent/](agent/). Decided:
 - Persona name: **Ruchika AI Avatar** (this agent only).
-- The agent never asks for a phone number: the WhatsApp message goes to the number the visitor is on. Inbound and outbound agents are configured, so we always have the number.
+- **The v1 agent is inbound only**: visitors call our number, and the prompt and PCA are written for that. #2 (we call you) is not part of v1.
+- The agent never asks for a phone number: the WhatsApp message goes to the caller's number.
 - The agent captures first name, company and industry; the PCA returns them with role, visitor type, problem, summary and the WhatsApp personal line.
 - **No lead score** in the PCA (replaces the Hot/Warm/Cold idea in #3).
 - **The agent never asks for a follow-up call.** How #15 gets its opt-in is open (see section 12).

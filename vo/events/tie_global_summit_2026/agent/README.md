@@ -7,8 +7,8 @@ Plan and background: [../PLAN.md](../PLAN.md).
 ## Decided for v1 (2026-12-11)
 
 - Persona: **Ruchika AI Avatar**, in Ruchika's voice. This applies to this agent only; the sales agent stays Ruchika AI.
-- The agent **never asks for a phone number**. The WhatsApp message goes to the number the visitor is on (inbound caller number or outbound dialled number).
-- Two platform agents with the same prompt: **inbound** (visitor calls our number) and **outbound** (visitor asks for a call at the booth).
+- **Inbound only**: the visitor calls our number (QR code at the booth). The prompt and PCA are written for inbound calls only.
+- The agent **never asks for a phone number**. The WhatsApp message goes to the caller's number.
 - **No live role-play demo** (idea #1) in v1: added later after discussion.
 - The agent **never offers or asks about a follow-up call**. The WhatsApp link and the booth are the only next steps.
 - PCA has **no lead score** and **no follow-up consent** field.
@@ -18,17 +18,15 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 | File | What it is |
 |---|---|
-| `default/default.txt` | Voice agent prompt, no variables. This is the file that ships, on both the inbound and the outbound agent. |
+| `default/default.txt` | Voice agent prompt, no variables. This is the file that ships, on the inbound agent. |
 | `pca/pca.txt` | Post-call analysis: lead details, sendWhatsapp, personalline. |
 | `whatsapp_template.txt` | The final WhatsApp template for Meta (Utility, named variables fname and personalline, "Book a demo" button). |
 
 ## Platform setup
 
 - Agent tools: **callhangup only**.
-- Agent variables: **none**. The same prompt runs on the inbound and the outbound agent. The agent asks the visitor's name at the start, and the PCA returns it as `fname`.
-- Suggested greetings, both ending by asking the name (English; the agent follows the visitor's language from the first reply):
-  - Inbound: "Hi, this is Ruchika AI Avatar from VoiceOwl, on a recorded line. Welcome to VoiceOwl at the TiE Global Summit! What should I call you?"
-  - Outbound: "Hi, this is Ruchika AI Avatar from VoiceOwl, on a recorded line, calling as you asked at our booth at the TiE Global Summit. What should I call you?"
+- Agent variables: **none**. The agent asks the visitor's name at the start, and the PCA returns it as `fname`.
+- Greeting (English; the agent follows the visitor's language from the first reply): "Hi, this is Ruchika AI Avatar from VoiceOwl, on a recorded line. Welcome to VoiceOwl at the TiE Global Summit! What should I call you?"
 - PCA input: the transcript only.
 - After the PCA: when `sendWhatsapp` is `yes`, send the approved template to the call's phone number with `fname` (or "there" when it is `none`) and `personalline`.
 - Save every PCA result, with the phone number and call time, to the shared lead sheet. The live screen (plan idea #8) can count `sector` and calls.
