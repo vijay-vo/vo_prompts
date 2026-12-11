@@ -1,6 +1,27 @@
 # TiE Global Summit 2026, Indore: VoiceOwl booth plan
 
-Status: planning and discussion. Started 2026-12-11. v1 of the booth agent is built: see [agent/README.md](agent/README.md).
+Status: started 2026-12-11. v1 of the booth agent is built: see [agent/README.md](agent/README.md).
+
+## Status (updated 2026-12-11)
+
+| Item | State |
+|---|---|
+| Research and plan (this file) | Done |
+| Ideas: chosen, parked | Done (sections 3 and 4) |
+| v1 agent prompt, Ruchika AI Avatar, inbound only, no variables | Done, reviewed once; not yet tested on the platform |
+| PCA (lead details, languages, WhatsApp line) | Done; not yet tested |
+| Greeting | Decided: "Hi, I'm Ruchika AI Avatar. Welcome to the VoiceOwl booth! What should I call you?" |
+| WhatsApp template | Text final (agent/whatsapp_template.txt); Meta submission and approval pending (team) |
+| Platform setup: inbound number, agent, PCA, WhatsApp send, lead sheet | Pending (team) |
+| Test calls (Hindi, Hinglish, English, noise) | Pending |
+| Standee and QR print, with the recording notice | Pending (team) |
+| #8 live screen and #6 languages board | Pending; PCA now returns sector and languages for it |
+| #10 industry demos | Inside the prompt as WHAT AGENTS DO BY INDUSTRY, plus a one-line "show me" taste |
+| #1 full role-play demo | Not in v1 |
+| #11 Indore guide, #12 summit concierge | Not built: the agent sends these questions to the TiE help desk |
+| #14 lucky draw | Prize and time not decided |
+| #15 follow-up call | Opt-in open: the agent does not ask for it |
+| #2 we call you (outbound) | Not in v1 |
 This file records what we decided, what we parked for later, what is still open, and new ideas to discuss.
 
 ---

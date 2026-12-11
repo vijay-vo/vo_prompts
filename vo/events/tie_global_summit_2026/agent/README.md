@@ -33,7 +33,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 ## PCA output
 
-`callResult`, `sendWhatsapp`, `fname`, `company`, `industry`, `sector`, `role`, `visitorType`, `painPoint`, `painDetail`, `doNotContact`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
+`callResult`, `sendWhatsapp`, `fname`, `company`, `industry`, `sector`, `role`, `languages` (for the languages board, idea #6), `visitorType`, `painPoint`, `painDetail`, `doNotContact`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
 
 ## Test before the summit
 

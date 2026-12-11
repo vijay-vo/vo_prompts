@@ -11,6 +11,7 @@ READING THE TRANSCRIPT
 - Transcription is imperfect, and booth calls are noisy: garbled or repeated lines are artefacts, never evidence. A "customer:" line that repeats what the agent just said is the agent's own voice picked up by the line, never the visitor's answer.
 - Any language, or a mix with English, is normal. Judge by meaning, not exact words.
 - If the visitor contradicts themselves, their latest clear statement wins.
+- When the phone is passed to another person during the call, fname, company, industry and role are those of the first person who gave them; the summary mentions the other person.
 
 OUTPUT
 Return only this JSON object. Every value is a plain string with no line breaks. No extra keys, no markdown, no text outside the JSON.
@@ -23,6 +24,7 @@ Return only this JSON object. Every value is a plain string with no line breaks.
   "industry": "",
   "sector": "",
   "role": "",
+  "languages": "",
   "visitorType": "",
   "painPoint": "",
   "painDetail": "",
@@ -48,6 +50,8 @@ industry — what their business does, in two to six English words from their ow
 sector — the closest one of: "banking_lending" | "insurance" | "subscriptions" | "retail" | "ecommerce" | "real_estate" | "education" | "healthcare" | "automotive" | "travel_hospitality" | "logistics" | "energy" | "other" | "none". "none" when industry is "none".
 
 role — the visitor's role or title in English, as they said it, such as "Founder" or "Head of Operations". "none" when not said. Never guessed.
+
+languages — the languages the visitor spoke, in English, in the order they first used them, separated by a comma and a space, such as "Hindi, English". Hindi mixed with English counts as both. "none" when callResult is "disconnected".
 
 visitorType — "prospect" (runs or works at a business that could use VoiceOwl) | "investor" | "partner" (wants to resell, integrate or work with VoiceOwl) | "jobSeeker" | "student" | "press" | "curious" (just trying it, no business need said) | "none" (no real conversation). If several fit, the one they said first about themselves.
 
