@@ -1,6 +1,6 @@
 # TiE Global Summit 2026, Indore: VoiceOwl booth plan
 
-Status: planning and discussion. Started 2026-12-11. Nothing is built yet.
+Status: planning and discussion. Started 2026-12-11. v1 of the booth agent is built: see [agent/README.md](agent/README.md).
 This file records what we decided, what we parked for later, what is still open, and new ideas to discuss.
 
 ---
@@ -141,6 +141,20 @@ Throughout the call, the visitor can switch languages at any time (#6). The agen
 - Proposed window: 17 to 19 Dec.
 - Reuse the link-only Ruchika AI agent with `priorContext`, for example: `Earlier contact with them. Met at the TiE Global Summit in Indore on 14 Dec, tried a clinic receptionist demo, 300 calls a day, wants appointment booking.` This fits the existing priorContext pattern (`vo/sales/appointment_agent/link_only/PRIOR_CONTEXT_GUIDE.md`).
 - Hot leads are better handled by a founder in person.
+
+---
+
+## 3.3 v1 agent decisions (2026-12-11)
+
+The first build is one conversation agent, Ruchika AI Avatar, in [agent/](agent/). Decided:
+- Persona name: **Ruchika AI Avatar** (this agent only).
+- The agent never asks for a phone number: the WhatsApp message goes to the number the visitor is on. Inbound and outbound agents are configured, so we always have the number.
+- The agent captures first name, company and industry; the PCA returns them with role, visitor type, problem, summary and the WhatsApp personal line.
+- **No lead score** in the PCA (replaces the Hot/Warm/Cold idea in #3).
+- **The agent never asks for a follow-up call.** How #15 gets its opt-in is open (see section 12).
+- #1 (the live role-play demo) is **not in v1**: we add it later after discussion.
+- One WhatsApp template with the calendar link, submitted to Meta: options in [agent/whatsapp_template.txt](agent/whatsapp_template.txt).
+- Web agent: not in v1.
 
 ---
 
@@ -299,6 +313,8 @@ Proposed targets (founders to confirm):
 7. Concurrent call capacity on the inbound number and outbound.
 8. Who owns each piece: prompt, platform setup, lead sheet, screen, print material.
 9. Targets in section 11.
+10. #15 follow-up call: the agent does not ask for it on the call. Do we skip #15, or get the opt-in another way (for example a checkbox on the booth tablet)?
+11. WhatsApp template: which option (A, B or C) to submit to Meta.
 
 ---
 

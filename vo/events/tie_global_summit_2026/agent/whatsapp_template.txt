@@ -1,0 +1,73 @@
+VOICEOWL — TIE GLOBAL SUMMIT 2026 — WHATSAPP TEMPLATE FOR META APPROVAL
+
+Sent by the platform right after a booth call, to the number the visitor was on, only when the PCA returns sendWhatsapp = yes.
+Calendar link: https://calendar.app.google/QPAsAjq8fW6FPv9o6
+
+Settings for every option
+- Category: Marketing
+- Language: English
+- Header: none (or an image header with the VoiceOwl logo, if you want; it is optional)
+- Button: one "Visit website" button, static URL, text "Book a demo", URL https://calendar.app.google/QPAsAjq8fW6FPv9o6
+- Footer: VoiceOwl - Voice AI agents
+- Variable {{1}} is the PCA field fname. When fname is "none", the platform sends "there" instead.
+
+
+OPTION A — RECOMMENDED: name and one personal line
+
+Template name: voiceowl_tgs2026_followup
+
+Body:
+Hi {{1}}, thank you for talking to Ruchika AI Avatar at the VoiceOwl booth, TiE Global Summit Indore.
+
+{{2}}
+
+Book a 15-minute demo with Ruchika, our Founder, at a time that suits you.
+
+Variables:
+{{1}} = fname from the PCA
+{{2}} = personalline from the PCA
+
+Sample values for Meta:
+{{1}} = Rahul
+{{2}} = Ruchika will show you how a VoiceOwl agent can book and confirm your clinic's appointments in every patient's own language.
+
+How it looks:
+Hi Rahul, thank you for talking to Ruchika AI Avatar at the VoiceOwl booth, TiE Global Summit Indore.
+
+Ruchika will show you how a VoiceOwl agent can book and confirm your clinic's appointments in every patient's own language.
+
+Book a 15-minute demo with Ruchika, our Founder, at a time that suits you.
+[Book a demo]
+
+
+OPTION B — SIMPLEST: name only
+
+Template name: voiceowl_tgs2026_thanks
+
+Body:
+Hi {{1}}, thank you for talking to Ruchika AI Avatar at the VoiceOwl booth, TiE Global Summit Indore.
+
+Want to see what a voice AI agent can do for your business? Book a 15-minute demo with Ruchika, our Founder, at a time that suits you.
+
+Variables:
+{{1}} = fname from the PCA
+
+Sample value for Meta:
+{{1}} = Rahul
+
+
+OPTION C — NO VARIABLES AT ALL (fallback, no PCA needed)
+
+Template name: voiceowl_tgs2026_generic
+
+Body:
+Thank you for talking to Ruchika AI Avatar at the VoiceOwl booth, TiE Global Summit Indore.
+
+Want to see what a voice AI agent can do for your business? Book a 15-minute demo with Ruchika, our Founder, at a time that suits you.
+
+
+NOTES FOR SUBMISSION
+- Submit A as the main template and C as the fallback, so a message still goes out when the PCA has no name or the template A approval is late.
+- Meta rejects a body that starts or ends with a variable, or has two variables next to each other: all three options follow that rule.
+- The personalline variable must have no line breaks, tabs or more than four spaces in a row: the PCA already writes it that way.
+- If you prefer the link in the text instead of a button, add this line at the end of the body and drop the button: Book here: https://calendar.app.google/QPAsAjq8fW6FPv9o6
