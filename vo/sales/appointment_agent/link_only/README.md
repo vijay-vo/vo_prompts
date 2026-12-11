@@ -1,4 +1,4 @@
-# Ruchika AI: link-only version (no calendar integration)
+# Ruchika AI Avatar: link-only version (no calendar integration)
 
 This is a temporary version, used while the team builds the calendar integration (getAvailableSlots and
 bookAppointment). The calendar version in `../default/` and `../pca/` stays as it is, ready for when that work
@@ -6,7 +6,7 @@ is done.
 
 ## The call
 
-- Ruchika AI talks about voice AI and how it helps their business, asks about their problem, and asks whether they
+- Ruchika AI Avatar talks about voice AI and how it helps their business, asks about their problem, and asks whether they
   would like fifteen minutes with the real Ruchika.
 - On a yes, she says a calendar link is coming on WhatsApp and email right after the call, where they book a time.
 - For "busy", "call me later" or "send me an email", she offers the same link.

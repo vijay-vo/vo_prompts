@@ -10,7 +10,7 @@ where the lead stands, so it is never left out.
 4. No opinions ("hot lead", "budget is tight", "seems keen").
 5. Where the lead came from, when known (website form, event, LinkedIn, referral): the agent uses it when asked how
    we got their number.
-6. For earlier contact: with whom (Ruchika AI on a call, or Ruchika or someone from the team), the date as day and
+6. For earlier contact: with whom (Ruchika AI Avatar on a call, or Ruchika or someone from the team), the date as day and
    month, what happened last and what is still open. Never "yesterday" or "last week": the agent does not know
    today's date.
 7. No links, prices, other customers' names or promises.
@@ -20,11 +20,11 @@ where the lead stands, so it is never left out.
 | Cold lead, nothing known | `First call to them.` |
 | Filled a website form | `First call to them. They filled in a VoiceOwl website form showing interest in voice AI for EMI reminders and loan pre-qualification.` |
 | Event or LinkedIn lead, with role | `First call to them. Lead from LinkedIn; they head customer support, and their team handles collection calls in Hindi and Marathi.` |
-| Ruchika AI called, link sent, no booking | `Earlier contact with them. Ruchika AI called them on 8 December; they want EMI reminder calls automated, and we sent the booking link but they have not booked yet.` |
-| Asked for a callback | `Earlier contact with them. Ruchika AI called them on 5 December; they were busy and asked to be called back after four PM.` |
+| Ruchika AI Avatar called, link sent, no booking | `Earlier contact with them. Ruchika AI Avatar called them on 8 December; they want EMI reminder calls automated, and we sent the booking link but they have not booked yet.` |
+| Asked for a callback | `Earlier contact with them. Ruchika AI Avatar called them on 5 December; they were busy and asked to be called back after four PM.` |
 | Met the real Ruchika | `Earlier contact with them. Ruchika met them at a fintech event on 2 December, where they talked about automating loan lead calls.` |
 | Open question by email | `Earlier contact with them. On 6 December they replied to our email asking whether the agents work with their CRM; we have not answered yet.` |
-| Said "not now" before | `Earlier contact with them. Ruchika AI called them on 1 December; they said the timing was off and to try again in the new year.` |
+| Said "not now" before | `Earlier contact with them. Ruchika AI Avatar called them on 1 December; they said the timing was off and to try again in the new year.` |
 
 ## What the agent does with it
 
