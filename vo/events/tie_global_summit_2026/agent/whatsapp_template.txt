@@ -1,6 +1,6 @@
 VOICEOWL — TIE GLOBAL SUMMIT 2026 — WHATSAPP TEMPLATE FOR META APPROVAL (FINAL, 2026-12-11)
 
-Sent by the platform right after a booth call, to the number the visitor was on, only when the PCA returns sendWhatsapp = yes.
+Sent by the platform right after a booth call, to the number the visitor was on, only when the PCA returns whatsappMessage = yes.
 
 Settings
 - Category: Utility (Meta may re-categorise it as Marketing; it still works, at the marketing price)

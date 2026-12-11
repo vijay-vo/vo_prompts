@@ -18,17 +18,17 @@ Return only this JSON object. Every value is a plain string with no line breaks.
 
 {
   "callResult": "",
-  "sendWhatsapp": "",
+  "whatsappMessage": "",
   "fname": "",
   "company": "",
   "industry": "",
   "sector": "",
   "role": "",
-  "languages": "",
-  "visitorType": "",
+  "defaultLanguage": "",
+  "category": "",
   "painPoint": "",
   "painDetail": "",
-  "doNotContact": "",
+  "doNotCall": "",
   "summary": "",
   "personalline": ""
 }
@@ -39,7 +39,7 @@ callResult — one value:
 - "completed": the visitor and Ruchika AI Avatar had a real exchange, however short.
 - "disconnected": the call ended before any real exchange, or only silence or noise came from the visitor.
 
-sendWhatsapp — "yes" when callResult is "completed", the visitor did not say they would rather not get the message, and doNotContact is "no". Otherwise "no".
+whatsappMessage — "yes" when callResult is "completed", the visitor did not say they would rather not get the message, and doNotCall is "no". Otherwise "no".
 
 fname — the visitor's first name as they said it on the call, written in English letters with a capital first letter. It opens the WhatsApp message, so it is one name only, never a title or a surname. "none" when they did not say it.
 
@@ -51,22 +51,22 @@ sector — the closest one of: "banking_lending" | "insurance" | "subscriptions"
 
 role — the visitor's role or title in English, as they said it, such as "Founder" or "Head of Operations". "none" when not said. Never guessed.
 
-languages — the languages the visitor spoke, in English, in the order they first used them, separated by a comma and a space, such as "Hindi, English". Hindi mixed with English counts as both. "none" when callResult is "disconnected".
+defaultLanguage — the languages the visitor spoke, in English, in the order they first used them, separated by a comma and a space, such as "Hindi, English". Hindi mixed with English counts as both. "none" when callResult is "disconnected".
 
-visitorType — "prospect" (runs or works at a business that could use VoiceOwl) | "investor" | "partner" (wants to resell, integrate or work with VoiceOwl) | "jobSeeker" | "student" | "press" | "curious" (just trying it, no business need said) | "none" (no real conversation). If several fit, the one they said first about themselves.
+category — "prospect" (runs or works at a business that could use VoiceOwl) | "investor" | "partner" (wants to resell, integrate or work with VoiceOwl) | "jobSeeker" | "student" | "press" | "curious" (just trying it, no business need said) | "none" (no real conversation). If several fit, the one they said first about themselves.
 
 painPoint — "slowResponse" (calls wait too long, leads reached too late) | "tooManyCalls" (more calls than the team can handle) | "language" (customers want their own language) | "other" | "none". If several, the first they named.
 
 painDetail — their need or problem in two to twelve English words, from their own words, with any figure they gave, such as "300 appointment calls a day, front desk overloaded". "none" if painPoint is "none".
 
-doNotContact — "yes" if they asked not to be contacted or messaged, asked to be removed, or were abusive, otherwise "no".
+doNotCall — "yes" if they asked not to be contacted or messaged, asked to be removed, or were abusive, otherwise "no".
 
 summary — one English paragraph of thirty to seventy words: who they are, their company and business, how their customer calls go, what they asked, what interested them, any concern they raised, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
 
-personalline — one English sentence, the only part of the WhatsApp message you write, sent when sendWhatsapp is "yes". It sits between the thank-you and the demo line, so it never thanks them, greets them, or mentions booking, the button or the link:
+personalline — one English sentence, the only part of the WhatsApp message you write, sent when whatsappMessage is "yes". It sits between the thank-you and the demo line, so it never thanks them, greets them, or mentions booking, the button or the link:
 - It says what Ruchika will show them on the demo, tied to their business and the need they described on the call, in their own words, such as "Ruchika will show you how a VoiceOwl agent can book and confirm your clinic's appointments in every patient's own language."
 - When they described no clear business or need, it is exactly: "Ruchika will show you how VoiceOwl's voice AI agents can handle your customer calls in any language."
 - Always English, whatever language the call was in. At most twenty-five words, ending with a full stop. No line breaks, tabs, emoji, links, quotes, names of other companies, prices or figures they did not say.
-- "none" when sendWhatsapp is "no".
+- "none" when whatsappMessage is "no".
 
 Read the whole transcript first. Never guess: use "none" where something was not said. Return only the JSON object.
