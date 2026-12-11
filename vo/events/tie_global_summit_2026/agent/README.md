@@ -24,7 +24,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 ## Platform setup
 
-- Agent tools: **callhangup only**.
+- Agent tools: **none**. The agent cannot end the call: she says her closing words as her last turn, and the visitor hangs up.
 - Agent variables: **none**. The agent asks the visitor's name at the start, and the PCA returns it as `fname`.
 - Greeting (English; the agent follows the visitor's language from the first reply): "Hi, I'm Ruchika AI Avatar. Welcome to the VoiceOwl booth! What should I call you?" (decided 2026-12-11; no recorded-line notice in the greeting, it is on the standee instead)
 - PCA input: the transcript only.
