@@ -153,7 +153,7 @@ The first build is one conversation agent, Ruchika AI Avatar, in [agent/](agent/
 - **No lead score** in the PCA (replaces the Hot/Warm/Cold idea in #3).
 - **The agent never asks for a follow-up call.** How #15 gets its opt-in is open (see section 12).
 - #1 (the live role-play demo) is **not in v1**: we add it later after discussion.
-- One WhatsApp template with the calendar link, submitted to Meta: options in [agent/whatsapp_template.txt](agent/whatsapp_template.txt).
+- One WhatsApp template (Utility) with the name, the PCA's personal line and a "Book a demo" button with the calendar link: [agent/whatsapp_template.txt](agent/whatsapp_template.txt).
 - Web agent: not in v1.
 
 ---
@@ -314,7 +314,7 @@ Proposed targets (founders to confirm):
 8. Who owns each piece: prompt, platform setup, lead sheet, screen, print material.
 9. Targets in section 11.
 10. #15 follow-up call: the agent does not ask for it on the call. Do we skip #15, or get the opt-in another way (for example a checkbox on the booth tablet)?
-11. WhatsApp template: which option (A, B or C) to submit to Meta.
+11. ~~WhatsApp template~~: decided 2026-12-11, see agent/whatsapp_template.txt.
 
 ---
 

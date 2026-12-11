@@ -21,7 +21,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 | `default/default.txt` | Voice agent prompt with `{{placeholders}}`. This is the file that ships. |
 | `default/default_test.txt` | The same prompt filled with test values (outbound, Vijay). Edit default.txt, then refill this copy. |
 | `pca/pca.txt` | Post-call analysis: lead details, sendWhatsapp, personalline. |
-| `whatsapp_template.txt` | WhatsApp template options to submit to Meta (A recommended, C as fallback). |
+| `whatsapp_template.txt` | The final WhatsApp template for Meta (Utility, named variables fname and personalline, "Book a demo" button). |
 
 ## Platform setup
 
