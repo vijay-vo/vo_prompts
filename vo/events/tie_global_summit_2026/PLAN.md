@@ -15,7 +15,7 @@ Status: started 2026-12-11. v1 of the booth agent is built: see [agent/README.md
 | Platform setup: inbound number, agent, PCA, WhatsApp send, lead sheet | Pending (team) |
 | Test calls (Hindi, Hinglish, English, noise) | Pending |
 | Standee and QR print, with the recording notice | Pending (team) |
-| #8 live screen and #6 languages board | Pending; PCA now returns sector and defaultLanguage for it |
+| #8 live screen and #6 languages board | Pending; PCA now returns industry and defaultLanguage for it; the summary names the sector |
 | #10 industry demos | Inside the prompt as WHAT AGENTS DO BY INDUSTRY, plus a one-line "show me" taste |
 | #1 full role-play demo | Not in v1 |
 | #11 Indore guide, #12 summit concierge | Not built: the agent sends these questions to the TiE help desk |

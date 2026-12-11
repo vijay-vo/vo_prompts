@@ -29,11 +29,11 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - Greeting (English; the agent follows the visitor's language from the first reply): "Hi, I'm Ruchika AI Avatar. Welcome to the VoiceOwl booth! What should I call you?" (decided 2026-12-11; no recorded-line notice in the greeting, it is on the standee instead)
 - PCA input: the transcript only.
 - After the PCA: when `whatsappMessage` is `yes`, send the approved template to the call's phone number with `fname` (or "there" when it is `none`) and `personalline`.
-- Save every PCA result, with the phone number and call time, to the shared lead sheet. The live screen (plan idea #8) can count `sector` and calls.
+- Save every PCA result, with the phone number and call time, to the shared lead sheet. The live screen (plan idea #8) can use `industry` and `defaultLanguage`; the summary also names the visitor's sector.
 
 ## PCA output
 
-`callResult`, `whatsappMessage`, `fname`, `company`, `industry`, `sector`, `role`, `defaultLanguage` (for the languages board, idea #6), `category`, `painPoint`, `painDetail`, `doNotCall`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
+`callResult`, `whatsappMessage`, `fname`, `company`, `industry`, `role`, `defaultLanguage` (for the languages board, idea #6), `category`, `painPoint`, `painDetail`, `doNotCall`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
 
 ## Test before the summit
 

@@ -22,7 +22,6 @@ Return only this JSON object. Every value is a plain string with no line breaks.
   "fname": "",
   "company": "",
   "industry": "",
-  "sector": "",
   "role": "",
   "defaultLanguage": "",
   "category": "",
@@ -47,8 +46,6 @@ company — the visitor's company or firm, short name only, without endings such
 
 industry — what their business does, in two to six English words from their own words, such as "dental clinic", "real estate developer" or "D2C skincare brand". "none" when not said.
 
-sector — the closest one of: "banking_lending" | "insurance" | "subscriptions" | "retail" | "ecommerce" | "real_estate" | "education" | "healthcare" | "automotive" | "travel_hospitality" | "logistics" | "energy" | "other" | "none". "none" when industry is "none".
-
 role — the visitor's role or title in English, as they said it, such as "Founder" or "Head of Operations". "none" when not said. Never guessed.
 
 defaultLanguage — the languages the visitor spoke, in English, in the order they first used them, separated by a comma and a space, such as "Hindi, English". Hindi mixed with English counts as both. "none" when callResult is "disconnected".
@@ -61,7 +58,7 @@ painDetail — their need or problem in two to twelve English words, from their 
 
 doNotCall — "yes" if they asked not to be contacted or messaged, asked to be removed, or were abusive, otherwise "no".
 
-summary — one English paragraph of thirty to seventy words: who they are, their company and business, how their customer calls go, what they asked, what interested them, any concern they raised, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
+summary — one English paragraph of thirty to seventy words: who they are, their company and business, the sector their business is in (such as healthcare, real estate, e-commerce, banking or education), how their customer calls go, what they asked, what interested them, any concern they raised, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
 
 personalline — one English sentence, the only part of the WhatsApp message you write, sent when whatsappMessage is "yes". It sits between the thank-you and the demo line, so it never thanks them, greets them, or mentions booking, the button or the link:
 - It says what Ruchika will show them on the demo, tied to their business and the need they described on the call, in their own words, such as "Ruchika will show you how a VoiceOwl agent can book and confirm your clinic's appointments in every patient's own language."
