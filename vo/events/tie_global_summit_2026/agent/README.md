@@ -18,21 +18,18 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 | File | What it is |
 |---|---|
-| `default/default.txt` | Voice agent prompt with `{{placeholders}}`. This is the file that ships. |
-| `default/default_test.txt` | The same prompt filled with test values (outbound, Vijay). Edit default.txt, then refill this copy. |
+| `default/default.txt` | Voice agent prompt, no variables. This is the file that ships, on both the inbound and the outbound agent. |
 | `pca/pca.txt` | Post-call analysis: lead details, sendWhatsapp, personalline. |
 | `whatsapp_template.txt` | The final WhatsApp template for Meta (Utility, named variables fname and personalline, "Book a demo" button). |
 
 ## Platform setup
 
 - Agent tools: **callhangup only**.
-- Agent variables:
-  - `callType`: `inbound` on the inbound agent, `outbound` on the outbound agent.
-  - `fname`: empty on inbound; the name typed on the booth tablet on outbound.
-- Suggested greetings (English; the agent follows the visitor's language from the first reply):
+- Agent variables: **none**. The same prompt runs on the inbound and the outbound agent. The agent asks the visitor's name at the start, and the PCA returns it as `fname`.
+- Suggested greetings, both ending by asking the name (English; the agent follows the visitor's language from the first reply):
   - Inbound: "Hi, this is Ruchika AI Avatar from VoiceOwl, on a recorded line. Welcome to VoiceOwl at the TiE Global Summit! What should I call you?"
-  - Outbound: "Hi {{fname}}, this is Ruchika AI Avatar from VoiceOwl, on a recorded line, calling as you asked at our booth at the TiE Global Summit. What does your business do?"
-- PCA inputs: transcript, `callType`, `fname`.
+  - Outbound: "Hi, this is Ruchika AI Avatar from VoiceOwl, on a recorded line, calling as you asked at our booth at the TiE Global Summit. What should I call you?"
+- PCA input: the transcript only.
 - After the PCA: when `sendWhatsapp` is `yes`, send the approved template to the call's phone number with `fname` (or "there" when it is `none`) and `personalline`.
 - Save every PCA result, with the phone number and call time, to the shared lead sheet. The live screen (plan idea #8) can count `sector` and calls.
 
