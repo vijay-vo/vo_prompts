@@ -1,0 +1,29 @@
+{
+    "status": true,
+    "data": [
+        {
+            "_id": "6971f017fd88ffff77acaf03",
+            "dataType": {
+                "apiValue": "String",
+                "label": "String",
+                "productType": "String"
+            },
+            "system": true,
+            "label": "Transcript",
+            "apiValue": "callSid",
+            "isRequired": false,
+            "unique": false,
+            "visibleOn": 3,
+            "anonymisation": false,
+            "showOnUI": false,
+            "index": 49,
+            "journeyId": "6969c945031eb0b04922b70e",
+            "__v": 0,
+            "createdAt": "2026-01-22T09:38:31.326Z",
+            "updatedAt": "2026-12-11T08:45:01.508Z",
+            "scope": "contact",
+            "createdBy": null,
+            "updatedBy": null
+        }
+    ]
+}
