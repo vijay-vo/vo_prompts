@@ -26,7 +26,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 - Agent tools: **callhangup only**.
 - Agent variables: **none**. The agent asks the visitor's name at the start, and the PCA returns it as `fname`.
-- Greeting (English; the agent follows the visitor's language from the first reply): "Hi, this is Ruchika AI Avatar from VoiceOwl, on a recorded line. Welcome to VoiceOwl at the TiE Global Summit! What should I call you?"
+- Greeting (English; the agent follows the visitor's language from the first reply): "Hi, I'm Ruchika AI Avatar. Welcome to the VoiceOwl booth! What should I call you?" (decided 2026-12-11; no recorded-line notice in the greeting, it is on the standee instead)
 - PCA input: the transcript only.
 - After the PCA: when `sendWhatsapp` is `yes`, send the approved template to the call's phone number with `fname` (or "there" when it is `none`) and `personalline`.
 - Save every PCA result, with the phone number and call time, to the shared lead sheet. The live screen (plan idea #8) can count `sector` and calls.

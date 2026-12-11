@@ -69,7 +69,7 @@ One main agent handles #1, #3, #4, #6, #10, #11 and #12. Visitors reach it throu
 
 A suggested call flow (to refine when we write the prompt):
 
-1. **Greeting and consent.** One short line: the call is with an AI, it is recorded, and details are used only to follow up.
+1. **Greeting.** "Hi, I'm Ruchika AI Avatar. Welcome to the VoiceOwl booth! What should I call you?" (decided 2026-12-11). The recording notice is on the standee, not in the greeting.
 2. **Name, company and role.** Asked naturally, not as a form.
 3. **The hook: "What does your business do?"** Visitors may instead ask for a sector (#10), Indore tips (#11) or summit info (#12). The agent follows them.
 4. **The demo (#1 or #10).** The agent becomes that business's agent. For example: "From now on I'm your clinic's receptionist. Go ahead, book an appointment." The visitor plays the customer for a short exchange.
@@ -134,7 +134,7 @@ Throughout the call, the visitor can switch languages at any time (#6). The agen
 **#14 Lucky draw**
 - One entry per phone number, for anyone who completes a conversation.
 - Proposed draw: evening of 15 Dec at the booth, announced on LinkedIn. To decide: the prize and the exact time.
-- Entry needs consent, which the opening consent line already covers.
+- Entry needs consent, which the recording notice on the standee covers.
 
 **#15 Next-week follow-up call**
 - **Only** for visitors who said yes to a follow-up during the call.
@@ -267,7 +267,7 @@ Rotate roles so everyone can attend key sessions, for example the AI sessions on
 
 ## 9. Data and consent
 
-- The opening line tells the visitor it is an AI, that the call is recorded, and that details are used only to follow up (India's DPDP Act, 2023).
+- The greeting says it is an AI (Ruchika AI Avatar). The recording notice is printed on the standee under the QR code, for example "Calls are recorded to send you the details on WhatsApp." (India's DPDP Act, 2023). The agent confirms the call is recorded when asked.
 - The #2 form has a consent checkbox.
 - #15 calls go only to visitors who said yes to a follow-up.
 - The live screen never shows names or numbers.
