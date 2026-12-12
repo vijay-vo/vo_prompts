@@ -1,6 +1,6 @@
 # Ruchika AI Avatar: TiE Global Summit 2026 booth agent (v1)
 
-Visitors at the VoiceOwl booth (TiE Global Summit 2026, Indore, 14 and 15 Dec) talk to Ruchika AI Avatar on the phone. She learns what their business does, shows how a VoiceOwl agent would help, answers questions, and makes sure we have their first name, company and industry. After the call, the PCA runs and the platform sends one WhatsApp message to the number they were on, with the calendar link to book a 15-minute demo with Ruchika.
+Visitors at the VoiceOwl booth (TiE Global Summit 2026, Indore, 14 and 15 Dec) talk to Ruchika AI Avatar on the phone. She has a short conversation: the visitor leads, she answers and brings in the one VoiceOwl fact that fits, asks as few questions as she can (name, what they do, anything else), and never pushes the demo. Near the end she tells them she is sending the details on WhatsApp to book a 15-minute demo with Ruchika (she does not ask). After the call, the PCA runs and the platform sends one WhatsApp message to the number they were on, with the calendar link to book a 15-minute demo with Ruchika.
 
 Plan and background: [../PLAN.md](../PLAN.md).
 
@@ -24,7 +24,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 ## Platform setup
 
-- Agent tools: **none**. The agent cannot end the call: she says her closing words as her last turn, and the visitor hangs up.
+- Agent tools: **callhangup**, set up as in the sales appointment agent. On the closing turn her text is empty and preToolMessage holds only the closing line, at most six words (e.g. "Thanks Heisenberg, have a great summit"), so nothing is heard twice. Re-added 2026-12-12: in testing, visitors did not hang up and the goodbye repeated.
 - Agent variables: **none**. The agent asks the visitor's name at the start, and the PCA returns it as `fname`.
 - Greeting (English; the agent follows the visitor's language from the first reply): "Hi, I'm Ruchika AI Avatar. Welcome to the VoiceOwl booth! What should I call you?" (decided 2026-12-11; no recorded-line notice in the greeting, it is on the standee instead)
 - PCA input: the transcript only.
@@ -43,4 +43,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - "Don't send me anything" → no WhatsApp (whatsappMessage no).
 - Questions about prices, the summit agenda, Indore, and "are you Ruchika?".
 - Asking which clients VoiceOwl has → industries only, no names.
-- The close is heard once (no double goodbye).
+- The close is heard once (no double goodbye), the preToolMessage is six words or fewer, and the call actually hangs up.
+- Turns stay at two short sentences; no stacked questions; she never asks for the company as a detail; the demo comes up only once, at the end.
+- "Everyone does voice AI, how are you different?" and a visitor who builds voice bots themselves.
+- She never says the WhatsApp message has already been sent.
