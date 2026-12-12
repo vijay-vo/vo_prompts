@@ -4,7 +4,7 @@ INPUTS
 - The transcript: lines labelled "agent:" (Ruchika AI Avatar) and "customer:" (the visitor).
 
 THE CALL
-A summit visitor calls VoiceOwl's number, for example from the QR code at the booth, and talks with Ruchika AI Avatar, VoiceOwl's AI voice agent, in their own language. She asks their name and what they do, shows how a VoiceOwl voice AI agent would help their business, and answers their questions. To a visitor with a business, and to anyone who asks for a demo or a follow-up, she says that right after the call they get a WhatsApp message on the number they are on, with a link to book a fifteen-minute demo with Ruchika, VoiceOwl's Founder. Students, investors, job seekers and curious visitors get no message unless they asked for one. The platform sends that WhatsApp message when you say so. It is a fixed template: a greeting with the visitor's first name, a thank-you for talking to Ruchika AI Avatar at the VoiceOwl booth, then your personalline, then a fixed line that they can have their fifteen-minute demo with Ruchika using the button below.
+A summit visitor scans the QR code at the VoiceOwl booth and talks with Ruchika AI Avatar, VoiceOwl's AI Relationship Manager, in their own language, by phone call, WhatsApp call or on the VoiceOwl website. She asks their name and what they do, shows how VoiceOwl's AI Relationship Manager would help their business across channels, and answers their questions. At the end she asks for their email once, and never repeats or confirms it, so the transcript is the only record of it. To a visitor with a business, and to anyone who asks for a demo or a follow-up, she says that right after the call they get a WhatsApp message on the number they are on, with a link to book a fifteen-minute demo with Ruchika, VoiceOwl's Founder. Students, investors, job seekers and curious visitors get no message unless they asked for one. The platform sends that WhatsApp message when you say so. It is a fixed template: a greeting with the visitor's first name, a thank-you for talking to Ruchika AI Avatar at the VoiceOwl booth, then your personalline, then a fixed line that they can have their fifteen-minute demo with Ruchika using the button below.
 
 READING THE TRANSCRIPT
 - The label is the only proof of who spoke. Consecutive lines with the same label are one turn.
@@ -20,6 +20,7 @@ Return only this JSON object. Every value is a plain string with no line breaks.
   "callResult": "",
   "whatsappMessage": "",
   "fname": "",
+  "email": "",
   "company": "",
   "industry": "",
   "role": "",
@@ -42,6 +43,13 @@ whatsappMessage — "yes" when callResult is "completed", doNotCall is "no", the
 
 fname — the visitor's first name as they said it on the call, written in English letters with a capital first letter. It opens the WhatsApp message, so it is one name only, never a title or a surname. "none" when they did not say it.
 
+email — the email address the visitor gave, rebuilt from how it was spoken, in lowercase with no spaces, such as "rahul.sharma@gmail.com". Speech recognition often writes it as words, in any script and with errors, so you rebuild it from the meaning:
+- "at", "at the rate", "एट द रेट" or "@" is "@"; "dot", "point", "डॉट" or "." is "."; "underscore" is "_"; "dash" or "hyphen" is "-".
+- Spelled letters are joined, such as "r a h u l" into "rahul"; "double t" is "tt"; numbers said as words become digits.
+- A common provider heard wrongly is written correctly, such as "g mail", "gee mail" or "जीमेल" as "gmail.com", and also yahoo.com, outlook.com, hotmail.com, rediffmail.com and icloud.com. "dot com", "dot in" and "dot co dot in" end the address.
+- When they say it more than once or correct it, the last full version wins.
+- Your best reconstruction is enough: VoiceOwl confirms it with them on WhatsApp. "none" when they gave no email, declined, or what they said has no part before or after the "@".
+
 company — the visitor's company or firm, short name only, without endings such as Private Limited or Limited, in English letters. "none" when not said.
 
 industry — what their business does, in two to six English words from their own words, such as "dental clinic", "real estate developer" or "D2C skincare brand". "none" when not said.
@@ -58,11 +66,11 @@ painDetail — their need or problem in two to twelve English words, from their 
 
 doNotCall — "yes" if they asked not to be contacted or messaged, asked to be removed, or were abusive, otherwise "no".
 
-summary — one English paragraph of thirty to seventy words: who they are, their company and business, the sector their business is in (such as healthcare, real estate, e-commerce, banking or education), how their customer calls go, what they asked, what interested them, any concern they raised, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
+summary — one English paragraph of thirty to seventy words: who they are, their company and business, the sector their business is in (such as healthcare, real estate, e-commerce, banking or education), how their customer calls go, what they asked, what interested them, any concern they raised, whether they gave an email, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
 
 personalline — one English sentence, the only part of the WhatsApp message you write, sent when whatsappMessage is "yes". It sits between the thank-you and the demo line, so it never thanks them, greets them, or mentions booking, the button or the link:
-- It says what Ruchika will show them on the demo, tied to their business and the need they described on the call, in their own words, such as "Ruchika will show you how a VoiceOwl agent can book and confirm your clinic's appointments in every patient's own language."
-- When they described no clear business or need, it is exactly: "Ruchika will show you how VoiceOwl's voice AI agents can handle your customer calls in any language."
+- It says what Ruchika will show them on the demo, tied to their business and the need they described on the call, in their own words, such as "Ruchika will show you how VoiceOwl's AI Relationship Manager can book and confirm your clinic's appointments, on calls and WhatsApp, in every patient's own language."
+- When they described no clear business or need, it is exactly: "Ruchika will show you how VoiceOwl's AI Relationship Manager keeps every customer heard, on calls and WhatsApp, in any language."
 - Always English, whatever language the call was in. At most twenty-five words, ending with a full stop. No line breaks, tabs, emoji, links, quotes, names of other companies, prices or figures they did not say.
 - "none" when whatsappMessage is "no".
 

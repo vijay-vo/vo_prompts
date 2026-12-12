@@ -1,13 +1,21 @@
 # Ruchika AI Avatar: TiE Global Summit 2026 booth agent (v1)
 
-Visitors at the VoiceOwl booth (TiE Global Summit 2026, Indore, 14 and 15 Dec) talk to Ruchika AI Avatar on the phone. She has a short conversation: the visitor leads, she answers and brings in the one VoiceOwl fact that fits, asks as few questions as she can (name, what they do, what brings a non-business visitor to the booth, anything else), and never pushes the demo. Near the end, only visitors with a business (or anyone who asks for a demo or follow-up) hear that the details are coming on WhatsApp; she does not ask. After the call, the PCA runs and, when whatsappMessage is yes, the platform sends one WhatsApp message to the number they were on, with the calendar link to book a 15-minute demo with Ruchika.
+Visitors at the VoiceOwl booth (TiE Global Summit 2026, Indore, 14 and 15 Dec) scan the QR code and talk to Ruchika AI Avatar, presented as VoiceOwl's **AI Relationship Manager**, by phone call, WhatsApp call or on the website. She has a short conversation: the visitor leads, she answers and brings in the one VoiceOwl fact that fits, asks as few questions as she can (name, what they do, what brings a non-business visitor to the booth, anything else, and at the very end their email), and never pushes the demo. Near the end, only visitors with a business (or anyone who asks for a demo or follow-up) hear that the details are coming on WhatsApp; she does not ask. After the call, the PCA runs and, when whatsappMessage is yes, the platform sends one WhatsApp message to the number they were on, with the calendar link to book a 15-minute demo with Ruchika.
 
 Plan and background: [../PLAN.md](../PLAN.md).
+
+## Decided 2026-12-12: AI Relationship Manager, omnichannel, email
+
+- **Entry:** the booth QR opens a VoiceOwl page with three options: phone call, WhatsApp call, website. All three are inbound, and VoiceOwl always has the visitor's number, so the WhatsApp message can go out in every case. No form: she still asks the name.
+- **Positioning:** she is VoiceOwl's AI Relationship Manager and talks mostly about the product. The booth walls (`../back_wall.jpg`, `../left_wall.jpg`) are reference only: their lines are meanings in the knowledge base, never recited. The wall's card-refund example is not in the prompt; the industry examples stay as they are.
+- **Omnichannel:** for this agent, the call plus the WhatsApp message after it. The knowledge base says VoiceOwl works on calls, WhatsApp, SMS and email, with one memory per customer per business, across every channel and department.
+- **Compliance:** DPDPA, SOC 2, GDPR, ISO 27001:2022 (all real, certified and audited) are facts in the knowledge base, each with a one-line meaning.
+- **Email:** after "anything else?" gets a no, she asks for their email once. She never repeats, spells back or confirms it, and closes on the next turn. The PCA rebuilds it from the transcript (`email`), and a later WhatsApp message asks the visitor to confirm or correct it (not built yet).
 
 ## Decided for v1 (2026-12-11)
 
 - Persona: **Ruchika AI Avatar**, in Ruchika's voice. This applies to this agent only; the sales agent stays Ruchika AI.
-- **Inbound only**: the visitor calls our number (QR code at the booth). The prompt and PCA are written for inbound calls only.
+- **Inbound only**: the visitor reaches us from the QR code at the booth. The prompt and PCA are written for inbound conversations only.
 - The agent **never asks for a phone number**. The WhatsApp message goes to the caller's number.
 - **No live role-play demo** (idea #1) in v1: added later after discussion.
 - The agent **never offers or asks about a follow-up call**. The WhatsApp link and the booth are the only next steps.
@@ -33,7 +41,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 ## PCA output
 
-`callResult`, `whatsappMessage`, `fname`, `company`, `industry`, `role`, `defaultLanguage` (for the languages board, idea #6), `category`, `painPoint`, `painDetail`, `doNotCall`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
+`callResult`, `whatsappMessage`, `fname`, `email`, `company`, `industry`, `role`, `defaultLanguage` (for the languages board, idea #6), `category`, `painPoint`, `painDetail`, `doNotCall`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
 
 ## Test before the summit
 
@@ -48,3 +56,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - Turns stay at two short sentences; no stacked questions; second question is "what do you do" for everyone (industry follow-up only when unclear; "what brings you to the VoiceOwl booth" only as the fallback for a non-business visitor who gives nothing to follow), never the company name on its own; the demo comes up only once, at the end.
 - "Everyone does voice AI, how are you different?" and a visitor who builds voice bots themselves.
 - She never says the WhatsApp message has already been sent.
+- The email question comes once, only after "anything else?" gets a no; she does not repeat or confirm the email and hangs up on the next turn. The PCA `email` is right for Gmail, Hinglish "at the rate", spelled letters and a corrected address.
+- "Is it secure?", "What is SOC 2?" and "What is DPDPA?" get one short fact each.
+- "What does omnichannel mean for my business?" gets one memory across channels and departments, never a client name.
+- The same call on all three entry options: phone, WhatsApp call, website.

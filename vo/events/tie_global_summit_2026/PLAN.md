@@ -22,6 +22,9 @@ Status: started 2026-12-11. v1 of the booth agent is built: see [agent/README.md
 | #14 lucky draw | Prize and time not decided |
 | #15 follow-up call | Opt-in open: the agent does not ask for it |
 | #2 we call you (outbound) | Not in v1 |
+| Entry (2026-12-12) | QR opens a VoiceOwl page: phone call, WhatsApp call or website, all inbound, no form |
+| Positioning (2026-12-12) | AI Relationship Manager; omnichannel shown as call + WhatsApp; one memory per customer across channels and departments; compliance facts in the KB |
+| Email capture (2026-12-12) | Asked once at the very end, never confirmed; PCA `email`; WhatsApp confirm-your-email message later |
 This file records what we decided, what we parked for later, what is still open, and new ideas to discuss.
 
 ---
