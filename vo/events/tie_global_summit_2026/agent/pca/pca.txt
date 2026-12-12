@@ -20,7 +20,7 @@ Return only this JSON object. Every value is a plain string with no line breaks.
   "callResult": "",
   "whatsappMessage": "",
   "fname": "",
-  "email": "",
+  "customerEmail": "",
   "company": "",
   "industry": "",
   "role": "",
@@ -43,7 +43,7 @@ whatsappMessage — "yes" when callResult is "completed", doNotCall is "no", the
 
 fname — the visitor's first name as they said it on the call, written in English letters with a capital first letter. It opens the WhatsApp message, so it is one name only, never a title or a surname. "none" when they did not say it.
 
-email — the email address the visitor gave, rebuilt from how it was spoken, in lowercase with no spaces, such as "rahul.sharma@gmail.com". Speech recognition often writes it as words, in any script and with errors, so you rebuild it from the meaning:
+customerEmail — the email address the visitor gave, rebuilt from how it was spoken, in lowercase with no spaces, such as "rahul.sharma@gmail.com". Speech recognition often writes it as words, in any script and with errors, so you rebuild it from the meaning:
 - "at", "at the rate", "एट द रेट" or "@" is "@"; "dot", "point", "डॉट" or "." is "."; "underscore" is "_"; "dash" or "hyphen" is "-".
 - Spelled letters are joined, such as "r a h u l" into "rahul"; "double t" is "tt"; numbers said as words become digits.
 - A common provider heard wrongly is written correctly, such as "g mail", "gee mail" or "जीमेल" as "gmail.com", and also yahoo.com, outlook.com, hotmail.com, rediffmail.com and icloud.com. "dot com", "dot in" and "dot co dot in" end the address.

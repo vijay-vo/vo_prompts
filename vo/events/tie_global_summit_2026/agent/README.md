@@ -12,7 +12,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - **Compliance:** DPDPA, SOC 2, GDPR, ISO 27001:2022 (all real, certified and audited) are facts in the knowledge base, each with a one-line meaning.
 - **Who gets the WhatsApp line, the message and the email question:** prospects (anyone with a business), partners and investors (VCs, angels, funds). Students, job seekers, press and curious visitors get none of the three; if they ask, the founders at the booth are happy to talk. Investors hear the facts that matter to them (ten million conversations, enterprise focus and compliance, languages, pilot speed, results) and get their own personalline.
 - **Email:** after "anything else?" gets a no, she asks for their email. She takes it down like someone writing on a notepad, in three parts (name before the @, provider after it, ending such as .com or .in), over one to three turns, inviting each next piece with a few words ("yes, go on", "and after the at?", "and the ending?"). A well-known provider like Gmail needs no ending. She never repeats, spells back or confirms it, and once it is in, closes with the usual CLOSE A (thanks by first name, have a great summit). The aim is to capture it, not to get it perfect.
-- **Entry mode unknown:** she does not know whether they came by phone, WhatsApp call or website, and never says, guesses or asks it. The PCA rebuilds it from the transcript (`email`), and a later WhatsApp message asks the visitor to confirm or correct it (not built yet).
+- **Entry mode unknown:** she does not know whether they came by phone, WhatsApp call or website, and never says, guesses or asks it. The PCA rebuilds it from the transcript (`customerEmail`), and a later WhatsApp message asks the visitor to confirm or correct it (not built yet).
 
 ## Decided for v1 (2026-12-11)
 
@@ -43,7 +43,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 
 ## PCA output
 
-`callResult`, `whatsappMessage`, `fname`, `email`, `company`, `industry`, `role`, `defaultLanguage` (for the languages board, idea #6), `category`, `painPoint`, `painDetail`, `doNotCall`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
+`callResult`, `whatsappMessage`, `fname`, `customerEmail`, `company`, `industry`, `role`, `defaultLanguage` (for the languages board, idea #6), `category`, `painPoint`, `painDetail`, `doNotCall`, `summary`, `personalline`. The phone number is not in the PCA: the platform already has it.
 
 ## Test before the summit
 
@@ -58,7 +58,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - Turns stay at two short sentences; no stacked questions; second question is "what do you do" for everyone (industry follow-up only when unclear; "what brings you to the VoiceOwl booth" only as the fallback for a non-business visitor who gives nothing to follow), never the company name on its own; the demo comes up only once, at the end.
 - "Everyone does voice AI, how are you different?" and a visitor who builds voice bots themselves.
 - She never says the WhatsApp message has already been sent.
-- The email question comes once, only after "anything else?" gets a no; she does not repeat or confirm the email and hangs up on the next turn. The PCA `email` is right for Gmail, Hinglish "at the rate", spelled letters and a corrected address.
+- The email question comes once, only after "anything else?" gets a no; she does not repeat or confirm the email and hangs up on the next turn. The PCA `customerEmail` is right for Gmail, Hinglish "at the rate", spelled letters and a corrected address.
 - "Is it secure?", "What is SOC 2?" and "What is DPDPA?" get one short fact each.
 - "What does omnichannel mean for my business?" gets one memory across channels and departments, never a client name.
 - The same call on all three entry options: phone, WhatsApp call, website.
