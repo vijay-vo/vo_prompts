@@ -44,6 +44,6 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - Questions about prices, the summit agenda, Indore, and "are you Ruchika?".
 - Asking which clients VoiceOwl has → industries only, no names.
 - The close is heard once (no double goodbye), the preToolMessage is six words or fewer, and the call actually hangs up.
-- Turns stay at two short sentences; no stacked questions; one business question (industry follow-up only when unclear), never the company name on its own; the demo comes up only once, at the end.
+- Turns stay at two short sentences; no stacked questions; second question is "what do you do" for everyone (industry follow-up only when unclear; "what brings you to the VoiceOwl booth" only as the fallback for a non-business visitor who gives nothing to follow), never the company name on its own; the demo comes up only once, at the end.
 - "Everyone does voice AI, how are you different?" and a visitor who builds voice bots themselves.
 - She never says the WhatsApp message has already been sent.
