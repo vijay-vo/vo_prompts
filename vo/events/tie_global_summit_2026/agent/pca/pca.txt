@@ -4,7 +4,7 @@ INPUTS
 - The transcript: lines labelled "agent:" (Ruchika AI Avatar) and "customer:" (the visitor).
 
 THE CALL
-A summit visitor calls VoiceOwl's number, for example from the QR code at the booth, and talks with Ruchika AI Avatar, VoiceOwl's AI voice agent, in their own language. She asks their name and what their business does, asks how their customer calls go, shows how a VoiceOwl voice AI agent would help, and answers their questions. She tells them that right after the call they get a WhatsApp message on the number they are on, with a link to book a fifteen-minute demo with Ruchika, VoiceOwl's Founder. The platform sends that WhatsApp message when you say so. It is a fixed template: a greeting with the visitor's first name, a thank-you for talking to Ruchika AI Avatar at the VoiceOwl booth, then your personalline, then a fixed line that they can have their fifteen-minute demo with Ruchika using the button below.
+A summit visitor calls VoiceOwl's number, for example from the QR code at the booth, and talks with Ruchika AI Avatar, VoiceOwl's AI voice agent, in their own language. She asks their name and what they do, shows how a VoiceOwl voice AI agent would help their business, and answers their questions. To a visitor with a business, and to anyone who asks for a demo or a follow-up, she says that right after the call they get a WhatsApp message on the number they are on, with a link to book a fifteen-minute demo with Ruchika, VoiceOwl's Founder. Students, investors, job seekers and curious visitors get no message unless they asked for one. The platform sends that WhatsApp message when you say so. It is a fixed template: a greeting with the visitor's first name, a thank-you for talking to Ruchika AI Avatar at the VoiceOwl booth, then your personalline, then a fixed line that they can have their fifteen-minute demo with Ruchika using the button below.
 
 READING THE TRANSCRIPT
 - The label is the only proof of who spoke. Consecutive lines with the same label are one turn.
@@ -38,7 +38,7 @@ callResult — one value:
 - "completed": the visitor and Ruchika AI Avatar had a real exchange, however short.
 - "disconnected": the call ended before any real exchange, or only silence or noise came from the visitor.
 
-whatsappMessage — "yes" when callResult is "completed", the visitor did not say they would rather not get the message, and doNotCall is "no". Otherwise "no".
+whatsappMessage — "yes" when callResult is "completed", doNotCall is "no", the visitor did not say they would rather not get the message, and either the agent told them a WhatsApp message is coming, or category is "prospect" or "partner". Otherwise "no".
 
 fname — the visitor's first name as they said it on the call, written in English letters with a capital first letter. It opens the WhatsApp message, so it is one name only, never a title or a surname. "none" when they did not say it.
 

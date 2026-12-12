@@ -1,6 +1,6 @@
 # Ruchika AI Avatar: TiE Global Summit 2026 booth agent (v1)
 
-Visitors at the VoiceOwl booth (TiE Global Summit 2026, Indore, 14 and 15 Dec) talk to Ruchika AI Avatar on the phone. She has a short conversation: the visitor leads, she answers and brings in the one VoiceOwl fact that fits, asks as few questions as she can (name, what they do, anything else), and never pushes the demo. Near the end she tells them she is sending the details on WhatsApp to book a 15-minute demo with Ruchika (she does not ask). After the call, the PCA runs and the platform sends one WhatsApp message to the number they were on, with the calendar link to book a 15-minute demo with Ruchika.
+Visitors at the VoiceOwl booth (TiE Global Summit 2026, Indore, 14 and 15 Dec) talk to Ruchika AI Avatar on the phone. She has a short conversation: the visitor leads, she answers and brings in the one VoiceOwl fact that fits, asks as few questions as she can (name, what they do, what brings a non-business visitor to the booth, anything else), and never pushes the demo. Near the end, only visitors with a business (or anyone who asks for a demo or follow-up) hear that the details are coming on WhatsApp; she does not ask. After the call, the PCA runs and, when whatsappMessage is yes, the platform sends one WhatsApp message to the number they were on, with the calendar link to book a 15-minute demo with Ruchika.
 
 Plan and background: [../PLAN.md](../PLAN.md).
 
@@ -41,6 +41,7 @@ Plan and background: [../PLAN.md](../PLAN.md).
 - A visitor who gives name, company and industry in one breath (the agent must not ask again).
 - A student, an investor, a "just curious" visitor.
 - "Don't send me anything" → no WhatsApp (whatsappMessage no).
+- A student, investor or curious visitor hears no WhatsApp line and gets no message, unless they ask for a demo or to stay in touch.
 - Questions about prices, the summit agenda, Indore, and "are you Ruchika?".
 - Asking which clients VoiceOwl has → industries only, no names.
 - The close is heard once (no double goodbye), the preToolMessage is six words or fewer, and the call actually hangs up.
