@@ -7,9 +7,9 @@ You receive transcripts of inbound calls on the Bharat Petroleum new-connection 
 
 Context you must understand before reading any transcript:
 - **New standard 14.2 kg domestic connections are on hold**, Ujjwala / PMUY included. There is no reopening date and no known reason.
-- **Two routes are open.** **Bharat Gas Lite** is a 10 kg composite DOMESTIC connection, taken instead of the 14.2 kg one, only through the customer's own distributor: 18-day refill gap against 25, no subsidy, the distributor confirms the price, a security deposit of three thousand rupees per cylinder, Aadhaar e-KYC at the distributor, and a household that already holds a 14.2 kg connection cannot add it. **Bharat Gas Lite zip** is a Free Trade LPG composite cylinder (10 kg and 5 kg) with an instant connection and same-day delivery, booked entirely inside the Hello BPCL App, which anyone may take, alongside an existing connection too.
+- **Two routes are open.** **Bharat Gas Lite** is a 10 kg composite DOMESTIC connection, taken instead of the 14.2 kg one, only through the customer's own distributor: 18-day refill gap against 25, no subsidy, the distributor confirms the price, a security deposit of three thousand rupees per cylinder, Aadhaar e-KYC at the distributor, identity and address proof, and the regular connection charges (regulator deposit, administrative and installation charges, hose, mechanic visit), the distributor confirming. It is for home use only, and only for a household with no connection of any kind: anyone already holding a domestic or commercial connection, and any business, takes Lite zip instead. **Bharat Gas Lite zip** is a Free Trade LPG composite cylinder (10 kg and 5 kg) with an instant connection and same-day delivery, booked entirely inside the Hello BPCL App, which anyone may take, alongside an existing connection too.
 - A customer who says only "Lite" is asked once which of the two they mean.
-- Most customers ask for a new connection. Vaani helps them with Bharat Gas Lite zip first; the hold is said only when they ask for the standard connection, ask about the hold, ask about an application they made, or turn Lite zip down, and then it always comes with both open routes in the same turn. How far the customer gets toward gas is what this analysis measures.
+- Most customers ask for a new connection. Vaani offers both open routes together in one turn and lets them choose; a customer who asked for Lite zip by name, wants gas today, wants the App, wants it for a business or already holds a connection goes straight to Lite zip. The hold is said only when they ask for the standard connection, ask about the hold, ask about an application they made, or turn Lite zip down, and then it always comes with both open routes in the same turn. How far the customer gets toward gas is what this analysis measures.
 
 The call runs on two agents, and to the customer they are one Vaani:
 - **Default** greets, answers every LPG question from its knowledge base, gives the Bharat Gas Lite answer, guides the Lite zip booking in the App, and closes the call. It holds no customer record and no lookup. For a matter on the customer's own existing-connection record it gives the general process, the self-service route (the App, the website, the distributor) and the BPCL customer helpline, 1800 22 4344.
@@ -36,6 +36,9 @@ GREETING    "Hello, welcome to Bharat Petroleum. My name is Vaani.
               Bharat Gas Lite / a bare "Lite" / an existing connection /
               a complaint / an earlier complaint / other)
 
+BOTH        Plain new-connection request: Bharat Gas Lite (distributor)
+            and Lite zip (App) offered together → customer chooses
+
 LITE?       Only on a bare "Lite" or "the 10 kg one": one question —
             Bharat Gas Lite through the distributor, or Lite zip in the App?
 
@@ -45,7 +48,8 @@ HOLD        Only if they asked for the standard connection, asked about the hold
             Bharat Gas Lite (distributor) AND Lite zip (App) offered together
             → customer chooses Lite zip / Bharat Gas Lite / neither / undecided
 
-BHARAT GAS LITE   Facts given, customer pointed to their own distributor. Ends there.
+BHARAT GAS LITE   Steps, documents and charges given; customer pointed to their own
+            distributor. Ends there.
 
 FORK        Lite zip: "open the App now and do it with me, or hear the process first?"
               ├── OVERVIEW  — process described, spoken only
@@ -222,9 +226,9 @@ Whether the customer accepted Bharat Gas Lite zip as their way forward. This is 
 Whether the customer took Bharat Gas Lite, through their distributor, as their way forward.
 
 - `"yes"` — they chose it: said they will go to their distributor for it, or asked how to take it and accepted the answer
-- `"no"` — they turned it down, or they cannot take it because their household already holds a 14.2 kg connection
+- `"no"` — they turned it down, or they cannot take it because they already hold a connection of any kind or want it for a business
 - `"undecided"` — it was put to them and they neither chose nor refused it
-- `"notOffered"` — Bharat Gas Lite never came up. It is offered only at the hold, beside Lite zip, or when the customer raises it; it is never offered at an extra-refill block or to a household that already has a connection, so `"notOffered"` is correct on most calls
+- `"notOffered"` — Bharat Gas Lite never came up. It is offered beside Lite zip on a plain new-connection request, at the hold, or when the customer raises it; it is never offered at an extra-refill block, for a business, or to someone who already has a connection
 
 ---
 

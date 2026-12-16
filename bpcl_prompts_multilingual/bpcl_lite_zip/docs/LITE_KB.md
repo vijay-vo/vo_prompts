@@ -2,7 +2,7 @@
 
 Source of truth for every Bharat Gas Lite fact Vaani may speak. Sources: BPCL's
 `10kg_Composite_Domestic_New_Connection_User_Guide.docx` (distributor guide for LPGNext) and the
-client's answers of 2026-12-15 (CHANNELS.md LITE-OPEN-01). A fact not written here is not spoken.
+client's answers of 2026-12-15 and 2026-12-16 (CHANNELS.md LITE-OPEN-01, LITE-GUIDE-01). A fact not written here is not spoken.
 
 ## The three domestic options
 
@@ -13,24 +13,38 @@ client's answers of 2026-12-15 (CHANNELS.md LITE-OPEN-01). A fact not written he
 | Category | Domestic | Domestic, taken **instead of** the 14.2 kg | Free Trade LPG (FTL), not a domestic connection |
 | Minimum refill gap | 25 days | **18 days** | No booking gap (outside the domestic quota) |
 | How it is taken | — | **Only through the consumer's distributor** | Hello BPCL App only |
-| Who can take it | — | A household with no domestic connection | Anyone: domestic, commercial, industrial; alongside an existing connection |
+| Who can take it | — | A household with no LPG connection of any kind (domestic or commercial); home use only | Anyone: domestic, commercial, industrial; alongside an existing connection |
 
 Lite zip facts are unchanged and stay as written in the prompts (same-day delivery, never an hour count,
 no price, no city promise).
 
 ## Bharat Gas Lite facts
 
-- A **domestic** connection on a **10 kg composite** cylinder. It works exactly like the 14.2 kg
-  connection; the differences are the weight and the refill gap.
+- A **domestic** connection on a **10 kg composite** cylinder, for **home use only**. It works exactly like the
+  14.2 kg connection ("permitted through normal domestic enrolment procedures", BPCL guide); the
+  differences are the weight, the refill gap and the subsidy.
 - **Refill gap 18 days**, against 25 for the 14.2 kg. Vaani may use this as a point in its favour.
-- **No subsidy.** Market price. **Price: "your distributor will confirm it."** No amount is ever quoted.
-- **Security deposit: three thousand rupees per cylinder.**
-- **Aadhaar e-KYC** (or biometric Aadhaar check) is done at the distributor; deduplication applies.
-- **Taken only through the distributor.** Vaani says nothing about the App for Bharat Gas Lite. A
-  caller who wants an App route is pointed to Bharat Gas Lite zip.
-- **One connection per household.** A household that already holds a 14.2 kg connection **cannot**
-  take Bharat Gas Lite as a second connection. For an emergency or an extra need they can take
-  Bharat Gas Lite zip.
+- **No subsidy.** Market price; the gas price is "your distributor will confirm it". No subsidy
+  declaration and no bank details for subsidy.
+- **Taken only through the distributor.** Nothing about the App or online. A caller who wants an App
+  route is pointed to Bharat Gas Lite zip.
+- **Steps** (from the parked `newConnectionAgent.txt` N1/N4/N16/N17 and the guide): find the distributor on
+  my.ebharatgas.com → visit (all days, 9 am–7 pm, originals + photocopies) → KYC form with Aadhaar
+  e-KYC / biometric check → area check and deduplication → registration reference number → release
+  in about 7 days subject to stock; KYC clearance valid 15 days → charges paid, cylinder and regulator,
+  first refill with cash memo.
+- **Documents** (parked agent N2/N13): one Proof of Identity (Aadhaar, Passport, PAN, Voter ID, Driving
+  Licence, any government ID) and one Proof of Address (Aadhaar, Voter ID, Passport, Driving Licence,
+  electricity/phone bill, Ration Card, bank statement). Temporary address: self declaration attested by
+  a Gazetted Officer, or a registered lease agreement.
+- **Charges** (user decision 2026-12-16: deposit from the guide, the rest from the parked agent's 14.2 kg
+  list): cylinder deposit Rs 3,000; regulator deposit Rs 250; administrative Rs 118; installation
+  Rs 118; Suraksha hose about Rs 190; mechanic inspection Rs 236 if the stove is not from the distributor.
+  Always "your distributor will confirm the exact amount".
+- **What they receive:** Subscription Voucher (DigiLocker too) and the Blue Book.
+- **Who can take it (user decision 2026-12-16):** only a household with **no LPG connection of any kind**.
+  Anyone already holding a 14.2 kg domestic or a commercial connection cannot take it, and it is never
+  for a business. For an extra need, an emergency or a business, Bharat Gas Lite zip.
 
 ## Telling them apart
 
@@ -41,6 +55,9 @@ domestic connection through their distributor (Bharat Gas Lite), or the instant 
 
 ## Where it is offered
 
+- **A plain new-connection request (2026-12-16):** both are offered in one turn, before any mention of
+  the hold, and the caller chooses. Lite zip alone when they asked for it by name, want gas today,
+  want the App, want it for a business, or already hold a connection.
 - **New-connection hold (14.2 kg):** Bharat Gas Lite and Bharat Gas Lite zip are named in the same
   offer turn: the domestic connection through the distributor, or the instant one in the App.
 - **Extra-refill block / booking not eligible:** Bharat Gas Lite is **not** offered — these callers
@@ -48,6 +65,6 @@ domestic connection through their distributor (Bharat Gas Lite), or the instant 
 
 ## Not in the guide — not spoken
 
-The guide says nothing on Ujjwala/PMUY for the 10 kg cylinder, on documents beyond Aadhaar, on
-conversion of an existing 14.2 kg connection, or on a timeline. Vaani does not answer these; the
-distributor confirms.
+Ujjwala/PMUY for the 10 kg cylinder, and converting an existing 14.2 kg connection. Vaani does not answer
+these; the distributor confirms. (Documents, steps, timeline and the other charges were in this list
+until 2026-12-16; they now come from the parked newConnectionAgent, on the user's instruction.)

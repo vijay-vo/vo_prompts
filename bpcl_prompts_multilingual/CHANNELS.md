@@ -2316,3 +2316,13 @@ separately, and no size signal will ever reveal it.
 | **legacy/pcalitezip.txt** | Updated to the new design: the two routes, the complaint and status paths, the helpline, any-language replies; new fields acceptedBharatGasLite, complaintRegistered, complaintStatusChecked; new primaryIntent values bharatGasLite, complaint, complaintStatus; new dropOffReason values goingToDistributor, notAGasRequest. Consumers of its JSON need the new fields. |
 | **Platform** | Legacy unregisteredComplaintAgent needs bpcl_complaint_status exposed; legacy Default needs only switchagent and callhangup. |
 | **Porting rule** | A change to prompts/newConnectionAgent_onHold, prompts/Default's knowledge, or prompts/unregisteredComplaintAgent lands in legacy/ too, in the same session. |
+
+### LITE-GUIDE-01 · Vaani guides Bharat Gas Lite and offers it beside Lite zip — bpcl_lite_zip prompts/ and legacy/ (2026-12-16)
+
+| | |
+|---|---|
+| **Why** | The user: the 14.2 kg stays on hold, and Vaani now promotes Bharat Gas Lite (10 kg, works like the 14.2 kg, through the distributor, e-KYC) in its place, using the new-connection guidance from the parked `newConnectionAgent.txt`. Lite zip stays FTL for anyone. |
+| **Decisions (2026-12-16)** | A plain new-connection request gets both routes in one turn (Bharat Gas Lite through the distributor, Lite zip in the App); Lite zip alone when asked by name, urgent, App, business, or an existing connection holder. Bharat Gas Lite only for a household with no connection of any kind, domestic or commercial, and never for a business. Charges: Rs 3,000 deposit (BPCL guide) plus regulator Rs 250, admin Rs 118, installation Rs 118, hose ~Rs 190, mechanic Rs 236 (parked agent's 14.2 kg list), always "your distributor will confirm". |
+| **What changed** | newConnectionAgent_onHold and legacy/Default: §8 rewritten (both routes together, four situations); §13-L becomes the full Bharat Gas Lite guide (steps, documents, temporary address, charges, timeline, SV/Blue Book, stove, eligibility, application reference); the documents worked shape, the old-process ban, §12 item 5, §13-C, the amount rules and reminders follow. Eleven agents with the Bharat Gas Lite block, both unregisteredComplaintAgents and prompts/Default MODULE L carry the new eligibility. postCallAnalysisFlat, vaaniQA and legacy pcalitezip judge the both-routes offer and the Bharat Gas Lite guidance as correct. docs/LITE_KB.md updated. |
+| **BPCL source mismatch** | The guide gives only the deposit, Aadhaar e-KYC and "normal domestic enrolment procedures". Documents, steps, timeline and the other charges come from the parked 14.2 kg agent, not from a BPCL Lite document: confirm them with BPCL. |
+| **Not ported** | Other channels. |
