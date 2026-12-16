@@ -38,6 +38,11 @@ and switches only for a question clearly about another topic. Do not copy the fu
 **Language is checked before every reply (CHANNELS.md COMM-LANG-05, 2026-12-04):** a real sentence in another language changes it;
 a single yes, no or okay does not.
 
+**The service words are English (CHANNELS.md SVC-EN-01, 2026-12-16):** in every Indian language, the language holds the
+sentence together and the service words (distributor, consumer, booking, delivery, charges, complaint…) are English,
+written in the script of the reply; the consumer's own word only when they used it first. Numbers stay in the
+consumer's language. This replaces EVERYDAY LOANWORDS — MIRROR, which let Vaani say the formal word.
+
 Read [../CLAUDE.md](../CLAUDE.md) for the shared machinery and [`bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md)
 for the IVRS axes (no transfer, tool calling, complaint method). This file holds only what is
 specific to the commercial line.

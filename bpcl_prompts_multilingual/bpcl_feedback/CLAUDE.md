@@ -172,6 +172,10 @@ no-language words, mixed speech, every language switches the same way, English l
 which language, Latin letters. Do not re-add them. The 2026-11-06 and FB-LANG-01 notes above are history.
 LANGUAGE — DETAILS keeps FIXED LINES, FIXED NAMES, the campaign name, loanwords, register, brand, numbers.
 Every quoted line says "this meaning in the consumer's language, adding nothing".
+**The service words are English (SVC-EN-01, 2026-12-16):** EVERYDAY LOANWORDS — MIRROR is replaced by HOW INDIA SPEAKS
+ON A SERVICE CALL: the language holds the sentence together, and the service words (distributor, cylinder, delivery,
+uniform, leak test, complaint…) are English, in the script of the reply, unless the consumer used their own word first.
+Numbers stay in the consumer's language.
 **preToolMessage is the one tool field the consumer hears** (TOOL-LANG-01, same day): "complaintSummary,
 complaintReason and every tool parameter stay in English" made her treat preToolMessage as a parameter and
 send the callhangup closing line in English. LANGUAGE and LAST CHECK now say preToolMessage is her own voice,
