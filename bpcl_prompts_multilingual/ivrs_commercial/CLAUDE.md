@@ -66,11 +66,17 @@ Nothing domestic is in these prompts:
 - the 14.2 kg cylinder;
 - the household rule and the domestic refill limits and booking gaps;
 - the extra-refill block and the new-connection hold;
-- Bharat Gas Lite zip and Bharat Gas Lite;
+- Bharat Gas Lite (the ten kilogram domestic connection; home use only);
 - hotplate and stove purchase;
 - Transfer Voucher and Transfer Advice;
 - the domestic booking numbers;
 - "domestic LPG has priority".
+
+**Lite zip is on this line (CHANNELS.md COMM-LITEZIP-01, 2026-12-16).** It is Free Trade LPG and any business can take
+it in the Hello BPCL App (Consumer Type: Commercial Cooking or Industrial Application). Facts only from COMMERCIAL_KB.md
+§2-Z. `newConnectionAgent` owns it: answered when asked, and offered once on its own when a new-supply caller needs gas
+now, is a small business, or has a request still under review. Not offered for a late refill. Short App steps only,
+up to the Book Now button. The domestic limits are never stated for it.
 
 `subsidyAgent` and the tool `bpcl_get_subsidy_details` do not exist on this line. A subsidy question is
 answered in one line: commercial LPG carries no subsidy.
@@ -111,7 +117,7 @@ line's commercial content:
 - the routing list, switch lines and knowledge base of the deployed commercial file;
 - less weight registered directly;
 - nothing domestic: no extra-refill block, delivery O T P block, Lite zip, hotplate or B A S, and no
-  underweight verify step.
+  underweight verify step. Lite zip came back later as a commercial product (COMM-LITEZIP-01).
 
 It adds no fact that is not in the deployed file. Deploy it only when the user says so.
 

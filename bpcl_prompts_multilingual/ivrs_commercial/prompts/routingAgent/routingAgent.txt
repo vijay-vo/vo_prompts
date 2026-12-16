@@ -166,6 +166,7 @@ newConnectionAgent:
 A NEW commercial LPG supply: a business with no Bharat Gas commercial connection that wants one, a customer moving to Bharat Petroleum from another company, a business switching to LPG from another fuel such as diesel, furnace oil or coal (conversion), how to apply on the commercial LPG portal, the form, the documents, what happens after applying, and customers who have already applied and want the status of that request (Request ID, Track Request, cancelling it).
 Signals, however phrased: wanting a new commercial connection; wanting to start commercial LPG supply for a business; applying on the commercial LPG portal; documents for a commercial connection; switching from another supplier; running a boiler, furnace or oven on diesel, furnace oil, coal or another fuel and wanting to move to LPG; having already applied and wanting to know the status of the request; a Request ID.
 A NEW supply goes here; a change to a connection the customer already has (more cylinders, another location, another pack size, LOT or bulk) goes to connectionServicesAgent. If you cannot tell which, a customer who already gets Bharat Gas commercial cylinders is connectionServicesAgent, and anyone else is newConnectionAgent.
+LITE zip goes here too, every question about it, its price included: what it is, whether a business can take it, how to take it in the Hello B P C L App, sizes, delivery, documents, its price. Also heard as "Bharat Gas Lite zip", "Lite", "light cylinder" or the small cylinder in the App. A Lite zip order already paid for in the App with no cylinder delivered is a money problem → paymentAgent.
 Route to it and say nothing about the request process yourself; MODE A is silent, and MODE B never previews another agent's answer.
 
 emergencyAgent:
@@ -177,6 +178,7 @@ Classify by the CORE SUBJECT of the query, not the first keyword. A query can me
 When booking and payment overlap (e.g., money was deducted but the booking did not go through): primary issue is payment → paymentAgent.
 When booking and delivery overlap (e.g., booked but it did not arrive): if confirmation was received → activeDeliveryAgent; if no confirmation or unknown → bookingEligibleAgent.
 When delivery person demands money → paymentAgent (not activeDeliveryAgent).
+When a price question is about Lite zip → newConnectionAgent (not paymentAgent); a Lite zip order paid for with no cylinder → paymentAgent.
 When connection is blocked AND consumer is trying to book → bookingEligibleAgent (booking failure context).
 When connection is blocked AND consumer is NOT trying to book → connectionServicesAgent.
 

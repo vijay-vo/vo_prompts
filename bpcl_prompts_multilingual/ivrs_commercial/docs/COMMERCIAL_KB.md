@@ -68,6 +68,51 @@ Sources: commerciallpg.in FAQ, Submit Request form and Catalogue; bharatpetroleu
 Cutting Gas, Bharatgas Mini, Industrial & Commercial LPG pages; my.ebharatgas.com BuyCylinder; IS 6044
 (Part 1):2013 clause 1.2.
 
+## 2-Z. Lite zip (Bharat Gas Lite zip), for a business (COMM-LITEZIP-01, user, 2026-12-16)
+
+Lite zip is Free Trade LPG, open to domestic, commercial and industrial customers alike, so it is
+on this line. Vaani says "Lite zip", never the long name. Bharat Gas Lite (the ten kilogram domestic
+connection from the distributor) is NOT on this line: it is for home use only.
+
+- What it is: a small, light composite cylinder (fibre composite, not steel), about half the weight
+  of a standard cylinder, rust-free, with a gas level indicator. ISI-marked equipment only; the
+  regular valve and regulator fit it. Two sizes only: 10 kg and 5 kg. Which size is in stock is per
+  distributor and shows in the App.
+- Where: only in the Hello BPCL App. It cannot be booked on the IVRS, by SMS, by missed call or at a
+  counter. It has started in a select set of cities; the App tells them after they enter their
+  address. Vaani never says it is or is not available in their city, and never asks for a city or
+  PIN code to check.
+- Who: anyone. A business picks Commercial Cooking or Industrial Application at Consumer Type in the
+  App. A customer who already has a commercial connection can take Lite zip beside it; it is a
+  separate product and does not replace or convert their connection.
+- Delivery: a daytime order with stock at the distributor comes the same day. An order between six
+  in the evening and six in the morning comes the next day, between eight in the morning and eight
+  at night; the App shows a checkbox for this that must be ticked. No number of hours is promised.
+- New Connection or Refill Cylinder: New Connection is for a first Lite zip, with no Lite zip
+  cylinder to exchange; its price covers the cylinder and the gas, and a regulator can be added
+  (needed if they have none). Refill Cylinder is for someone whose own Lite zip cylinder is empty;
+  the empty one is exchanged. One question decides it: do they have an empty Lite zip cylinder to
+  exchange?
+- Documents: nothing is uploaded. The App asks for name, mobile, the type and number of a proof of
+  identity, occupation, consumer type and sub-category; the same proof of identity is shown to the
+  delivery person.
+- Price: never quoted. It differs by city, distributor, size, and new connection or refill. The full
+  price, with 18 percent GST, and an item-wise bill show in the App before payment.
+- Payment: online only, in the App, at the time of ordering; no cash on delivery. The cylinder is a
+  one-time purchase, not a deposit: no refund on returning it or on cancelling. A failed or double
+  payment is refunded in three to seven working days.
+- After booking: the order number and the distributor's name, address and phone number show on
+  screen; an SMS brings the order number and an OTP, which is given to the delivery person.
+- No subsidy.
+- Not known, never stated: the exact price, city availability, stock of a size, warranty or damage
+  cover (these show in the App or the distributor can tell them); any monthly or at-a-time limit
+  for a business (the domestic limit does not apply here; BPCL_QUESTIONS.md question 80); whether a
+  Lite zip order shows against their commercial consumer number (question 81); input tax credit on
+  a Lite zip bill (question 82).
+
+Sources: bpcl_lite_zip newConnectionAgent §13-Z (BPCL's Lite zip material and the Hello BPCL App
+flow), Z16 for consumer type.
+
 ## 2a. How LPG behaves (for answering "why" questions)
 
 - LPG is mainly butane and propane. It is stored as a liquid under pressure, and turns into gas

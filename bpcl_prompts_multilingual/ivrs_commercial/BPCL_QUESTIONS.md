@@ -221,7 +221,8 @@ If any of the above is wrong, please correct us first.
     Answer:
 48. Is the 5 kg commercial cylinder the same as Bharatgas Mini (FTL), and who can buy it? Should
     Vaani talk about Bharat Gas Lite zip (10 kg and 5 kg) on this line at all?
-    Answer:
+    Answer: Lite zip part decided by the user on 2026-12-16 (COMM-LITEZIP-01): yes, it is Free Trade
+    LPG and businesses can take it. The Mini part is still open.
 49. What colour is each commercial cylinder? (Our current information: Oxford Blue with a Signal Red
     band.) Is that right for all sizes and for BMCG?
     Answer:
@@ -353,4 +354,17 @@ If any of the above is wrong, please correct us first.
 79. May Vaani tell a customer that BPCL does commercial safety inspections on request, and how
     should the customer ask for one: a complaint or request on this line, the distributor, or the
     Sales Officer? (See 54.)
+    Answer:
+
+## 21. Lite zip for a business (COMM-LITEZIP-01, 2026-12-16)
+
+80. Is there a monthly or at-a-time limit on Lite zip cylinders for a commercial or industrial
+    customer? (The domestic limit, two a month and two at a time, is not stated on this line.)
+    Answer:
+81. Does a Lite zip order a business makes in the Hello BPCL App show against its commercial
+    consumer number? If the money is taken and the cylinder does not come, where should the
+    complaint be registered?
+    Answer:
+82. Does a Lite zip bill carry the business's GST number, so a GST-registered business can claim
+    input tax credit on it?
     Answer:
