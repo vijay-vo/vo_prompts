@@ -8,16 +8,16 @@ client's answers of 2026-12-15 and 2026-12-16 (CHANNELS.md LITE-OPEN-01, LITE-GU
 Gas Lite zip. The full names stay only in one definition line per prompt. The complaint reason value
 `10 kg Bharatgas Lite Zip cylinder` is a backend value and is not renamed.
 
-## The three options for a home (two domestic connections, one Free Trade LPG product)
+## The three domestic options
 
 | | 14.2 kg | Bharat Gas Lite | Bharat Gas Lite zip |
 |---|---|---|---|
 | New connection | On hold (no date, no reason) | **Open again** | Open |
 | Cylinder | 14.2 kg steel | 10 kg composite | Composite, 10 kg and 5 kg |
-| Category | Domestic | Domestic, taken **instead of** the 14.2 kg | Free Trade LPG (FTL): neither domestic nor commercial (LZ-FTL-01) |
+| Category | Domestic | Domestic, taken **instead of** the 14.2 kg | Free Trade LPG (FTL), not a domestic connection |
 | Minimum refill gap | 25 days | **18 days** | No booking gap (outside the domestic quota) |
 | How it is taken | — | **Only through a Bharat Gas distributor**, the nearest one for someone with no connection | Hello BPCL App only |
-| Who can take it | — | A household with no LPG connection of any kind (domestic or commercial); home use only | Anyone, for any use (home, shop, business, industry); alongside any existing connection |
+| Who can take it | — | A household with no LPG connection of any kind (domestic or commercial); home use only | Anyone: domestic, commercial, industrial; alongside an existing connection |
 
 Lite zip facts are unchanged and stay as written in the prompts (same-day delivery, never an hour count,
 no price, no city promise).

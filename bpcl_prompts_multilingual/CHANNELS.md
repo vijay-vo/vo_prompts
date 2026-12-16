@@ -2385,11 +2385,3 @@ separately, and no size signal will ever reveal it.
 | **Not stated (BPCL_QUESTIONS.md 80-82)** | Any commercial limit on Lite zip (the domestic two a month / two at a time is never said); whether an App order shows on the commercial consumer number; GST input credit on its bill. |
 | **Open for the platform** | unregisteredComplaintAgent's seven commercial complaintReason values have no Lite zip value; the domestic "10 kg Bharatgas Lite Zip cylinder" was not added because the commercial backend may not accept it. |
 | **Seen, not changed** | bpcl_lite_zip and CRC §13-C say a full commercial connection cannot be applied for online and is applied for at the distributor; COMMERCIAL_KB.md says it is requested on commerciallpg.in. Untested live. |
-
-### LZ-FTL-01 · Lite zip is Free Trade LPG, neither domestic nor commercial — every channel (2026-12-16)
-
-| | |
-|---|---|
-| **Source** | User, 2026-12-16: two products. Lite (Bharat Gas Lite) is the domestic 10 kg cylinder connection. Lite zip is Free Trade LPG: it falls in neither domestic nor commercial, and anyone can take it and use it. |
-| **What changed** | Wording only, no new facts. "Lite zip is NOT domestic-only… available to domestic, commercial and industrial consumers alike" (Z16) now says it is neither a domestic nor a commercial connection and anyone may take and use it; the App's Consumer Type only records the use. Z1, §12 and §13-C say the same (lite_zip prompts + legacy, CRC, contact_center newConnectionAgent_onHold). The repeated "anyone may take, domestic or commercial" line (24 live prompts in lite_zip and CRC) now says "neither domestic nor commercial, that anyone may take and use". vaaniQA's Lite zip fact line in lite_zip, CRC and contact_center. ivrs_commercial: COMM-LITEZIP-01 wording no longer calls Lite zip a commercial product or "for any business" (KB §2-Z, CLAUDE.md, newConnectionAgent, Default, paymentAgent, GIC + v2, unregisteredComplaintAgent, Flat, vaaniQA B5). LITE_KB.md table. |
-| **Not changed** | The Z17 limit "a domestic consumer may take up to two a month" (from BPCL's material, unchanged). COMM-01's ledger row (history). contact_center still says Bharat Gas Lite is closed: LITE-OPEN-01 was never ported there. |

@@ -72,8 +72,8 @@ Nothing domestic is in these prompts:
 - the domestic booking numbers;
 - "domestic LPG has priority".
 
-**Lite zip is on this line (CHANNELS.md COMM-LITEZIP-01, 2026-12-16).** It is Free Trade LPG, neither domestic nor commercial: anyone can
-take it in the Hello BPCL App, a business included (Consumer Type: Commercial Cooking or Industrial Application). Facts only from COMMERCIAL_KB.md
+**Lite zip is on this line (CHANNELS.md COMM-LITEZIP-01, 2026-12-16).** It is Free Trade LPG and any business can take
+it in the Hello BPCL App (Consumer Type: Commercial Cooking or Industrial Application). Facts only from COMMERCIAL_KB.md
 §2-Z. `newConnectionAgent` owns it: answered when asked, and offered once on its own when a new-supply caller needs gas
 now, is a small business, or has a request still under review. Not offered for a late refill. Short App steps only,
 up to the Book Now button. The domestic limits are never stated for it.
@@ -116,8 +116,8 @@ GIC-V2-01 ([../CHANNELS.md](../CHANNELS.md) PORT-1028) and built from the domest
 line's commercial content:
 - the routing list, switch lines and knowledge base of the deployed commercial file;
 - less weight registered directly;
-- nothing domestic: no extra-refill block, delivery O T P block, hotplate or B A S, and no
-  underweight verify step. Lite zip was left out at first as if it were domestic; it came back as Free Trade LPG, neither domestic nor commercial, open to anyone (COMM-LITEZIP-01, LZ-FTL-01).
+- nothing domestic: no extra-refill block, delivery O T P block, Lite zip, hotplate or B A S, and no
+  underweight verify step. Lite zip came back later as a commercial product (COMM-LITEZIP-01).
 
 It adds no fact that is not in the deployed file. Deploy it only when the user says so.
 
