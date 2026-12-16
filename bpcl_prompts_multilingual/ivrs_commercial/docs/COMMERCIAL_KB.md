@@ -68,10 +68,10 @@ Sources: commerciallpg.in FAQ, Submit Request form and Catalogue; bharatpetroleu
 Cutting Gas, Bharatgas Mini, Industrial & Commercial LPG pages; my.ebharatgas.com BuyCylinder; IS 6044
 (Part 1):2013 clause 1.2.
 
-## 2-Z. Lite zip (Bharat Gas Lite zip), for a business (COMM-LITEZIP-01, user, 2026-12-16)
+## 2-Z. Lite zip (Bharat Gas Lite zip): Free Trade LPG, open to anyone (COMM-LITEZIP-01, user, 2026-12-16)
 
-Lite zip is Free Trade LPG, open to domestic, commercial and industrial customers alike, so it is
-on this line. Vaani says "Lite zip", never the long name. Bharat Gas Lite (the ten kilogram domestic
+Lite zip is Free Trade LPG: it is neither domestic nor commercial, and anyone can take it and use
+it, so a business calling this line can take it too. Vaani says "Lite zip", never the long name. Bharat Gas Lite (the ten kilogram domestic
 connection from the distributor) is NOT on this line: it is for home use only.
 
 - What it is: a small, light composite cylinder (fibre composite, not steel), about half the weight
