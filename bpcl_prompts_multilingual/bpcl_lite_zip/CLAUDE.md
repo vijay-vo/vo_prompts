@@ -42,20 +42,20 @@ Any other difference from IVRS is a drift bug.
 Lite zip framing. Port it byte for byte. This channel has no transfer, so IVRS text needs no
 escalation translation here.
 
-## The old two-agent design is in `legacy/`, not deployed
+## The two-agent design in `legacy/` — a second production candidate (LZ-LEGACY-01, 2026-12-16)
 
-Before LZ-01, this channel ran its own two-agent design. It is kept in [legacy/](legacy/) for
-reference, and every file there starts with a NOT DEPLOYED banner:
+The client has not decided which design ships, so [legacy/](legacy/) is kept level with `prompts/`.
+It is two agents only, and every detail comes from `prompts/`:
 
-| File | What it was |
+| File | Built from |
 |---|---|
-| `legacy/Default.txt` | The standalone Lite zip agent (greeting to goodbye, the twelve-state App flow) |
-| `legacy/unregisteredComplaintAgent.txt` | The complaint desk (name → `updateContact` → PIN code → `get_pincode_data` → `bpcl_create_unregistered_complaint`) |
-| `legacy/pcalitezip.txt` | Its post-call analyser, already stale |
+| `legacy/Default.txt` | `prompts/newConnectionAgent/newConnectionAgent_onHold.txt`, made the first agent: greeting, existing-connection knowledge (§13-E) with the customer helpline for the consumer's own record, one switch target `unregisteredComplaintAgent` |
+| `legacy/unregisteredComplaintAgent.txt` | `prompts/unregisteredComplaintAgent/unregisteredComplaintAgent.txt`, switch target `Default` instead of `routingAgent` |
+| `legacy/pcalitezip.txt` | Its own post-call analyser |
 | `legacy/CLAUDE.md` | Its channel contract |
 
-Its Lite zip facts and its complaint order were already carried into IVRS's
-`newConnectionAgent_onHold` and `unregisteredComplaintAgent` on 2026-09-24. **Never deploy a legacy file.**
+**A change to `newConnectionAgent_onHold`, to Default's knowledge, or to `unregisteredComplaintAgent`
+lands in `legacy/` too, in the same session.**
 
 ## `genericInfoComplaintAgent_v2.txt` — a test candidate, NOT deployed (2026-10-28)
 

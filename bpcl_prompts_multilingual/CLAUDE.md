@@ -55,7 +55,7 @@ bpcl_lite_zip/           copy of IVRS for the Lite zip line; only the greeting d
   CLAUDE.md              channel contract (points to IVRS's)
   prompts/<agent>/*.txt
   docs/
-  legacy/                the old two-agent Lite zip design, NOT DEPLOYED
+  legacy/                the two-agent Lite zip design, a second production candidate kept level with prompts/ (LZ-LEGACY-01)
 CHANNELS.md              the divergence ledger — every intended CC/CRC difference
 CLAUDE.md                this file
 ```
