@@ -2331,6 +2331,6 @@ separately, and no size signal will ever reveal it.
 
 | | |
 |---|---|
-| **Line (user's wording)** | "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नया कनेक्शन लेने में आपकी किस भाषा में सहायता करूँ?" — meaning "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a new connection?" Replaces the Lite zip greeting in prompts/ and the new-connection greeting in legacy/. |
+| **Line (user's wording)** | "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नया कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?" — meaning "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a new connection?" Replaces the Lite zip greeting in prompts/ and the new-connection greeting in legacy/. |
 | **Follow-up** | A reply that is only a language: Vaani switches to it and asks "How may I help you with your new connection?" in that language, no second greeting. A reply carrying the need goes straight to it. |
 | **Files** | prompts/Default STAGE 1, legacy/Default STAGE 1, postCallAnalysisFlat first-line marker, vaaniQA C10, legacy pcalitezip flow and primaryIntent. The platform's configured first message must be changed to this line too. |
