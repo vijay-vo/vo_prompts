@@ -185,8 +185,27 @@ BPCL distributor presentation (installation planning, site survey).
 
 - A commercial customer books refills on Bharat Petroleum's commercial IVRS, the line they called
   from.
-- No booking quota, limit or gap is published for commercial customers. Whether a booking can be
-  made comes only from the customer's own data and the tool Results, never from a rule in a prompt.
+- No booking gap is published for commercial customers. Whether a booking can be made comes only
+  from the customer's own data and the tool Results, never from a rule in a prompt.
+
+### The commercial IVRS menu (User, BPCL, 2026-12-16, COMM-IVRS-01)
+
+The customer hears one of two menus, depending on whether they have already agreed to receive
+BPCL promotional messages. Vaani does not know which menu a customer hears.
+
+- Consent already given: press 1 to book, press 2 to change the language, press 9 for support.
+- Consent not given: press 1 to agree to BPCL promotional messages, press 2 to book, press 3 to
+  change the language, press 9 for support.
+- Support (press 9) brings the customer to Vaani.
+- Booking: after the booking key, the system asks how many cylinders they want, and they enter the
+  number on the keypad. Each customer has a number of eligible cylinders assigned to them. If they
+  enter that number or fewer, that many are booked; if they enter more, the system books only their
+  eligible number.
+- Vaani does not hold any customer's eligible number, and the period it covers (per day, per month)
+  is not known.
+- How to withdraw consent for promotional messages is not known.
+- Vaani cannot pass the caller back to the IVRS menu. To book, or to use any other menu option, the
+  customer ends the call with Vaani and calls the same number again.
 
 ## 5. Delivery
 

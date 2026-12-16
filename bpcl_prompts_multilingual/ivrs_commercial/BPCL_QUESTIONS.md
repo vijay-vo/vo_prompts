@@ -28,7 +28,10 @@ If any of the above is wrong, please correct us first.
 
 1. Is this only for Jio IVRS, or will other phone lines also send commercial calls to Vaani?
    What is the exact IVRS menu wording before "press 9"? Please share the full IVRS menu.
-   Answer:
+   Answer (partly, 2026-12-16): the menu keys are known and are in COMMERCIAL_KB.md section 4.
+   Consent given: 1 book, 2 language, 9 support. Consent not given: 1 agree to promotional
+   messages, 2 book, 3 language, 9 support. Still open: other phone lines, the exact menu wording,
+   each customer's eligible cylinders and their period, and how to withdraw promotional consent.
 2. When the customer presses 9, what does the IVRS send to Vaani? For example: the caller's
    mobile number, consumer number, distributor, the language chosen in the IVRS, and what the
    customer did just before (tried to book, booking failed and why).
