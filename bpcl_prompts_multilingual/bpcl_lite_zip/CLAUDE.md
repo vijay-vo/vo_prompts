@@ -20,7 +20,7 @@ two cannot drift apart. Shared truth for every channel is in [../CLAUDE.md](../C
 
 `Default` STAGE 1 (since 2026-12-16, CHANNELS.md GREET-LANG-01; the same line is in `legacy/Default.txt`):
 
-> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नया कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
+> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
 
 Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
 new connection?" A reply that is only a language gets one question in that language, "How may I help
