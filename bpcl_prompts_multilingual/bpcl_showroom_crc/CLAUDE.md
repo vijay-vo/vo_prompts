@@ -2,7 +2,7 @@
 
 Bharat Petroleum's **showroom CRC channel**. Vaani speaks from the **Bharat Petroleum regional CRC
 office in each city** (`{{crcOfficeCity}}`), a regional head office covering many districts and many
-distributors. She serves LPG consumers in whatever Indian language they speak.
+distributors. She serves LPG consumers in whatever language they speak, English included (CRC-PROD-01).
 
 **This channel follows the Hindi CRC that runs in production, on `crc-complaint-status`** (HSYNC-01,
 2026-11-05). Every prompt here was walked line by line against the Hindi CRC prompt of the same agent
@@ -16,16 +16,28 @@ fixed switch lines, the feminine-gender line, SEAM-01, CLOSE-01) where they do n
 they do contradict it, the Hindi behaviour won; the open case is GAP-01 (a missing detail), applied
 unevenly and still to be decided.
 
+**Since 2026-12-16 (CRC-PROD-01) this channel also carries every general fix of `bpcl_lite_zip`,**
+its closest domestic twin: the language rules (English replies too, the short LANGUAGE — HIGHEST
+PRIORITY block, quoted lines carry the meaning, SVC-EN-01, LAST CHECK), YOU HEAR ONLY WHAT THEY SAY
+(from bpcl_feedback), LINE CHECK, the closing line once inside preToolMessage, COMM-OWN-01,
+COMM-TOOLS-01, COMM-HANDOFF-01, the tighter complaint status (LZ-TRIM-01), and Bharat Gas Lite open
+beside Lite zip with the short names "Lite" / "Lite zip" (LITE-OPEN-01, LITE-GUIDE-01, LITE-SHORT-01).
+What still differs from `bpcl_lite_zip` is CRC-only: the call transfer (T1-T4), the CRC office pair,
+the holiday list and CRC's neutral greeting. Production for the Hindi CRC is now `main` (the
+crc-complaint-status prompts were copied to main on 2026-11-12).
+
 Read [../CLAUDE.md](../CLAUDE.md) first — it holds the shared truth. This file holds **only what is
 specific to this channel.**
 
 Sister channels: [`bpcl_contact_center`](../bpcl_contact_center/CLAUDE.md) — identical to these except identity and the
 holiday list — and [`bpcl_contact_center`](../bpcl_contact_center/CLAUDE.md), which also has no transfer.
 
-**Porting rule for this channel:** a fix landing in the Hindi CRC on `crc-complaint-status` lands here
+**Porting rule for this channel:** a fix landing in the Hindi CRC on `main` lands here
 in the same session, translated into the multilingual form (fixed English lines, no Indian script), and
 in `bpcl_contact_center`, `bpcl_lite_zip` and `ivrs_commercial` as each channel's policy allows. Hindi
 transfer text stays here (T1-T4); the other three channels carry their no-transfer handling instead.
+A general fix landing in `bpcl_lite_zip` or `ivrs_commercial` (language, tool turns, closing) lands
+here too when the user asks for it, keeping the CRC-only text above.
 
 ---
 
@@ -55,7 +67,9 @@ request for one gets "I have no number, I can only transfer the call".
 
 ## Axis 1b — Language
 
-**Any Indian language the consumer speaks.** Identical to CC.
+**Any language the consumer speaks, English included** (CRC-PROD-01, 2026-12-16): she replies in the
+language of the consumer's latest words, and a requested language holds. Same block as `bpcl_lite_zip`
+and `ivrs_commercial`.
 
 ## Axis 1c — The CRC office pair: `{{crcOfficeCity}}`, `{{crcOfficeAddress}}` (CRC-ID-01)
 
@@ -202,6 +216,14 @@ the user says so. Until then, a fix to the deployed agent goes into v2 too, or t
 
 ## Bharat Gas Lite zip — `newConnectionAgent` owns it (2026-09-24)
 
+**Since 2026-12-16 (CRC-PROD-01) Bharat Gas Lite is open too, and this section is read with that:**
+the 14.2 kg stays on hold; a plain new-connection request gets both routes in one turn — Lite (10 kg,
+a household with no connection of any kind, taken through the nearest Bharat Gas distributor) and
+Lite zip (in the App); Lite zip alone when asked by name, urgent, a business or an existing
+connection holder. Vaani says "Lite" and "Lite zip"; the full names stay in one definition line.
+`newConnectionAgent_onHold` §8 and §13-L carry the guide, as in `bpcl_lite_zip`
+(LITE-OPEN-01, LITE-GUIDE-01, LITE-SHORT-01; facts in `../bpcl_lite_zip/docs/LITE_KB.md`).
+
 `newConnectionAgent` (`newConnectionAgent_onHold.txt`) is the **Bharat Gas Lite zip specialist**, and
 that is now the larger half of its job. Lite zip is the default for anyone asking for gas, a
 cylinder or a connection; the 14.2 kg closure is a **reactive** block that never opens a call and
@@ -255,7 +277,8 @@ change those files. Also [FLOW.md](docs/FLOW.md), [Flow.mmd](docs/Flow.mmd),
   Mumbai Headquarters, as IVRS does. `{{crcOfficeCity}}` and `{{crcOfficeAddress}}` must be injected on
   the platform for every CRC deployment, or the agent has no location to give.
 - **CRC-only files kept outside the IVRS set:** `postCallAnalysisHuman.txt` (the analyser for calls
-  answered by a human staff member) and its sample outputs `naya.json` / `purana.json`.
+  answered by a human staff member). Its old sample outputs `naya.json` / `purana.json` and the Hindi
+  `getConsumerDetailsWork.txt` were removed on 2026-12-16 (CRC-HK-01).
 
 - ~~**The `getConsumerDetails` blocker**~~ — **CLOSED 2026-08-27.** The agent was derived from
   its CRC twin and now holds `switchagent`, so the recovery loop has a real exit. The old text
