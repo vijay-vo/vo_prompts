@@ -18,13 +18,14 @@ two cannot drift apart. Shared truth for every channel is in [../CLAUDE.md](../C
 
 ## The one difference from IVRS: the greeting asks the language and opens on a new connection
 
-`Default` STAGE 1 (since 2026-12-16, CHANNELS.md GREET-LANG-01; the same line is in `legacy/Default.txt`):
+The platform plays this static greeting; Vaani never speaks it, but `Default` STAGE 1 holds its meaning (since 2026-12-16, CHANNELS.md GREET-LANG-01 and LITE-SHORT-01; the same in `legacy/Default.txt`):
 
 > "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
 
 Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
-new connection?" A reply that is only a language gets one question in that language, "How may I help
-you with your new connection?", never a second greeting.
+new connection?" A reply that is only a language gets the Lite / Lite zip offer in that language, with
+no greeting word. The named language is where she starts; after that she follows the caller's latest
+words. Vaani says "Lite" and "Lite zip", never the longer Bharat Gas names (LITE-SHORT-01).
 
 IVRS moved to a neutral greeting on 2026-09-29 (CHANNELS.md IVRS-GREET-01), along with the
 "most consumers on this line are calling about Lite zip" framing that went with it. **This channel
@@ -32,11 +33,11 @@ keeps the framing.** Opening on a new connection still decides nothing: Vaani ro
 says, so a refill, delivery or payment caller is routed as usual.
 
 The greeting shows up in three files, and all three differ from IVRS:
-- `Default/Default.txt`: STAGE 1 and the THEN WAIT line after it.
-- `postCallAnalysis/postCallAnalysisFlat.txt`: "VAANI'S OWN FIRST LINE IS HER GREETING". It marks where the
-  IVR recording ends and Vaani begins, so it has to be the line Vaani actually speaks.
+- `Default/Default.txt`: STAGE 1.
+- `postCallAnalysis/postCallAnalysisFlat.txt`: "THE PLATFORM'S GREETING STARTS VAANI'S PART OF THE CALL". It
+  marks where the IVR recording ends and Vaani begins, so it has to be the line the platform plays.
 - `postCallAnalysis/vaaniQA.txt`: C10. It accepts this greeting only, said once with nothing added
-  (strict greeting, 2026-10-16), and the language follow-up question as correct.
+  (strict greeting, 2026-10-16), and the Lite / Lite zip offer after a language-only reply as correct.
 
 Any other difference from IVRS is a drift bug.
 

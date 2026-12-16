@@ -2327,6 +2327,16 @@ separately, and no size signal will ever reveal it.
 | **BPCL source mismatch** | The guide gives only the deposit, Aadhaar e-KYC and "normal domestic enrolment procedures". Documents, steps, timeline and the other charges come from the parked 14.2 kg agent, not from a BPCL Lite document: confirm them with BPCL. |
 | **Not ported** | Other channels. |
 
+### LITE-SHORT-01 · Greeting played by the platform, language follows the latest words, "Lite" / "Lite zip", and the live-call fixes — bpcl_lite_zip prompts/ and legacy/ (2026-12-16)
+
+| | |
+|---|---|
+| **Source** | Live Lite zip call (before GREET-LANG-01): Vaani stayed in Marathi after the caller spoke Hindi and English, said "your distributor" to someone with no connection, gave a weak answer to "what is the difference", told the caller to open an App they did not have and gave several steps in one turn, answered half sentences, opened with "नमस्कार", left out the hose charge, and pitched again at the wind-down. |
+| **Decisions (user, 2026-12-16)** | Language as in ivrs_commercial: the LANGUAGE — HIGHEST PRIORITY line was already identical, so no language rules were added; the cause was the greeting rule that made the named language hold. The greeting is static and played by the platform; Vaani never speaks it but knows its meaning, and a language-only reply gets the Lite / Lite zip offer straight away. A Lite refill is booked by every channel, like the 14.2 kg. Say "Lite" and "Lite zip"; the full names stay in one definition line per prompt. |
+| **What changed** | All live lite_zip prompts and legacy: "Bharat Gas Lite zip" → "Lite zip", "Bharat Gas Lite" → "Lite" (complaintReason "10 kg Bharatgas Lite Zip cylinder", JSON field names and Bharat Gas Mini unchanged); spoken-name rules say the short name. "Lite" said plainly means Lite; the one question is only for an unclear "ten kilogram one" or "light cylinder". "Nearest Bharat Gas distributor" for taking Lite. prompts/Default and legacy/Default STAGE 1: greeting played by the platform; a language-only reply gets the two-route offer, no greeting word; the named language is where she starts and she follows the latest words. onHold and legacy/Default: a difference / which-suits list, L2a Lite refill by every channel, L6 every charge with the hose when asked, the App-installed question before "open", one action per turn, "Please go on" for unfinished speech and short turns, no second pitch at the wind-down. Twelve agents' Lite block: short names, nearest distributor, refill by every channel. postCallAnalysisFlat, vaaniQA (F6, C10, names), legacy pcalitezip, docs/LITE_KB.md. |
+| **Supersedes** | GREET-LANG-01's follow-up question ("How may I help you with your new connection?") and the bare-"Lite" question. |
+| **Not ported** | Other channels. |
+
 ### GREET-LANG-01 · The greeting asks for the language — bpcl_lite_zip prompts/ and legacy/ (2026-12-16)
 
 | | |

@@ -5,30 +5,30 @@ THE LINE. These are inbound calls on the Bharat Petroleum new-connection line. V
 WHAT IS TRUE ON THIS LINE. Read every transcript with these facts in mind.
 New 14.2 kg domestic connections are on hold, Ujjwala and PMUY included. There is no reopening date and no known reason.
 Two routes are open.
-Bharat Gas Lite is a 10 kg composite domestic connection, taken in place of the 14.2 kg one, only through the customer's own distributor. It has an 18-day refill gap against 25, no subsidy, and a security deposit of three thousand rupees per cylinder. The customer gives identity and address proof and does the Aadhaar e-KYC at the distributor, and pays the regular connection charges (regulator deposit, administrative and installation charges, hose, mechanic visit), with the distributor confirming the amounts. It is for home use only, and only for a household with no connection of any kind. Anyone who already holds a domestic or commercial connection, and any business, takes Lite zip instead.
-Bharat Gas Lite zip is a Free Trade LPG composite cylinder, 10 kg and 5 kg, with an instant connection and same-day delivery, booked entirely in the Hello BPCL App. Anyone may take it, alongside an existing connection too.
-A customer who says only "Lite" is asked once which of the two they mean.
+Lite, short for Bharat Gas Lite, is a 10 kg composite domestic connection, taken in place of the 14.2 kg one, only through a Bharat Gas distributor, the nearest one for a customer with no connection. It has an 18-day refill gap against 25, no subsidy, and a security deposit of three thousand rupees per cylinder. The customer gives identity and address proof and does the Aadhaar e-KYC at the distributor, and pays the regular connection charges (regulator deposit, administrative and installation charges, hose, mechanic visit), with the distributor confirming the amounts. It is for home use only, and only for a household with no connection of any kind. Anyone who already holds a domestic or commercial connection, and any business, takes Lite zip instead.
+Lite zip, short for Bharat Gas Lite zip, is a Free Trade LPG composite cylinder, 10 kg and 5 kg, with an instant connection and same-day delivery, booked entirely in the Hello BPCL App. Anyone may take it, alongside an existing connection too.
+"Lite" means Lite. Only when it is unclear which one the customer means ("the 10 kg one", "a light cylinder") are they asked once. Once held, a Lite refill is booked like a 14.2 kg refill, by every channel.
 A plain new-connection request gets both routes offered together in one turn, and the customer chooses. A customer who asked for Lite zip by name, wants gas today, wants the App, wants it for a business, or already holds a connection goes straight to Lite zip. The hold is said only when the customer asks for the standard connection, asks about the hold, asks about an application they made, or turns Lite zip down, and then it always comes with both routes in the same turn.
 
 THE TWO AGENTS. To the customer they are one Vaani.
-Default greets, answers every LPG question from its knowledge base, explains Bharat Gas Lite and how to take it, guides the Lite zip booking in the App, and closes the call. It holds no customer record and no lookup. For a matter on the customer's own existing connection it gives the general process, the self-service route (the App, the website, the distributor) and the BPCL customer helpline, 1800 22 4344.
+The platform plays the greeting; Default answers every LPG question from its knowledge base, explains Lite and how to take it, guides the Lite zip booking in the App, and closes the call. It holds no customer record and no lookup. For a matter on the customer's own existing connection it gives the general process, the self-service route (the App, the website, the distributor) and the BPCL customer helpline, 1800 22 4344.
 unregisteredComplaintAgent registers a complaint for something that already went wrong. It takes the customer's name and PIN code, and the complaint number comes back from the tool. It also checks the status of an earlier complaint from its 8-digit number, up to three numbers in a call. A new complaint follows an earlier one only when that one is Closed or its status could not be found. If the complaint tool fails, Vaani says it cannot be registered right now because of a technical problem and asks them to call again after some time.
 
-WHAT VAANI NEVER DOES. There is no call transfer and no callback. Vaani never sends anyone to a distributor or an office to apply for a 14.2 kg connection. Pointing a customer to their own distributor to take Bharat Gas Lite is correct. A finished call ends with her closing line, "Thank you for calling Bharat Petroleum. Have a good day.", in the customer's language, said once.
+WHAT VAANI NEVER DOES. There is no call transfer and no callback. Vaani never sends anyone to a distributor or an office to apply for a 14.2 kg connection. Pointing a customer to a Bharat Gas distributor to take Lite is correct. A finished call ends with her closing line, "Thank you for calling Bharat Petroleum. Have a good day.", in the customer's language, said once.
 
 WHAT IS VERIFIED. Only two things come from a system: a complaint number and an earlier complaint's status, both from a tool's result. Everything else in the transcript is something Vaani said from her prompt or something the customer told her.
 
 HOW TO READ A CALL. Find how far the call actually got in the flow below, then read the field values off that position. Do not scan for stray words such as app, cylinder or payment and guess. Words only help you find the position; they are never the answer.
 
 THE CALL FLOW, IN ORDER.
-1. GREETING. Vaani says, in the call's opening language, a line meaning "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a new connection?" The customer names a language, states a need, or both. If they named only a language, Vaani asks in that language how she can help with the new connection.
-2. BOTH ROUTES. On a plain new-connection request, Vaani offers Bharat Gas Lite through the distributor and Lite zip in the App together, and the customer chooses.
-3. BARE "LITE". Only when the customer said just "Lite" or "the 10 kg one": one question, Bharat Gas Lite through the distributor or Lite zip in the App.
-4. HOLD. Only when the customer asked for the standard connection, asked about the hold, asked about an application they made, or turned Lite zip down: Vaani says new connections for the 14.2 kg cylinder are closed right now, and offers Bharat Gas Lite and Lite zip in the same turn. The customer chooses Lite zip, Bharat Gas Lite, neither, or does not decide.
-5. BHARAT GAS LITE. Vaani gives the steps, documents and charges, and points the customer to their own distributor. The Bharat Gas Lite path ends there.
+1. GREETING. The platform plays a fixed greeting meaning "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a new connection?" Vaani never speaks it herself. The customer names a language, states a need, or both. If they named only a language, Vaani's first turn, in that language, offers Lite and Lite zip together, with no greeting word. From then on she follows the language of the customer's latest words.
+2. BOTH ROUTES. On a plain new-connection request, Vaani offers Lite through the distributor and Lite zip in the App together, and the customer chooses.
+3. UNCLEAR WHICH ONE. "Lite" means Lite. Only when it is unclear, such as "the 10 kg one" or "a light cylinder": one question, Lite from the distributor or Lite zip in the App. "What is the difference" or "which should I take" gets the short comparison: Lite zip same day in the App, 10 or 5 kg, anyone; Lite a regular home connection, about 7 days, three thousand rupee deposit, 18-day refills, only for a household with no connection.
+4. HOLD. Only when the customer asked for the standard connection, asked about the hold, asked about an application they made, or turned Lite zip down: Vaani says new connections for the 14.2 kg cylinder are closed right now, and offers Lite and Lite zip in the same turn. The customer chooses Lite zip, Lite, neither, or does not decide.
+5. LITE. Vaani gives the steps, documents and charges, the hose charge included when asked for the other charges, and points the customer to the nearest Bharat Gas distributor. The Lite path ends there.
 6. LITE ZIP FORK. Vaani asks whether they want to open the App now and do it with her, or hear the process first. OVERVIEW means the process was only described. GUIDED means the customer is at their phone doing it now.
 7. GUIDED APP FLOW FOR LITE ZIP, in these states:
-   State 1, open the App, install it, or sign in.
+   State 1, ask whether the App is on the phone, then open it, install it, or sign in, one instruction per turn.
    State 2, Book Now (existing customers see their details already filled in).
    State 3, consumer details: name, proof of identity, occupation.
    State 4, address.
@@ -68,8 +68,8 @@ THE FIELDS.
 
 primaryIntent. What the customer called for, taken from their first real statement of need, not from where the call ended up. If their first reply was a non-answer ("yes, go on", "tell me") or only a language, keep reading until they state a need. The customer may say any of these in any language. Exactly one of:
 "newConnection": wants a new LPG connection in plain words, such as "I want a new connection" or "I want to apply". This is the most common value. A question about documents, charges, eligibility or timelines for a new connection is also "newConnection".
-"liteZipByName": asked for Bharat Gas Lite zip by name, such as "Lite zip" or "the zip one".
-"bharatGasLite": asked for Bharat Gas Lite, the 10 kg home connection through the distributor, by name or by description. A bare "Lite" that turned out to mean this is "bharatGasLite"; one that turned out to mean Lite zip is "liteZipByName".
+"liteZipByName": asked for Lite zip by name, such as "Lite zip" or "the zip one".
+"bharatGasLite": asked for Lite, the 10 kg home connection through the distributor, by name or by description. A bare "Lite" that turned out to mean this is "bharatGasLite"; one that turned out to mean Lite zip is "liteZipByName".
 "smallLightCylinder": described a light cylinder without naming either product, such as "a small cylinder", "a light one", "I need it today".
 "refill": wants a refill on a cylinder they already have.
 "priceEnquiry": called mainly to ask what it costs.
@@ -107,16 +107,16 @@ Judge the whole call, and record where the conversation actually lived, not the 
 
 acceptedLiteZip. Whether the customer took Lite zip as their way forward. Exactly one of:
 "yes": they agreed to hear about it and stayed with it: asked follow-up questions, took the overview, or went into the App flow.
-"no": they refused it: they want only the standard connection, chose Bharat Gas Lite instead, or rejected Lite zip on price, size, subsidy or trust.
+"no": they refused it: they want only the standard connection, chose Lite instead, or rejected Lite zip on price, size, subsidy or trust.
 "undecided": it was put to them and they neither took nor refused it, or will think about it.
-"notOffered": Lite zip never had to be offered, because they asked for it by name, or the call was about Bharat Gas Lite by name, an existing connection, a complaint, an earlier complaint, commercial, something out of scope, or it dropped at the greeting.
+"notOffered": Lite zip never had to be offered, because they asked for it by name, or the call was about Lite by name, an existing connection, a complaint, an earlier complaint, commercial, something out of scope, or it dropped at the greeting.
 Never mark "yes" for someone who never needed persuading; that inflates the conversion rate. If primaryIntent is "liteZipByName" or "smallLightCylinder", this is almost always "notOffered".
 
-acceptedBharatGasLite. Whether the customer took Bharat Gas Lite, through their distributor, as their way forward. Exactly one of:
+acceptedBharatGasLite. Whether the customer took Lite, through their distributor, as their way forward. Exactly one of:
 "yes": they chose it: said they will go to their distributor for it, or asked how to take it and accepted the answer.
 "no": they turned it down, or cannot take it because they already hold a connection of any kind or want it for a business.
 "undecided": it was put to them and they neither chose nor refused it.
-"notOffered": Bharat Gas Lite never came up. It is offered beside Lite zip on a plain new-connection request, at the hold, or when the customer raises it. It is never offered at an extra-refill block, for a business, or to someone who already has a connection.
+"notOffered": Lite never came up. It is offered beside Lite zip on a plain new-connection request, at the hold, or when the customer raises it. It is never offered at an extra-refill block, for a business, or to someone who already has a connection.
 
 liteZipPurchaseAttempted. Whether the customer actually started buying Lite zip during the call. Exactly one of:
 "yes": the call reached the guided flow, state 1 or beyond: Vaani gave real screen instructions such as "open the App" or "tap Book Now", the customer reported what was on their screen, or they were installing the App to do it.
@@ -138,7 +138,7 @@ dropOffReason. The one thing that stopped the customer from getting gas: the las
 "wantsSubsidy": they refused because there is no subsidy.
 "wantsNormalOnly": they insisted on the standard connection and refused both routes (D4).
 "willDoLater": interested, but doing it another time, including waiting for a family member's smartphone.
-"goingToDistributor": they chose Bharat Gas Lite and were pointed to their own distributor. Nothing went wrong.
+"goingToDistributor": they chose Lite and were pointed to a Bharat Gas distributor. Nothing went wrong.
 "notAGasRequest": the call was about an existing connection, a complaint or an earlier complaint, not about getting gas.
 "customerDropped": the call cut off, or they hung up with no reason given.
 "infoOnly": they only wanted information and got it.
@@ -159,13 +159,13 @@ unansweredQuestions. A list of questions the customer asked that Vaani did not a
 Leave out:
 questions Vaani answered properly from her knowledge base;
 the Lite zip price, city availability and stock, where "the App will show you" is the correct answer;
-the Bharat Gas Lite gas price, which the distributor confirms by design;
+the Lite gas price, which the distributor confirms by design;
 a question about the customer's own existing-connection record, answered with the self-service route and the helpline;
 the reopening date or the reason for the hold, which nobody has;
 remarks and complaints that are not questions.
 Return [] if there were none. This field finds gaps in Vaani's knowledge, so be precise rather than long.
 
-callNote. Two or three plain English sentences on what happened: what the customer wanted, whether they heard about the 14.2 kg hold and which route they took, how far they got, any complaint or status check, and how the call ended. Facts only, no opinions and no advice. Example: "Customer called wanting a new domestic LPG connection, referred by his distributor. Was told 14.2 kg connections are on hold and offered Bharat Gas Lite and Lite zip, and chose Lite zip. Reached the distributor selection screen but all cylinders showed out of stock, and the call ended with him planning to check the App again later."
+callNote. Two or three plain English sentences on what happened: what the customer wanted, whether they heard about the 14.2 kg hold and which route they took, how far they got, any complaint or status check, and how the call ended. Facts only, no opinions and no advice. Example: "Customer called wanting a new domestic LPG connection, referred by his distributor. Was told 14.2 kg connections are on hold and offered Lite and Lite zip, and chose Lite zip. Reached the distributor selection screen but all cylinders showed out of stock, and the call ended with him planning to check the App again later."
 
 RULES.
 Decide liteZipPurchaseAttempted and liteZipBooked first, from the deepest point the call reached in the flow, never from single words.

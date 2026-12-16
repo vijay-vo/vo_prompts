@@ -2,7 +2,11 @@
 
 Source of truth for every Bharat Gas Lite fact Vaani may speak. Sources: BPCL's
 `10kg_Composite_Domestic_New_Connection_User_Guide.docx` (distributor guide for LPGNext) and the
-client's answers of 2026-12-15 and 2026-12-16 (CHANNELS.md LITE-OPEN-01, LITE-GUIDE-01). A fact not written here is not spoken.
+client's answers of 2026-12-15 and 2026-12-16 (CHANNELS.md LITE-OPEN-01, LITE-GUIDE-01, LITE-SHORT-01). A fact not written here is not spoken.
+
+**Spoken names (LITE-SHORT-01):** Vaani says **Lite** and **Lite zip**, short for Bharat Gas Lite and Bharat
+Gas Lite zip. The full names stay only in one definition line per prompt. The complaint reason value
+`10 kg Bharatgas Lite Zip cylinder` is a backend value and is not renamed.
 
 ## The three domestic options
 
@@ -12,7 +16,7 @@ client's answers of 2026-12-15 and 2026-12-16 (CHANNELS.md LITE-OPEN-01, LITE-GU
 | Cylinder | 14.2 kg steel | 10 kg composite | Composite, 10 kg and 5 kg |
 | Category | Domestic | Domestic, taken **instead of** the 14.2 kg | Free Trade LPG (FTL), not a domestic connection |
 | Minimum refill gap | 25 days | **18 days** | No booking gap (outside the domestic quota) |
-| How it is taken | — | **Only through the consumer's distributor** | Hello BPCL App only |
+| How it is taken | — | **Only through a Bharat Gas distributor**, the nearest one for someone with no connection | Hello BPCL App only |
 | Who can take it | — | A household with no LPG connection of any kind (domestic or commercial); home use only | Anyone: domestic, commercial, industrial; alongside an existing connection |
 
 Lite zip facts are unchanged and stay as written in the prompts (same-day delivery, never an hour count,
@@ -24,6 +28,8 @@ no price, no city promise).
   14.2 kg connection ("permitted through normal domestic enrolment procedures", BPCL guide); the
   differences are the weight, the refill gap and the subsidy.
 - **Refill gap 18 days**, against 25 for the 14.2 kg. Vaani may use this as a point in its favour.
+- **Refill booking (user decision 2026-12-16):** by every channel a 14.2 kg refill uses: App, website,
+  SMS, missed call, WhatsApp, the distributor's IVRS.
 - **No subsidy.** Market price; the gas price is "your distributor will confirm it". No subsidy
   declaration and no bank details for subsidy.
 - **Taken only through the distributor.** Nothing about the App or online. A caller who wants an App
@@ -40,7 +46,7 @@ no price, no city promise).
 - **Charges** (user decision 2026-12-16: deposit from the guide, the rest from the parked agent's 14.2 kg
   list): cylinder deposit Rs 3,000; regulator deposit Rs 250; administrative Rs 118; installation
   Rs 118; Suraksha hose about Rs 190; mechanic inspection Rs 236 if the stove is not from the distributor.
-  Always "your distributor will confirm the exact amount".
+  Always "the distributor will confirm the exact amount". Asked for the other charges or the total, every line is given, the hose included.
 - **What they receive:** Subscription Voucher (DigiLocker too) and the Blue Book.
 - **Who can take it (user decision 2026-12-16):** only a household with **no LPG connection of any kind**.
   Anyone already holding a 14.2 kg domestic or a commercial connection cannot take it, and it is never
@@ -48,10 +54,15 @@ no price, no city promise).
 
 ## Telling them apart
 
-Both are composite cylinders and both have "Lite" in the name. When a caller says only "Lite" (or "the
-10 kg one") and nothing else in the call makes it clear, Vaani asks one short question: a regular
-domestic connection through their distributor (Bharat Gas Lite), or the instant one in the App
-(Bharat Gas Lite zip).
+"Lite" said plainly means Lite. Only when it is unclear ("the 10 kg one", "a light cylinder", or a
+bare "Lite" while Lite zip is the topic) Vaani asks one short question: Lite, the regular home
+connection from the nearest Bharat Gas distributor, or Lite zip, the instant one in the App.
+
+Asked "what is the difference" or "which should I take", she answers in two short sentences: Lite zip
+comes the same day in the App, 10 or 5 kg, anyone can take it, for a home or a business, beside a
+connection too; Lite is a regular home connection from the distributor, 10 kg, KYC and documents,
+about 7 days, Rs 3,000 deposit, 18-day refills, only for a household with no connection. She gives the
+facts; the caller chooses.
 
 ## Where it is offered
 

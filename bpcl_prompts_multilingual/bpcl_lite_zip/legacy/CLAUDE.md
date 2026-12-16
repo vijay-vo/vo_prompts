@@ -38,17 +38,18 @@ Bharat Gas Lite, Lite zip, complaint and complaint-status procedures — is the 
   `bpcl_complaint_status` to it.
 
 Routing back to `Default` is deliberate: there is no `routingAgent`. `Default` reads the conversation
-history, not a handoff block, and greets only if the call shows no greeting yet.
+history, not a handoff block, and never greets: the platform plays the greeting.
 
 ## The greeting
 
 > "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
 
 Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
-new connection?" (user decision 2026-12-16, GREET-LANG-01; the same line as `prompts/Default`). A reply
-that is only a language gets "How may I help you with your new connection?" in that language. A plain
-"new connection" gets Bharat Gas Lite and Lite zip offered together (LITE-GUIDE-01), and the hold
-stays reactive.
+new connection?" (user decision 2026-12-16, GREET-LANG-01; the same line as `prompts/Default`). The
+platform plays it; `Default` never speaks it but knows its meaning (LITE-SHORT-01). A reply that is only a
+language gets Lite and Lite zip offered together in that language, with no greeting word, and so does a
+plain "new connection" (LITE-GUIDE-01); the hold stays reactive. The named language is where she starts;
+after that she follows the caller's latest words.
 
 ## The helpline
 
