@@ -2326,3 +2326,11 @@ separately, and no size signal will ever reveal it.
 | **What changed** | newConnectionAgent_onHold and legacy/Default: §8 rewritten (both routes together, four situations); §13-L becomes the full Bharat Gas Lite guide (steps, documents, temporary address, charges, timeline, SV/Blue Book, stove, eligibility, application reference); the documents worked shape, the old-process ban, §12 item 5, §13-C, the amount rules and reminders follow. Eleven agents with the Bharat Gas Lite block, both unregisteredComplaintAgents and prompts/Default MODULE L carry the new eligibility. postCallAnalysisFlat, vaaniQA and legacy pcalitezip judge the both-routes offer and the Bharat Gas Lite guidance as correct. docs/LITE_KB.md updated. |
 | **BPCL source mismatch** | The guide gives only the deposit, Aadhaar e-KYC and "normal domestic enrolment procedures". Documents, steps, timeline and the other charges come from the parked 14.2 kg agent, not from a BPCL Lite document: confirm them with BPCL. |
 | **Not ported** | Other channels. |
+
+### GREET-LANG-01 · The greeting asks for the language — bpcl_lite_zip prompts/ and legacy/ (2026-12-16)
+
+| | |
+|---|---|
+| **Line (user's wording)** | "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नया कनेक्शन लेने में आपकी किस भाषा में सहायता करूँ?" — meaning "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a new connection?" Replaces the Lite zip greeting in prompts/ and the new-connection greeting in legacy/. |
+| **Follow-up** | A reply that is only a language: Vaani switches to it and asks "How may I help you with your new connection?" in that language, no second greeting. A reply carrying the need goes straight to it. |
+| **Files** | prompts/Default STAGE 1, legacy/Default STAGE 1, postCallAnalysisFlat first-line marker, vaaniQA C10, legacy pcalitezip flow and primaryIntent. The platform's configured first message must be changed to this line too. |

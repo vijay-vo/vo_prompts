@@ -42,9 +42,13 @@ history, not a handoff block, and greets only if the call shows no greeting yet.
 
 ## The greeting
 
-Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. How may I help you with your new
-connection?" (user decision 2026-12-16). Opening on a new connection decides nothing: Lite zip stays
-the default for a plain "new connection", and the hold stays reactive.
+> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नया कनेक्शन लेने में आपकी किस भाषा में सहायता करूँ?"
+
+Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
+new connection?" (user decision 2026-12-16, GREET-LANG-01; the same line as `prompts/Default`). A reply
+that is only a language gets "How may I help you with your new connection?" in that language. A plain
+"new connection" gets Bharat Gas Lite and Lite zip offered together (LITE-GUIDE-01), and the hold
+stays reactive.
 
 ## The helpline
 

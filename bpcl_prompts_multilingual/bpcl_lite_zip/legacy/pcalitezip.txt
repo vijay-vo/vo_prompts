@@ -31,8 +31,9 @@ Do NOT scan for stray keywords ("app", "cylinder", "payment") and guess. Identif
 
 ```
 GREETING    "Hello, welcome to Bharat Petroleum. My name is Vaani.
-             How may I help you with your new connection?"
-            → the customer states a need (new connection / Lite zip /
+             In which language may I help you take a new connection?"
+            → the customer names a language (Vaani then asks how she can help
+              with the new connection, in that language) and/or states a need (new connection / Lite zip /
               Bharat Gas Lite / a bare "Lite" / an existing connection /
               a complaint / an earlier complaint / other)
 
@@ -118,7 +119,7 @@ Return a single clean JSON object. No markdown, no backticks, no explanation out
 ### **primaryIntent**
 What the customer actually called for. Read this from the customer's FIRST substantive statement of need — not from where the call ended up.
 
-Vaani opens with the greeting above. The customer's answer to it is your source. If they answered with a non-answer ("yes, go on", "tell me"), keep reading until they state a need. Customer phrases below are given as their meaning; they may say them in any language.
+Vaani opens with the greeting above. The customer's answer to it is your source. If they answered with a non-answer ("yes, go on", "tell me") or only a language, keep reading until they state a need. Customer phrases below are given as their meaning; they may say them in any language.
 
 Exactly one of:
 - `"newConnection"` — wants a standard new LPG connection. "I want a new connection", "I want to take a gas connection", "I want to apply". **This is the most common value.**

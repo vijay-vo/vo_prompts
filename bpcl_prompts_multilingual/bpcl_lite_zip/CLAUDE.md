@@ -16,23 +16,27 @@ two cannot drift apart. Shared truth for every channel is in [../CLAUDE.md](../C
 
 ---
 
-## The one difference from IVRS: the greeting opens on Lite zip
+## The one difference from IVRS: the greeting asks the language and opens on a new connection
 
-`Default` STAGE 1 keeps the Lite zip greeting, because that is what most callers here want:
+`Default` STAGE 1 (since 2026-12-16, CHANNELS.md GREET-LANG-01; the same line is in `legacy/Default.txt`):
 
-> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं आपकी लाइट ज़िप कनेक्शन लेने में कैसे सहायता कर सकती हूँ?"
+> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नया कनेक्शन लेने में आपकी किस भाषा में सहायता करूँ?"
+
+Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
+new connection?" A reply that is only a language gets one question in that language, "How may I help
+you with your new connection?", never a second greeting.
 
 IVRS moved to a neutral greeting on 2026-09-29 (CHANNELS.md IVRS-GREET-01), along with the
 "most consumers on this line are calling about Lite zip" framing that went with it. **This channel
-keeps both.** Opening on Lite zip still decides nothing: Vaani routes on what the caller actually
+keeps the framing.** Opening on a new connection still decides nothing: Vaani routes on what the caller actually
 says, so a refill, delivery or payment caller is routed as usual.
 
 The greeting shows up in three files, and all three differ from IVRS:
 - `Default/Default.txt`: STAGE 1 and the THEN WAIT line after it.
 - `postCallAnalysis/postCallAnalysisFlat.txt`: "VAANI'S OWN FIRST LINE IS HER GREETING". It marks where the
   IVR recording ends and Vaani begins, so it has to be the line Vaani actually speaks.
-- `postCallAnalysis/vaaniQA.txt`: C10. It accepts the Lite zip greeting only, said once with nothing added
-  (strict greeting, 2026-10-16).
+- `postCallAnalysis/vaaniQA.txt`: C10. It accepts this greeting only, said once with nothing added
+  (strict greeting, 2026-10-16), and the language follow-up question as correct.
 
 Any other difference from IVRS is a drift bug.
 
