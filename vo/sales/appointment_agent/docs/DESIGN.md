@@ -773,8 +773,14 @@ The calendar integration now works as designed (user). `default/default.txt` is 
 Ruchika AI Avatar, Hinglish rule, priorContext first sentence, problem question from the note/industryPitch/industry,
 KB-only answers, how-we-got-your-number, short knowledge base). Only the yes to THE ASK differs: THE TIME and THE BOOKING
 use getAvailableSlots and bookAppointment, with one short BOOKING block for the tool rules.
-- bookAppointment takes ONLY startTime (HH:MM of the chosen option). appointmentNotes is gone: the platform backend
-  manages everything else (user). getAvailableSlots keeps preferredDay and preferredTime ("not available" when unnamed).
+- bookAppointment takes startTime (HH:MM of the chosen option) and appointmentNotes (one English line: their problem in
+  their words, any colleague, anything for Ruchika to cover, a request for another invite email; the need from
+  priorContext when they gave none; else "none"). The service writes the notes into the event description.
+  getAvailableSlots keeps preferredDay and preferredTime ("not available" when unnamed). On a yes she checks at once and
+  offers the earliest times, as the old calendar prompt did.
 - When booking cannot finish (second bookAppointment Failure, calendar or booking error, three checks with no time),
   she says the calendar link comes on WhatsApp and email right after the call, as in link_only.
-- `pca/pca.txt` (calendar PCA) is not changed in this pass.
+- `pca/pca.txt` rewritten on the link_only PCA: same fields plus `bookingFailed`; {{bookedTime}} stays the only proof of
+  a booking; no whatsappMessage/emailSubject/emailMessage any more, only `personalline` (booked, bookingFailed,
+  callbackLater) for the Meta templates. bookingFailed takes the calendar-link template. A "your call is booked"
+  template does not exist yet (open).
