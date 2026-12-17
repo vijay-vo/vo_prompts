@@ -2419,3 +2419,11 @@ separately, and no size signal will ever reveal it.
 | **Greeting** | "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। यह कॉल रिकॉर्ड की जा रही है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?" Meaning: "Hello, welcome to Bharat Petroleum. This call is being recorded. My name is Vaani. In which language may I help you take a new connection?" The platform's first message must be changed to it. |
 | **What** | The greeting's meaning updated in prompts/Default STAGE 1, legacy/Default, postCallAnalysisFlat, vaaniQA C10 (the recording notice is one of the greeting's own words, not something added), legacy/pcalitezip and both CLAUDE.md files. A CALL RECORDING (REC-01) line right after the who-are-you answer in every live-call agent in prompts/ and legacy/: asked whether the call is recorded, she says yes; a consumer who does not want it is told every call on this line is recorded and that she is there to help, and they decide whether to go on. |
 | **Not changed** | contact_center, CRC and ivrs_commercial: their greetings are unchanged. |
+
+### STEP-WAIT-02 · The close question defined by its meaning, asked once — bpcl_lite_zip legacy only (2026-12-17)
+
+| | |
+|---|---|
+| **Source** | Live call after STEP-WAIT-01, 2026-12-17: Vaani stopped saying "any other L P G related help?" at the end of answers but ended two answers with "anything more about Lite zip?" instead, then asked the real close question after the caller's no. User chose option B (keep the close question, define it by meaning) over closing on the wind-down alone as the VO link_only agent does. |
+| **What** | `legacy/Default.txt` and `legacy/unregisteredComplaintAgent.txt`, ONE STEP, THEN WAIT: any question asking whether they want anything more, on any topic, is the close question and waits for the consumer's wind-down; a turn that answers ends with a question only to have them choose between the options just given or to ask for what she needs to help; after a no to any close question the next turn is the closing line on callhangup. LAST CHECK gains one line for it. |
+| **Not yet** | `prompts/` and the other channels, until tested live. |
