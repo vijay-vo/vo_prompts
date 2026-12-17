@@ -2394,3 +2394,11 @@ separately, and no size signal will ever reveal it.
 | **Removed** | `prompts/newConnectionAgent/newConnectionAgent.txt` in bpcl_contact_center, bpcl_lite_zip and bpcl_showroom_crc: the old Hindi prompt, each carrying a NOT DEPLOYED banner pointing at `newConnectionAgent_onHold.txt`. |
 | **Renamed** | `newConnectionAgent_onHold.txt` → `newConnectionAgent.txt` in the same three folders; contents unchanged. Older ledger rows that say `newConnectionAgent_onHold` mean this file. |
 | **Not changed** | ivrs_commercial's `newConnectionAgent.txt`: it is that channel's live prompt, and the channel has no `_onHold` file. |
+
+### FMT-01 · One paragraph per line, as in the delivery and connection agents — newConnectionAgent in every channel, bpcl_lite_zip legacy/Default, and blank lines everywhere (2026-12-17)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-17: newConnectionAgent (and legacy/Default, built from it) was hard-wrapped at about 80 characters, every line break a wasted newline; some prompts had two or three blank lines in a row. The delivery and connection agents are the pattern. |
+| **What** | newConnectionAgent.txt in bpcl_contact_center, bpcl_lite_zip, bpcl_showroom_crc and ivrs_commercial, and bpcl_lite_zip/legacy/Default.txt: each paragraph and each list item joined onto one line, the hanging indents dropped, the ═══ / ─── separator lines removed, at most one blank line in a row. Headings, bullets, numbered and lettered items, → sub-lines and indented list items stay on their own lines. Then every prompt in those four channels: no more than one blank line in a row, separator-only lines removed. |
+| **Check** | Scripted, and each file's word sequence before and after is identical apart from the removed separator lines. No wording changed. |
