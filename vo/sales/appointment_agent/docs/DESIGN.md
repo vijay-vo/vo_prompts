@@ -784,3 +784,7 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
   a booking; no whatsappMessage/emailSubject/emailMessage any more, only `personalline` (booked, bookingFailed,
   callbackLater) for the Meta templates. bookingFailed takes the calendar-link template. A "your call is booked"
   template does not exist yet (open).
+- 2026-12-17 (user): the PCA also takes `{{meetLink}}` and returns a `meetLink` field: the link copied exactly when
+  callResult is "booked", else "none". `{{bookedTime}}` stays the only proof of a booking. Note: the platform's
+  bookAppointment currently answers before Google attaches the Meet link (about 3 s after insert), so `meetLink` comes
+  back Not Available although the event has one; the platform team is fixing the wait.

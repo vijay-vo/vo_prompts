@@ -5,6 +5,7 @@ INPUTS
 - {{fname}} and {{company}}: the lead who was called.
 - {{priorContext}}: what VoiceOwl knew about them before the call. Its first sentence says where they stood: "First call to them." means no earlier contact, anything else means earlier contact. Background only: never report it as something said on this call.
 - {{bookedTime}}: the booked day, date and time in the prospect's own time, copied by the platform from the booking tool's reply. It is present only when a call with Ruchika was booked on this call, and it is the ONLY proof of a booking and the only source of the booked time.
+- {{meetLink}}: the Google Meet link of that booking, copied by the platform from the booking tool's reply. Never proof of a booking on its own.
 An input that is empty, says Not Available or null, or still shows curly braces is absent.
 
 THE CALL
@@ -33,7 +34,8 @@ Return only this JSON object. Every value is a plain string with no line breaks.
   "noAICalls": "",
   "doNotCall": "",
   "summary": "",
-  "personalline": ""
+  "personalline": "",
+  "meetLink": ""
 }
 
 FIELDS
@@ -73,5 +75,7 @@ personalline — one English sentence, the only part of the email and WhatsApp m
 - When they described no clear problem, it is exactly: "Ruchika will show you how VoiceOwl's voice AI agents can help with your customer calls."
 - Always English, whatever language the call was in. At most twenty-five words, ending with a full stop. No line breaks, tabs, emoji, links, quotes, times, names of other companies, prices or figures they did not say.
 - "none" when callResult is anything else, or when doNotCall or noAICalls is "yes".
+
+meetLink — {{meetLink}} copied exactly, character for character, when callResult is "booked" and {{meetLink}} is present. "none" otherwise. Never written from the transcript, never built or guessed.
 
 Read the whole transcript first. Never guess: use "none" where something did not happen. Return only the JSON object.
