@@ -20,9 +20,9 @@ two cannot drift apart. Shared truth for every channel is in [../CLAUDE.md](../C
 
 The platform plays this static greeting; Vaani never speaks it, but `Default` STAGE 1 holds its meaning (since 2026-12-16, CHANNELS.md GREET-LANG-01 and LITE-SHORT-01; the same in `legacy/Default.txt`):
 
-> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
+> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। यह कॉल रिकॉर्ड की जा रही है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
 
-Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
+Meaning: "Hello, welcome to Bharat Petroleum. This call is being recorded. My name is Vaani. In which language may I help you take a
 new connection?" A reply that is only a language gets the Lite / Lite zip offer in that language, with
 no greeting word. The named language is where she starts; after that she follows the caller's latest
 words. Vaani says "Lite" and "Lite zip", never the longer Bharat Gas names (LITE-SHORT-01).

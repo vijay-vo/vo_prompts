@@ -42,9 +42,9 @@ history, not a handoff block, and never greets: the platform plays the greeting.
 
 ## The greeting
 
-> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
+> "नमस्ते, भारत पेट्रोलियम में आपका स्वागत है। यह कॉल रिकॉर्ड की जा रही है। मेरा नाम वाणी है। मैं नए कनेक्शन लेने में आपकी किस भाषा में सहायता कर सकती हूँ?"
 
-Meaning: "Hello, welcome to Bharat Petroleum. My name is Vaani. In which language may I help you take a
+Meaning: "Hello, welcome to Bharat Petroleum. This call is being recorded. My name is Vaani. In which language may I help you take a
 new connection?" (user decision 2026-12-16, GREET-LANG-01; the same line as `prompts/Default`). The
 platform plays it; `Default` never speaks it but knows its meaning (LITE-SHORT-01). A reply that is only a
 language gets Lite and Lite zip offered together in that language, with no greeting word, and so does a
