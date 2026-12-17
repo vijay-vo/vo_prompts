@@ -2402,3 +2402,11 @@ separately, and no size signal will ever reveal it.
 | **Source** | User, 2026-12-17: newConnectionAgent (and legacy/Default, built from it) was hard-wrapped at about 80 characters, every line break a wasted newline; some prompts had two or three blank lines in a row. The delivery and connection agents are the pattern. |
 | **What** | newConnectionAgent.txt in bpcl_contact_center, bpcl_lite_zip, bpcl_showroom_crc and ivrs_commercial, and bpcl_lite_zip/legacy/Default.txt: each paragraph and each list item joined onto one line, the hanging indents dropped, the ═══ / ─── separator lines removed, at most one blank line in a row. Headings, bullets, numbered and lettered items, → sub-lines and indented list items stay on their own lines. Then every prompt in those four channels: no more than one blank line in a row, separator-only lines removed. |
 | **Check** | Scripted, and each file's word sequence before and after is identical apart from the removed separator lines. No wording changed. |
+
+### STEP-WAIT-01 · ONE STEP, THEN WAIT at the top; the close question no longer tacked onto answers — bpcl_lite_zip legacy only (2026-12-17)
+
+| | |
+|---|---|
+| **Source** | Live call on the legacy Lite zip line, 2026-12-17: three of Vaani's four answers ended with "Do you need any other L P G related help?" while the caller was still asking about their topic. CLOSE-01 already forbade it, but it sat at line 739 of 788, and the prompt quoted the forbidden question three times. Same fix as the VO appointment link_only agent (a47ac96). |
+| **What** | `legacy/Default.txt` and `legacy/unregisteredComplaintAgent.txt`: a ONE STEP, THEN WAIT — HIGHEST PRIORITY block right after YOU HEAR ONLY WHAT THEY SAY (a turn answers, asks one question or closes; an answer ends with the answer; the close question is its own turn, only after the consumer's own wind-down). LAST CHECK gains one line: a turn that answers what they asked ends with that answer. CLOSE-01 keeps only its positive rule: the quoted "do you need any other help" and "anything else?" examples are gone. Default's §23 reminder points to §22 step 1 instead of quoting the close question again, so it is quoted once per file. |
+| **Not yet** | `prompts/` and the other channels are unchanged until this is tested live on the legacy line. Until then this is an intended difference from `prompts/`. |
