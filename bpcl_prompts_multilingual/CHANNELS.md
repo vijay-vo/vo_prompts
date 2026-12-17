@@ -2385,3 +2385,12 @@ separately, and no size signal will ever reveal it.
 | **Not stated (BPCL_QUESTIONS.md 80-82)** | Any commercial limit on Lite zip (the domestic two a month / two at a time is never said); whether an App order shows on the commercial consumer number; GST input credit on its bill. |
 | **Open for the platform** | unregisteredComplaintAgent's seven commercial complaintReason values have no Lite zip value; the domestic "10 kg Bharatgas Lite Zip cylinder" was not added because the commercial backend may not accept it. |
 | **Seen, not changed** | bpcl_lite_zip and CRC §13-C say a full commercial connection cannot be applied for online and is applied for at the distributor; COMMERCIAL_KB.md says it is requested on commerciallpg.in. Untested live. |
+
+### NCA-CLEAN-01 · Parked newConnectionAgent.txt removed; newConnectionAgent_onHold.txt becomes newConnectionAgent.txt — bpcl_contact_center, bpcl_lite_zip, bpcl_showroom_crc (2026-12-17)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-17: the parked newConnectionAgent.txt was never used. |
+| **Removed** | `prompts/newConnectionAgent/newConnectionAgent.txt` in bpcl_contact_center, bpcl_lite_zip and bpcl_showroom_crc: the old Hindi prompt, each carrying a NOT DEPLOYED banner pointing at `newConnectionAgent_onHold.txt`. |
+| **Renamed** | `newConnectionAgent_onHold.txt` → `newConnectionAgent.txt` in the same three folders; contents unchanged. Older ledger rows that say `newConnectionAgent_onHold` mean this file. |
+| **Not changed** | ivrs_commercial's `newConnectionAgent.txt`: it is that channel's live prompt, and the channel has no `_onHold` file. |
