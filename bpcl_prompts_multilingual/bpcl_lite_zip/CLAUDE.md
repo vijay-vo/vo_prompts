@@ -7,7 +7,7 @@ The difference is who calls: **most callers on this line are asking about Bharat
 **Since 2026-09-29 ([../CHANNELS.md](../CHANNELS.md) LZ-01) this channel is a copy of IVRS:** the same
 15 agents plus `unregisteredComplaintAgent`, the same post-call set, the same tools, the same
 escalation (no human transfer), the same persona and the same Lite zip ownership by
-`newConnectionAgent_onHold`. It was copied byte for byte from `bpcl_contact_center/prompts/` and
+`newConnectionAgent`. It was copied byte for byte from `bpcl_contact_center/prompts/` and
 `docs/`.
 
 **Read [`../bpcl_contact_center/CLAUDE.md`](../bpcl_contact_center/CLAUDE.md) first.** Every rule in it
@@ -54,12 +54,12 @@ It is two agents only, and every detail comes from `prompts/`:
 
 | File | Built from |
 |---|---|
-| `legacy/Default.txt` | `prompts/newConnectionAgent/newConnectionAgent_onHold.txt`, made the first agent: greeting, existing-connection knowledge (§13-E) with the customer helpline for the consumer's own record, one switch target `unregisteredComplaintAgent` |
+| `legacy/Default.txt` | `prompts/newConnectionAgent/newConnectionAgent.txt`, made the first agent: greeting, existing-connection knowledge (§13-E) with the customer helpline for the consumer's own record, one switch target `unregisteredComplaintAgent` |
 | `legacy/unregisteredComplaintAgent.txt` | `prompts/unregisteredComplaintAgent/unregisteredComplaintAgent.txt`, switch target `Default` instead of `routingAgent` |
 | `legacy/pcalitezip.txt` | Its own post-call analyser |
 | `legacy/CLAUDE.md` | Its channel contract |
 
-**A change to `newConnectionAgent_onHold`, to Default's knowledge, or to `unregisteredComplaintAgent`
+**A change to `newConnectionAgent`, to Default's knowledge, or to `unregisteredComplaintAgent`
 lands in `legacy/` too, in the same session.**
 
 ## `genericInfoComplaintAgent_v2.txt` — a test candidate, NOT deployed (2026-10-28)

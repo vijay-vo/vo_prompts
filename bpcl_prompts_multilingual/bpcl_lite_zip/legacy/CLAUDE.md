@@ -17,7 +17,7 @@ pcalitezip.txt                   post-call analysis (runs after the call, on the
 
 | File | Source in `../prompts/` | What differs, and why |
 |---|---|---|
-| `Default.txt` | `newConnectionAgent/newConnectionAgent_onHold.txt` | It is the first agent: STAGE 1 greeting, no `handoffSummary`. One switch target, `unregisteredComplaintAgent`. Existing-connection topics are answered here (§13-E, from `Default/Default.txt` and `unregisteredComplaintAgent.txt`) with the customer helpline for the consumer's own record (§7, §19). The extra-refill block is delivered here, Lite zip only. |
+| `Default.txt` | `newConnectionAgent/newConnectionAgent.txt` | It is the first agent: STAGE 1 greeting, no `handoffSummary`. One switch target, `unregisteredComplaintAgent`. Existing-connection topics are answered here (§13-E, from `Default/Default.txt` and `unregisteredComplaintAgent.txt`) with the customer helpline for the consumer's own record (§7, §19). The extra-refill block is delivered here, Lite zip only. |
 | `unregisteredComplaintAgent.txt` | `unregisteredComplaintAgent/unregisteredComplaintAgent.txt` | Switch target `Default` instead of `routingAgent`; no number-lookup path, because this design has no `getConsumerDetails`. |
 
 Everything else — language, closing line in `callhangup`'s `preToolMessage`, tool-turn rules, the hold,
@@ -59,7 +59,7 @@ Lite zip, an emergency (1906), a problem to take up (that is a complaint), or a 
 
 ## Before you edit
 
-1. **A change to `prompts/newConnectionAgent_onHold`, to `prompts/Default`'s knowledge, or to
+1. **A change to `prompts/newConnectionAgent`, to `prompts/Default`'s knowledge, or to
    `prompts/unregisteredComplaintAgent` lands here too, in the same session.** Port it into the
    matching section; only the differences in the table above are intended.
 2. A change made here first lands in `prompts/` too, unless it concerns the table above.

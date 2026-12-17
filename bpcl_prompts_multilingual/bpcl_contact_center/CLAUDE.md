@@ -197,7 +197,7 @@ then, a fix to the deployed agent goes into v2 too, or the ledger says why not.
 
 ## Bharat Gas Lite zip — `newConnectionAgent` owns it (2026-09-24)
 
-`newConnectionAgent` (`newConnectionAgent_onHold.txt`) is the **Bharat Gas Lite zip specialist**, and
+`newConnectionAgent` (`newConnectionAgent.txt`) is the **Bharat Gas Lite zip specialist**, and
 that is now the larger half of its job. Lite zip is the default for anyone asking for gas, a
 cylinder or a connection; the 14.2 kg closure is a **reactive** block that never opens a call and
 never travels without the lite zip pivot. It owns the product facts, the Q&A-versus-guided mode

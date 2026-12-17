@@ -15,7 +15,7 @@ shared truth that must stay identical across all three channels lives in [../CLA
 
 ## What makes this channel different
 
-- **`calltransfer` exists, after the complaint.** The ten leaves, `newConnectionAgent_onHold`,
+- **`calltransfer` exists, after the complaint.** The ten leaves, `newConnectionAgent`,
   `routingAgent` and `unregisteredComplaintAgent` hold it and invoke it themselves, only at T1–T4
   (see CLAUDE.md), with no text on the transfer turn and one attempt per call. `Default`,
   `emergencyAgent` and `getConsumerDetails` never transfer.
@@ -56,9 +56,9 @@ related agents; the **file name** is the agent, not the folder. `agentName` valu
 | [paymentAgent/](prompts/paymentAgent/) | `paymentAgent` — payment, refund, overcharge |
 | [subsidyAgent/](prompts/subsidyAgent/) | `subsidyAgent` — subsidy / DBTL / PAHAL |
 | [connectionServicesAgent/](prompts/connectionServicesAgent/) | `connectionServicesAgent` — KYC, address, mobile, name, surrender, portability, PNG |
-| [newConnectionAgent/](prompts/newConnectionAgent/) | `newConnectionAgent_onHold` — **the LIVE prompt**, the 14.2 kg hold. `newConnectionAgent.txt` is **PARKED — do not ship**: it is the full journey, retained for restoration, and still carries Hindi/CRC/transfer conversion debt (see its header) |
+| [newConnectionAgent/](prompts/newConnectionAgent/) | `newConnectionAgent` (`newConnectionAgent.txt`) — the 14.2 kg hold, Bharat Gas Lite and Lite zip. The old full-journey prompt was removed (CHANNELS.md NCA-CLEAN-01). |
 | [genericInfoComplaintAgent/](prompts/genericInfoComplaintAgent/) | `genericInfoComplaintAgent` — catch-all |
-| [unregisteredComplaintAgent/](prompts/unregisteredComplaintAgent/) | `unregisteredComplaintAgent` — activated by the platform when identification found no record, or switched to by `newConnectionAgent_onHold` for a grievance or an earlier complaint's status; holds the KB, the unregistered-complaint tools, `bpcl_complaint_status` and `calltransfer` |
+| [unregisteredComplaintAgent/](prompts/unregisteredComplaintAgent/) | `unregisteredComplaintAgent` — activated by the platform when identification found no record, or switched to by `newConnectionAgent` for a grievance or an earlier complaint's status; holds the KB, the unregistered-complaint tools, `bpcl_complaint_status` and `calltransfer` |
 | [postCallAnalysis/](prompts/postCallAnalysis/) | Not live-call prompts — they run after the call, against the transcript. On an AI call: `postCallAnalysisFlat.txt` first, then `vaaniQA.txt` |
 
 **Topology.** `Default` triages the front of the call. Every specialist is a leaf whose only switch

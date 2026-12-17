@@ -46,7 +46,7 @@ here too when the user asks for it, keeping the CRC-only text above.
 **This, with identity (Axis 1c / Axis 2), is what makes this channel different from IVRS.**
 
 **`calltransfer` is held and invoked by the agent the consumer is already speaking to**: the ten
-complaint-capable leaves (`SENIOR TEAM TRANSFER` block), `newConnectionAgent_onHold` (§20A),
+complaint-capable leaves (`SENIOR TEAM TRANSFER` block), `newConnectionAgent` (§20A),
 `routingAgent` (the one case: already helped, still asking) and `unregisteredComplaintAgent`.
 `Default` and `emergencyAgent` carry the *"`calltransfer` — NOT AUTHORIZED"* clause. The three
 `getConsumerDetails` prompts hold no transfer: they own no ending, and a caller with no record goes
@@ -221,10 +221,10 @@ the 14.2 kg stays on hold; a plain new-connection request gets both routes in on
 a household with no connection of any kind, taken through the nearest Bharat Gas distributor) and
 Lite zip (in the App); Lite zip alone when asked by name, urgent, a business or an existing
 connection holder. Vaani says "Lite" and "Lite zip"; the full names stay in one definition line.
-`newConnectionAgent_onHold` §8 and §13-L carry the guide, as in `bpcl_lite_zip`
+`newConnectionAgent` §8 and §13-L carry the guide, as in `bpcl_lite_zip`
 (LITE-OPEN-01, LITE-GUIDE-01, LITE-SHORT-01; facts in `../bpcl_lite_zip/docs/LITE_KB.md`).
 
-`newConnectionAgent` (`newConnectionAgent_onHold.txt`) is the **Bharat Gas Lite zip specialist**, and
+`newConnectionAgent` (`newConnectionAgent.txt`) is the **Bharat Gas Lite zip specialist**, and
 that is now the larger half of its job. Lite zip is the default for anyone asking for gas, a
 cylinder or a connection; the 14.2 kg closure is a **reactive** block that never opens a call and
 never travels without the lite zip pivot. It owns the product facts, the Q&A-versus-guided mode
