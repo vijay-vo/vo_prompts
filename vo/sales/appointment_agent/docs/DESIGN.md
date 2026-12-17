@@ -766,3 +766,15 @@ The calendar version (`default/`, `pca/`) is untouched; the link-only version li
   copy, nothing generated. email_gen.txt: A (booked, callbackLater) uses the PCA's personalline as given, B
   (notInterested, doNotCall) and C (missed) are fixed; inputs only fname, callResult, personalline. The earlier
   colleague sentence and doNotCall "no more calls" line are gone, so every email equals its WhatsApp text.
+
+## 30. Calendar version rebuilt on the link-only prompt (2026-12-17)
+The calendar integration now works as designed (user). `default/default.txt` is rewritten on top of
+`link_only/default/default.txt`, so it carries every link-only change (ONE STEP THEN WAIT, ONLY WHAT THEY SAID,
+Ruchika AI Avatar, Hinglish rule, priorContext first sentence, problem question from the note/industryPitch/industry,
+KB-only answers, how-we-got-your-number, short knowledge base). Only the yes to THE ASK differs: THE TIME and THE BOOKING
+use getAvailableSlots and bookAppointment, with one short BOOKING block for the tool rules.
+- bookAppointment takes ONLY startTime (HH:MM of the chosen option). appointmentNotes is gone: the platform backend
+  manages everything else (user). getAvailableSlots keeps preferredDay and preferredTime ("not available" when unnamed).
+- When booking cannot finish (second bookAppointment Failure, calendar or booking error, three checks with no time),
+  she says the calendar link comes on WhatsApp and email right after the call, as in link_only.
+- `pca/pca.txt` (calendar PCA) is not changed in this pass.
