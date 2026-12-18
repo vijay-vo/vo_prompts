@@ -2436,3 +2436,27 @@ separately, and no size signal will ever reveal it.
 | **What** | `legacy/Default.txt` §8-HOLD: a fifth trigger (already uses Lite zip and wants the normal, iron or 14.2 kg cylinder), and THE LITE RECOMMENDATION after THE PIVOT: the closure in one sentence and, in the same turn, Lite recommended as the home connection Bharat Gas brought in place of the 14.2 kg, working just like it, lighter to lift, next refill after eighteen days instead of twenty-five (L1, L2), then "Shall I tell you how to take it?". Lite zip only for same-day need or when Lite is not allowed (L9); a second refusal is THE FOURTH DEAD END. NEVER VOLUNTEER FEATURES and the §23 closure reminder name it as the exception. `legacy/Default.txt` and `legacy/unregisteredComplaintAgent.txt`: the consumer is addressed in the gender their own words show, otherwise in the polite forms of aap that do not mark gender; never by voice or name. |
 | **Not said** | "Exactly the same as the 14.2 kg" (the subsidy differs, L3) and features §13-L does not give Lite (rust resistance, visible gas level are Lite zip facts, Z3). |
 | **Not yet** | `prompts/` and the other channels. |
+
+### STEP-WAIT-03 · ONE STEP, THEN WAIT ported to every agent — bpcl_showroom_crc, bpcl_lite_zip (prompts), ivrs_commercial (2026-12-18)
+
+| | |
+|---|---|
+| **Source** | Live CRC call, 2026-12-18 (newConnectionAgent, Lite): five answers in a row ended "would you like to know more about finding the distributor?", then "do you need any other L P G help?" five times while the caller was still pressing the same question. All agents run on gemini-3.1-flash-lite, which follows its own last turns over a rule near the end of the prompt. |
+| **What** | Every agent except routingAgent, getConsumerDetails and emergencyAgent: the STEP-WAIT-02 block (worded for any topic, "the next step" counted as a close question) right after YOU HEAR ONLY WHAT THEY SAY; the two-sentence addition to LAST CHECK; CLOSE-01 keeps only its positive rule (the quoted "anything else?" examples gone). newConnectionAgent: §23 THE CLOSE points to §22 step 1 instead of quoting the close question; L4 (Lite steps) says the next step comes when they ask for it or say to go on, never as an offer at the end of an answer. |
+| **Not in** | bpcl_contact_center (user: no changes there). bpcl_lite_zip legacy already had STEP-WAIT-01/02; its L4 got the same Lite-steps line. |
+
+### SEAM-03 · The switch line said positively: what you yourself are checking; ban lists and quoted bad lines removed — bpcl_showroom_crc, bpcl_lite_zip (prompts and legacy), ivrs_commercial (2026-12-18)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-18: on IVRS commercial and other lines Vaani sometimes says she is connecting the caller to the delivery or payment agent or to a department on a switch. The rules against it were in every agent, but as ban lists that repeat the banned words (about a hundred mentions of department, connect, transfer, team, specialist per prompt) and quote the bad sentence, which primes a small model to say it. |
+| **What** | Sub-agents: the top bullet says the line speaks only of you and their topic; the "older guidance" switch-line list under the switch section is removed (it told the agent to compose fresh lines, against THE SWITCH LINES at the top); BANNED, AND WHAT YOU SAY INSTEAD becomes YOUR OWN CHECKING, NOTHING ELSE; SEAM-02 rewritten with no quoted bad line; ANOTHER TOPIC loses its list of where the call is not going. newConnectionAgent and legacy Default: the FORBIDDEN IN THAT LINE list and the quoted "transferring your call to our concerned department" removed, permission-question and step 3 / step 5 bans said positively. unregisteredComplaintAgent: the FORBIDDEN ON THE SWITCH TURN list becomes THE LINE IS ABOUT YOU HELPING WITH THEIR TOPIC. Default: WHAT THE LINE LEAVES OUT becomes THE LINE IS ABOUT YOU, BANNED IS ONLY HALF removed, the reveal line and the escalation line said positively. connectionServicesAgent, routingAgent, emergencyAgent, genericInfoComplaintAgent_v2: the same lines said positively. bookingEligibleAgent's "not the same fixed line every time, use the meaning anchors" points to THE SWITCH LINES. CRC newConnectionAgent §20A: "calltransfer reaches" the senior team, no "connect them". The real human transfer and the no-transfer rules of Lite zip and IVRS commercial are unchanged. |
+| **Not in** | bpcl_contact_center. |
+
+### ECHO-01 · Move forward; never restate what the caller asked — bpcl_showroom_crc, bpcl_lite_zip (prompts and legacy), ivrs_commercial (2026-12-18)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-18: after the caller's first words, Vaani says "I understand that you want to know about the new connection process / your delivery status" before anything else. Main's Hindi CRC moves forward without repeating the caller. |
+| **What** | Default: LISTEN FIRST becomes LISTEN FIRST, THEN MOVE FORWARD (the reply starts on the answer, the one question or the checking line, never restates what they asked; a problem gets a few words of acknowledgment inside that sentence); the switch line names the topic "as the thing you are now checking", not "so they hear that you understood"; the closing reminder matches. Every sub-agent's SEAM-01 first-words rule gains one sentence: the first words never restate what the consumer asked or begin with your understanding of it. |
+| **Not in** | bpcl_contact_center. |
