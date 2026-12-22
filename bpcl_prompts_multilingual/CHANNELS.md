@@ -2468,3 +2468,11 @@ separately, and no size signal will ever reveal it.
 | **Source** | User, 2026-12-22, live call 10:18 (session b7365ff2): a first-time caller asked how and on which number to book. Default answered partly, asked "how-to or a problem?", and routed to bookingEligibleAgent; the platform moved the call to bookingNonEligibilityAgent. The caller cut off its first line. It then asked for the mobile number and called validatecontactno and bpcl_fetch_all_api five times ("checking your details" again and again). The platform exposes all 13 tools to every agent on this line, and a platform restriction is not possible for now. |
 | **What** | bookingNonEligibilityAgent: a first line that was cut off counts as never said and is said on the next turn; HOW TO BOOK, AND WHICH NUMBER answered here (the block first, then the same-number IVRS line from genericInfoComplaintAgent's menu facts, plus that a new booking is not allowed right now); Step 1B tool recovery covers only the four tools under YOU CAN CALL; a caller who says they are on the registered number needs nothing but the next answer. Default STAGE 2B: how to book / which number / first booking on a new connection routes to genericInfoComplaintAgent on that same turn, with no answer and no triage question. |
 | **Not in** | bpcl_contact_center, bpcl_lite_zip, bpcl_showroom_crc. Platform follow-up: give each agent only its YOU CAN CALL tools. |
+
+### GCD-SILENT-01 · getConsumerDetails: bpcl_fetch_all_api is silent, no preToolMessage — bpcl_lite_zip, bpcl_showroom_crc, ivrs_commercial (2026-12-22)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-22: the platform no longer plays a preToolMessage for bpcl_fetch_all_api; the wait is plain silence. Text beside a tool call is spoken twice on this platform, so no checking line is moved into text either. |
+| **What** | Every validatecontactno and bpcl_fetch_all_api call is the call alone: no text, no preToolMessage. The STEP 5 checking line "One moment, I am checking your details." is gone from the top rule, the tool-call rule, NO CHECKING BEFORE THE YES, the tool section, STEP 5, the STEP 6 success and repair lines, and the tool-names exception. After the yes the consumer waits in silence while the details load. |
+| **Not in** | bpcl_contact_center: not live, no changes there until the user says so (2026-12-22). |
