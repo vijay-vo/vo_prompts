@@ -368,3 +368,10 @@ If any of the above is wrong, please correct us first.
 82. Does a Lite zip bill carry the business's GST number, so a GST-registered business can claim
     input tax credit on it?
     Answer:
+
+## 22. O T P after a commercial booking (BOOK-QTY-01, 2026-12-22)
+
+83. Does a commercial customer get an O T P after booking on the commercial IVRS, for the booking or
+    for the delivery? If it does not come, what should the customer do? (A caller asked this on
+    2026-12-22; nothing about it is in COMMERCIAL_KB.md, so Vaani has no answer.)
+    Answer:
