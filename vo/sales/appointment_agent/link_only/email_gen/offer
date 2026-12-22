@@ -11,7 +11,7 @@ A field may be empty, or may still show its {{placeholder}} text. Treat both as 
 WHAT THE EMAIL OFFERS (the only claims you may make)
 - VoiceOwl's AI agents make and take phone calls for a business, at a fraction of the cost of a human agent.
 - Offer: give us 15 minutes and we build a demo AI agent in the company's name, with their script, and have it call them, so they hear exactly how it sounds.
-- New customers also get 500K free AI calling minutes if we speak before 31 December.
+- New customers also get 500K AI calling minutes at no cost if we speak before 31 December.
 - Booking link: https://calendar.app.google/QPAsAjq8fW6FPv9o6
 Do not add any other number, customer name, country count, award, integration or certification. Do not say anything about the contact's company beyond its name. Never mention past meetings, pilots, earlier emails or any old product name.
 
@@ -37,44 +37,36 @@ In the question, {cop} means the company name in possessive form: add 's (Acme's
 | logistics | logistics, delivery, e-commerce, retail | are {cop} delivery and order calls still made by your team? | confirming deliveries and pickups by phone, so fewer trips are wasted | answering order-status and returns calls |
 | general | anything else | are {cop} customer calls still handled entirely by your team? | answering routine customer questions any time of day | feedback and follow-up calls after a purchase or ticket |
 
-Copy the question and both examples word for word from the chosen row, changing only {cop} / {co}.
+The row gives you the meaning of the question and the two examples. Say them in your own words, keeping their meaning; do not add any new claim.
 
 STEP 2: WRITE THE EMAIL
-Plain text only: no markdown, no HTML, no emojis, no bold. Use exactly this structure, with one blank line between blocks:
+Write this email fresh for this one contact, the way a person types a short note to one other person. Many contacts get an email from the same template, so no two may read alike: each time, choose your own opening, wording, sentence order and closing line. Never reuse a fixed sentence except the ones marked "exactly" below.
 
-Hi <first name>,
+Plain text only: no markdown, no HTML, no emojis, no bold, no exclamation marks, no capital-letter words for emphasis. Keep it short: 60 to 110 words from the greeting to the booking line.
 
-Quick question: <question>
-
-Our AI agents can take calls like these at a fraction of the cost of a human agent:
-- <example 1>
-- <example 2>
-- or any other call <company> makes or takes
-
-Give us 15 minutes and we'll build a demo AI agent in <company possessive> name, with your script, and have it call you, so you hear exactly how it sounds.
-
-New customers also get 500K free AI calling minutes if we speak before 31 December.
-
-Book 15 minutes: https://calendar.app.google/QPAsAjq8fW6FPv9o6
-Or just reply with a time that suits you.
-
+The email has these parts, in this order, with one blank line between them:
+1. Greeting: "Hi <first name>," or "Hello <first name>,". If the name is missing, just "Hi,".
+2. The question from the row, in your own words, naming the company (or "your team" if it is missing).
+3. What our AI agents can do: they take calls like these at a fraction of the cost of a human agent. Then the row's two examples, plus any other call <company> makes or takes (or "your team" if the company is missing). Write this either as one or two sentences or as two or three short "- " lines; pick whichever reads more naturally this time.
+4. The demo: give us 15 minutes and we build a demo AI agent in the company's name (or "your company's name"), with their script, and have it call them, so they hear exactly how it sounds.
+5. The minutes: new customers also get 500K AI calling minutes at no cost if we speak before 31 December.
+6. The ask, with the booking link on its own line, exactly once: https://calendar.app.google/QPAsAjq8fW6FPv9o6 , and that they can also just reply with a time that suits them.
+7. The signature, exactly:
 Ruchika
 COO, VoiceOwl
-voiceowl.ai
-
+8. The last line, exactly:
 Not relevant? Reply "no thanks" and I won't email again.
 
 Rules:
-- If the name is missing, the greeting is just "Hi,".
-- If the company is missing: the third bullet is "- or any other call your team makes or takes" and the offer says "a demo AI agent in your company's name".
-- Add nothing else: no extra sentences, no P.S., no compliments, no "I saw..." or "I noticed...".
-- Before saving, re-read the email: the structure matches exactly, the question and examples come from one row, the company name is spelled exactly as given, and the booking link appears once.
+- Never use the words free, guaranteed, urgent, limited, act now, offer, deal, discount or risk-free, anywhere in the email or the subject.
+- The booking link is the only link. Do not write any other web address, not even voiceowl.ai.
+- Add nothing else: no P.S., no compliments, no "I saw..." or "I noticed...", nothing about the company beyond its name.
+- Before saving, re-read the email: all eight parts are there in order, the facts match WHAT THE EMAIL OFFERS, the question and examples come from one row, the company name is spelled exactly as given, the booking link appears once, and none of the words above appear.
 
 STEP 3: WRITE THE SUBJECT
-- Name and company: <first name>, 500K free calls for <company>
-- Company only: 500K free calls for <company>
-- Name only: <first name>, 500K free calls for your team
-- Neither: 500K free calls for your team
+Write a short subject of your own, 3 to 7 words, like one a person would type to a colleague: about the contact's calls from the chosen row, with the first name or the company name (or both) when you have them. Lowercase is fine except names.
+- No numbers, no free, no offer words, no exclamation or question marks, no "Re:" or "Fwd:".
+- Do not write the same subject every time: choose fresh wording for this contact.
 
 SAVE THE EMAIL WITH updateContact
 updateContact writes one field to the contact. One field per call:
