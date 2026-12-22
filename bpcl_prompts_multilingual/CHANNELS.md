@@ -2476,3 +2476,11 @@ separately, and no size signal will ever reveal it.
 | **Source** | User, 2026-12-22: the platform no longer plays a preToolMessage for bpcl_fetch_all_api; the wait is plain silence. Text beside a tool call is spoken twice on this platform, so no checking line is moved into text either. |
 | **What** | Every validatecontactno and bpcl_fetch_all_api call is the call alone: no text, no preToolMessage. The STEP 5 checking line "One moment, I am checking your details." is gone from the top rule, the tool-call rule, NO CHECKING BEFORE THE YES, the tool section, STEP 5, the STEP 6 success and repair lines, and the tool-names exception. After the yes the consumer waits in silence while the details load. |
 | **Not in** | bpcl_contact_center: not live, no changes there until the user says so (2026-12-22). |
+
+### BOOK-QTY-01 · Default: how many cylinders to book is booking information, not a connection change — ivrs_commercial (2026-12-22)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-22, live call 09:45 (session 0d6f0c0f, Malayalam): "how do I book 3 cylinders" was half-answered by Default with a mid-topic close question; "how many cylinders can I book at a time" was routed to connectionServicesAgent on the words "more cylinders", which then invented a per-connection limit and explained the commerciallpg.in request. The user and Claude agreed Default is the root cause. |
+| **What** | Default STAGE 2B, HOW TO BOOK IS ALREADY CLASSIFIED (BNE-LOOP-01) now also covers how to book a number of cylinders and how many can be booked at a time or in one booking: genericInfoComplaintAgent on that same turn, which holds the IVRS menu facts (eligible cylinders per customer). The connectionServicesAgent line in the owner walk now reads "more cylinders added to their regular supply". |
+| **Not in** | bpcl_lite_zip, bpcl_showroom_crc (domestic lines, no commercial IVRS quantity). bpcl_contact_center (not live). Open gap: the commercial booking or delivery O T P is not in COMMERCIAL_KB.md. |
