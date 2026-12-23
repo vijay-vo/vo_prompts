@@ -2550,6 +2550,15 @@ separately, and no size signal will ever reveal it.
 | **HANDOFF-01** | At the top of every specialist's scope: look in handoffSummary first, for what the consumer wants and for their record, and answer from it on that turn. Switch only when neither it nor the agent's own instructions say anything on the question, or the consumer has heard it and needs something only another topic gives. The SCOPE lines and MONEY IS ITS OWN TOPIC follow it. Extra money demanded at the door still goes to payment. |
 | **SWITCH-LINE-02** | One line per topic, all of the form "One moment, let me check your ... details." It may repeat in a call. A request for a person uses the same line. Emergency keeps its own line. |
 
+### PCA-SYNC-01 · Post-call analysis follows the agents' 22 and 23 December changes — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-23)
+
+| | |
+|---|---|
+| **All three, postCallAnalysisFlat** | English service words inside an Indian-language sentence are her intended style, by principle and not by word list (SPEAK-01). A line that only says she is checking their details is not an answer: fcr "no", and "unresolved" if the call ended there (LOOP-01, SWITCH-LINE-02). |
+| **ivrs_commercial only** | An open order does not stop another booking, and saying it does is wrong information (COMM-OPEN-01). A new or another cylinder on an existing connection, and how many to book, is "booking"; a larger regular supply stays "connection" (NEWCYL-01, BOOK-QTY-01). |
+| **bpcl_showroom_crc postCallAnalysisHuman** | The word list in the language rule is now the general principle. |
+| **Unchanged** | Output fields and allowed values, and vaaniQA (by request). |
+
 ### SPEAK-01 · One way of speaking for every Indian language, by principle and not by word list — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-23)
 
 | | |
