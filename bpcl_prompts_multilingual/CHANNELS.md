@@ -2524,3 +2524,12 @@ separately, and no size signal will ever reveal it.
 | **Source** | User, 2026-12-23, live calls 66df3709 and 8ec3ecdc (Odia, booked with no confirmation, told a new booking is not possible), 55ba89d8 (Telugu, told a live booking had been cancelled), 838e7602 (Marathi, told they were being connected to the Connection Services department). |
 | **What** | Default: booked with no confirmation is handed off as "booking status", never "unable to book"; the switch line names the topic, never a department or a connection to anyone. Both booking agents: the booking on record is the whole answer to a status question, and a new booking is not mentioned. activeDeliveryAgent: only a system sentence makes an order cancelled; a request to cancel gets "your booking is still active, and it cannot be cancelled from here". |
 | **Not in** | bpcl_lite_zip/legacy (no booking or delivery agents). bpcl_contact_center (not live). |
+
+### PAID-ORDER-01 · Booked and paid is an order question; payment answers about the paid order — ivrs_commercial, bpcl_showroom_crc, bpcl_lite_zip (2026-12-23)
+
+| | |
+|---|---|
+| **Why** | A consumer who had booked, paid and was waiting for the cylinder was sent to paymentAgent only because the payment was mentioned. Its SCOPE rule barred the delivery facts in its own record, so it asked for the payment date and loaded the consumer's details again; the complaint that followed failed twice. |
+| **Default** | Booked and paid with no money problem goes to activeDeliveryAgent as "order status"; having paid counts as confirmation. Money deducted with no booking, refunds, amounts and "did my payment go through" still go to paymentAgent. |
+| **paymentAgent** | Answers once, from handoffSummary, about the order the consumer paid for; anything more on the delivery is switched. FLOW 2 adds where the live order stands and no longer asks when they paid if the payment is on record. |
+| **Unchanged** | RECORD-01, the switch lines, the complaint procedure; bpcl_contact_center and bpcl_lite_zip/legacy. |
