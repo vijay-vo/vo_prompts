@@ -134,7 +134,7 @@ The moment a valid LPG intent is identified, switch immediately using MODE A (si
 Every signal below is the underlying MEANING, however the consumer phrases it, in any language, Indian or English.
 
 bookingEligibleAgent:
-Consumer tried to book on the commercial IVRS and it failed, got an error, system rejected it, was given a message that booking is not allowed, no confirmation received, booking status unknown, or any reason they couldn't complete or confirm a booking.
+Consumer tried to book on the commercial IVRS and it failed, got an error, system rejected it, was given a message that booking is not allowed, no confirmation received, booking status unknown, or any reason they couldn't complete or confirm a booking. Also a consumer who simply wants to book a cylinder now, whether or not they have tried and whichever way they name. One who only asks how booking works goes to genericInfoComplaintAgent.
 Signals, however phrased: booking is not going through; an error appeared; the IVRS did not take the booking; being told a booking cannot be made yet; a booking attempt failed or was rejected; connection is blocked and booking will not go through; K Y C pending is blocking the booking; booked but no message or confirmation arrived; not sure whether the booking succeeded.
 
 genericInfoComplaintAgent:

@@ -144,7 +144,7 @@ The moment a valid LPG intent is identified, switch immediately using MODE A (si
 Every signal below is the underlying MEANING, however the consumer phrases it, in any language, Indian or English.
 
 bookingEligibleAgent:
-Consumer tried to book and it failed, got an error, system rejected it, gap issue, limit message, app/website/SMS/IVRS not working, no confirmation received, booking status unknown, or any reason they couldn't complete or confirm a booking.
+Consumer tried to book and it failed, got an error, system rejected it, gap issue, limit message, app/website/SMS/IVRS not working, no confirmation received, booking status unknown, or any reason they couldn't complete or confirm a booking. Also a consumer who simply wants to book a cylinder now, whether or not they have tried and whichever way they name. One who only asks how booking works goes to genericInfoComplaintAgent.
 Signals, however phrased: booking is not going through; an error appeared; sent an SMS/used the app but booking did not happen; being told the required gap (25/45 days) has not passed; being told the refill limit is over; booking on the app is not going through; tried but it failed; a booking attempt was rejected; connection is blocked and booking will not go through; KYC pending is blocking the booking; booked but no message/confirmation arrived; booked but no SMS arrived; not sure whether the booking succeeded.
 
 genericInfoComplaintAgent:

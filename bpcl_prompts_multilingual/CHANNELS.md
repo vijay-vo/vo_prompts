@@ -2533,3 +2533,11 @@ separately, and no size signal will ever reveal it.
 | **Default** | Booked and paid with no money problem goes to activeDeliveryAgent as "order status"; having paid counts as confirmation. Money deducted with no booking, refunds, amounts and "did my payment go through" still go to paymentAgent. |
 | **paymentAgent** | Answers once, from handoffSummary, about the order the consumer paid for; anything more on the delivery is switched. FLOW 2 adds where the live order stands and no longer asks when they paid if the payment is on record. |
 | **Unchanged** | RECORD-01, the switch lines, the complaint procedure; bpcl_contact_center and bpcl_lite_zip/legacy. |
+
+### WA-NUM-01 / LOOP-01 / BOOK-OWN-01 · WhatsApp number corrected; a returned call is answered; wanting to book is a booking topic (2026-12-23)
+
+| | |
+|---|---|
+| **WA-NUM-01** — CRC, Lite zip | The WhatsApp booking number is **1800224344**, ten digits (BPCL press release, "Save the BPCL Smartline number - 1800224344"; genericInfoComplaintAgent already had it). bookingEligibleAgent carried 18002243344, with an extra 3, beside a rule that every number has ten digits or fewer; a caller spent about five minutes on it. This **reverses** the earlier entry above that read the eleven-digit form as correct. Still wrong in bpcl_contact_center (frozen) and ujjwala_refill_outreach. |
+| **LOOP-01** — all three | A specialist that gets the same request back after its own switch, or whose switch had no new target, answers it. Live: bookingNonEligibilityAgent and routingAgent passed "I want to book by the App" between them until the caller hung up. |
+| **BOOK-OWN-01** — all three | Wanting to book, tried or not, goes to the booking agents with Intent "wants to book"; how to book is inside their scope, so the non-eligible agent states what the record shows instead of switching. Pure "how does booking work" stays with genericInfoComplaintAgent. Default never asks whether to connect the consumer to anyone. |
