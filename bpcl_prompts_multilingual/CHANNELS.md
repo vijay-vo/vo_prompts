@@ -2549,3 +2549,12 @@ separately, and no size signal will ever reveal it.
 | **Why** | Default told consumers it was connecting them to a booking agent or a specialist. Specialists switched on a question that sounded like another topic although handoffSummary already held the answer; the delivery, connection and subsidy agents had a rule against using it. |
 | **HANDOFF-01** | At the top of every specialist's scope: look in handoffSummary first, for what the consumer wants and for their record, and answer from it on that turn. Switch only when neither it nor the agent's own instructions say anything on the question, or the consumer has heard it and needs something only another topic gives. The SCOPE lines and MONEY IS ITS OWN TOPIC follow it. Extra money demanded at the door still goes to payment. |
 | **SWITCH-LINE-02** | One line per topic, all of the form "One moment, let me check your ... details." It may repeat in a call. A request for a person uses the same line. Emergency keeps its own line. |
+
+### SVC-EN-02 · One rule at the top for English service words, and the lines against it removed — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-23)
+
+| | |
+|---|---|
+| **Source** | Live calls 21-23 December: Vaani still said the native words for details, information, complaint, registered, confirm, status, distributor and senior. |
+| **Why SVC-EN-01 did not hold** | ① The top language rule said quoted lines are "translated, never transliterated" and FIXED LINES said "the whole sentence is in that language". ② The tool rule said the only word for a complaint is the native one. ③ Details, information, confirmation and process were on no common list; each agent had its own. ④ getConsumerDetails, which speaks the mobile-number lines, had one short service-word line, far down. ⑤ The rule sat 50 to 150 lines down. ⑥ "The consumer's own word if they used it first" let one native word change the rest of the call. |
+| **Now** | SVC-EN-02 follows LANGUAGE — HIGHEST PRIORITY in all 46 live prompts, with one common list. The lines above point to it. The mirror exception is gone, the word cylinder included. HOW INDIA SPEAKS keeps only an agent's extra words. vaaniQA reports the native word even if the consumer used it. |
+| **Unchanged** | The script of the reply, numbers and dates in the consumer's language, fixed names, screen labels. |
