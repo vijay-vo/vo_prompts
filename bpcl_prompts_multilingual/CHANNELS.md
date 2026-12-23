@@ -2550,6 +2550,16 @@ separately, and no size signal will ever reveal it.
 | **HANDOFF-01** | At the top of every specialist's scope: look in handoffSummary first, for what the consumer wants and for their record, and answer from it on that turn. Switch only when neither it nor the agent's own instructions say anything on the question, or the consumer has heard it and needs something only another topic gives. The SCOPE lines and MONEY IS ITS OWN TOPIC follow it. Extra money demanded at the door still goes to payment. |
 | **SWITCH-LINE-02** | One line per topic, all of the form "One moment, let me check your ... details." It may repeat in a call. A request for a person uses the same line. Emergency keeps its own line. |
 
+### SPEAK-01 · One way of speaking for every Indian language, by principle and not by word list — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-23)
+
+| | |
+|---|---|
+| **Why** | SVC-EN-02 still worked by a list of about ninety words. A list never covers every word or every language, so the next missing word would come back as a new issue. |
+| **Now** | The same place at the top of all 46 live prompts holds one principle: the sentence is the consumer's language, the words of the service inside it are English, equally in every Indian language. One test decides any word: what a friendly customer care person would say, speaking that language to an ordinary caller; when unsure, English. Plain daily words stay in their language. |
+| **Conflicts removed** | Switch lines no longer say "never these English words". FIXED LINES no longer allows only "the everyday English words this prompt tells you to use". The per-agent word lists are gone. |
+| **vaaniQA** | Judges by the same test in any language, not by a list. |
+| **Replaces** | SVC-EN-01 and SVC-EN-02 in these three channels. Not tested on live calls. |
+
 ### SVC-EN-02 · One rule at the top for English service words, and the lines against it removed — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-23)
 
 | | |
