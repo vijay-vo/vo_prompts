@@ -2500,3 +2500,27 @@ separately, and no size signal will ever reveal it.
 | **Source** | User, 2026-12-22, live call 21-12 20:52 (session c15d29d7, Kannada): the record's name was an organisation ("DAWAT E ISLAMI HIND"); the domestic first-name rule could not place it and bookingNonEligibilityAgent said aloud "even though I don't know your name". User decision: on the commercial line, no name unless asked. |
 | **What** | One NAME-01 block replaces the consumer name rule in bookingEligible, bookingNonEligibility, the four delivery agents, payment, genericInfoComplaint, connectionServices (CONSUMER NAME RULE and NAME HANDLING) and emergency: the record's name is usually a business and the caller is often staff, so no person's or business name ever addresses the consumer; the consumer never hears that a name is missing; asked whose name the connection is in, the record's name is said once in natural spoken form. Every name slot in a fixed line, every "start with the first name" and "Polite and Respectful" line, and the first-line "with the consumer's name in front" clause are gone. Default: no agent addresses the consumer by name. vaaniQA C12 now checks NAME-01. unregisteredComplaintAgent is unchanged (it asks for a name to register a complaint). |
 | **Not in** | bpcl_lite_zip, bpcl_showroom_crc (domestic lines keep the first name). bpcl_contact_center (not live). |
+
+### RECORD-01 · The record is loaded and complete; a cut-off answer is given again — ivrs_commercial, bpcl_showroom_crc, bpcl_lite_zip (2026-12-23)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-23, live call 09:53 (session 3c0e20e5, Marathi): bookingNonEligibilityAgent's first line was cut off after one word; on the next turn it asked for the mobile number and ran the whole lookup again. The complaint then went out with district, state and distributor empty and failed. Same pattern as session b7365ff2 the day before (BNE-LOOP-01). The bans were already in the prompt, in four long paragraphs naming each lookup tool; the cut-off rule was in one agent of one channel. |
+| **What** | Every specialist that holds a record (both booking agents, the four delivery agents, payment, connectionServices, genericInfoComplaint, and subsidy on CRC): RECORD-01 at the top replaces YOUR DATA IS ALREADY IN FRONT OF YOU. It is one positive routine for every turn, and it covers a cut-off answer, a gap in the record, and a number the consumer offers. THESE ARE ALL YOUR TOOLS replaces YOU NEVER CALL, the whole-list line, STAY UNCALLED, NOT KNOWING SOMETHING and YOU NEVER ASK FOR THEIR MOBILE NUMBER, and names no lookup tool. PRESENCE-01: a hello after a cut-off answer gets that answer. TOOL RECOVERY in the booking agents covers only YOU CAN CALL. |
+| **Not in** | Default, routingAgent, emergencyAgent, newConnectionAgent, unregisteredComplaintAgent, getConsumerDetails, genericInfoComplaintAgent_v2, legacy (own tool rules, unchanged). bpcl_contact_center (not live). Platform follow-up: outside getConsumerDetails, a lookup call returns "details already loaded" and leaves the record untouched. |
+
+### COMM-OPEN-01 · An open order does not stop a new booking — ivrs_commercial (2026-12-23)
+
+| | |
+|---|---|
+| **Source** | User decision, 2026-12-04, confirmed 2026-12-23. In session 3c0e20e5 the caller was told that only one refill can be booked at a time. |
+| **What** | bookingNonEligibilityAgent: ORDER ON ITS WAY replaces the OPEN ORDER block. The booking is confirmed; another cylinder is a yes with the IVRS steps, only when they want one; if that other booking then fails, a complaint. A bare "not eligible" beside an open order is not spoken. "More cylinders" leaves the agent only for the regular supply. vaaniQA B3 and COMMERCIAL_KB.md section 4 follow. |
+| **Not in** | bpcl_showroom_crc, bpcl_lite_zip (on the domestic lines an open order does block). A gap or day-count written in the verdict is still spoken as before. |
+
+### BOOK-STATUS-01, CANCEL-01, SWITCH-LINE · Booking status, cancellation and the switch line — ivrs_commercial, bpcl_showroom_crc, bpcl_lite_zip (2026-12-23)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-23, live calls 66df3709 and 8ec3ecdc (Odia, booked with no confirmation, told a new booking is not possible), 55ba89d8 (Telugu, told a live booking had been cancelled), 838e7602 (Marathi, told they were being connected to the Connection Services department). |
+| **What** | Default: booked with no confirmation is handed off as "booking status", never "unable to book"; the switch line names the topic, never a department or a connection to anyone. Both booking agents: the booking on record is the whole answer to a status question, and a new booking is not mentioned. activeDeliveryAgent: only a system sentence makes an order cancelled; a request to cancel gets "your booking is still active, and it cannot be cancelled from here". |
+| **Not in** | bpcl_lite_zip/legacy (no booking or delivery agents). bpcl_contact_center (not live). |

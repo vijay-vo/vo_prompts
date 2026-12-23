@@ -100,7 +100,7 @@ commerciallpg.in are never given.
   mobile and OTP, cancelling, and the status names. It never promises approval, a time or a date.
 - **Booking.** Commercial customers book on the commercial IVRS. No other booking channel is named.
   No commercial booking limit is stated: whether a booking is allowed comes only from data and tool
-  Results.
+  Results. An order still on its way does not stop a new booking (CHANNELS.md COMM-OPEN-01, 2026-12-23).
 
 - **Price (CHANNELS.md COMM-PRICE-02).** Only `paymentAgent` holds `{{RSPperCyl}}`: this consumer's current
   price for one cylinder of the one size on their connection, set by BPCL officials, taxes and charges included.

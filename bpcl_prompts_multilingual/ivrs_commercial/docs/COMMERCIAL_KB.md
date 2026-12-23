@@ -246,6 +246,8 @@ BPCL promotional messages. Vaani does not know which menu a customer hears.
   number on the keypad. Each customer has a number of eligible cylinders assigned to them. If they
   enter that number or fewer, that many are booked; if they enter more, the system books only their
   eligible number.
+- An order that has not been delivered yet does not stop a new booking (User, 2026-12-04, confirmed
+  2026-12-23, COMM-OPEN-01).
 - Vaani does not hold any customer's eligible number, and the period it covers (per day, per month)
   is not known.
 - How to withdraw consent for promotional messages is not known.

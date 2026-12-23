@@ -210,7 +210,9 @@ on it; no answer ends with "anything else?". A topic ends only when the consumer
 only then comes the close question, as its own turn, and after it the closing line and `callhangup`.
 
 **One complete tool list per agent (TOOLS-01, 2026-09-30).** Each agent's tools section opens with YOU CAN
-CALL and YOU NEVER CALL. IVRS and `bpcl_lite_zip` never name the transfer tool at all, not even to forbid it
+CALL and YOU NEVER CALL. In `bpcl_lite_zip`, `bpcl_showroom_crc` and `ivrs_commercial` the specialists that
+hold a record carry YOU CAN CALL and one THESE ARE ALL YOUR TOOLS paragraph instead, which never names the
+lookup tools (RECORD-01, 2026-12-23). Do not add a ban list of tool names back. IVRS and `bpcl_lite_zip` never name the transfer tool at all, not even to forbid it
 (NOXFER-01); CC and CRC list it where they hold it.
 
 **Emergency overrides everything.** A confirmed gas hazard in any agent at any moment switches to
