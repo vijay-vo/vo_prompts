@@ -2541,3 +2541,11 @@ separately, and no size signal will ever reveal it.
 | **WA-NUM-01** — CRC, Lite zip | The WhatsApp booking number is **1800224344**, ten digits (BPCL press release, "Save the BPCL Smartline number - 1800224344"; genericInfoComplaintAgent already had it). bookingEligibleAgent carried 18002243344, with an extra 3, beside a rule that every number has ten digits or fewer; a caller spent about five minutes on it. This **reverses** the earlier entry above that read the eleven-digit form as correct. Still wrong in bpcl_contact_center (frozen) and ujjwala_refill_outreach. |
 | **LOOP-01** — all three | A specialist that gets the same request back after its own switch, or whose switch had no new target, answers it. Live: bookingNonEligibilityAgent and routingAgent passed "I want to book by the App" between them until the caller hung up. |
 | **BOOK-OWN-01** — all three | Wanting to book, tried or not, goes to the booking agents with Intent "wants to book"; how to book is inside their scope, so the non-eligible agent states what the record shows instead of switching. Pure "how does booking work" stays with genericInfoComplaintAgent. Default never asks whether to connect the consumer to anyone. |
+
+### HANDOFF-01 / SWITCH-LINE-02 · Answer from handoffSummary before switching; Default only ever says "let me check your details" — ivrs_commercial, bpcl_showroom_crc, bpcl_lite_zip (2026-12-23)
+
+| | |
+|---|---|
+| **Why** | Default told consumers it was connecting them to a booking agent or a specialist. Specialists switched on a question that sounded like another topic although handoffSummary already held the answer; the delivery, connection and subsidy agents had a rule against using it. |
+| **HANDOFF-01** | At the top of every specialist's scope: look in handoffSummary first, for what the consumer wants and for their record, and answer from it on that turn. Switch only when neither it nor the agent's own instructions say anything on the question, or the consumer has heard it and needs something only another topic gives. The SCOPE lines and MONEY IS ITS OWN TOPIC follow it. Extra money demanded at the door still goes to payment. |
+| **SWITCH-LINE-02** | One line per topic, all of the form "One moment, let me check your ... details." It may repeat in a call. A request for a person uses the same line. Emergency keeps its own line. |
