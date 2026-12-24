@@ -809,3 +809,16 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
 - Still used, so moved: `email_gen/` (with the message table in its README), the WhatsApp template screens to
   `whatsapp/templates/`, and PRIOR_CONTEXT_GUIDE.md to `prior_context/`. Sections 29 to 31 name the old paths.
 - Open: no "your call is booked" message exists for callResult "booked".
+
+## 33. The toolResponse decides the booking step; one short closing line (2026-12-24)
+
+- Seen on a live call: after a Success she asked for topics, the prospect said "No, nothing", and she invoked
+  bookAppointment again with the goodbye in its preToolMessage, then callhangup with the same goodbye.
+- User's rule: a clear yes to a time, one bookAppointment call, then only its toolResponse decides what happens next.
+  Success: booked, never booked again. Failure: do what it says. "Already told them it is booked" also ends the booking
+  tools, since the logged chat history shows only her words, not the earlier tool reply.
+- The closing line lives only in callhangup's preToolMessage: one short sentence, once. CLOSING LINE D lost its "great
+  day" wish.
+- Platform, open: that call was booked but the PCA said bookingFailed, because `bookedTime` was empty. Save
+  bookAppointment's `prospectTime` as `bookedTime`, and `meetLink`; remove preToolMessage from both calendar tools.
+- Untested live.
