@@ -800,4 +800,12 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
   holds until they ask for another.
 - The Hinglish paragraph is replaced by one principle and one test for every Indian language (BPCL SPEAK-01): the
   sentence in their language, the words of the business in English. English words stay in English letters, as before.
-- `link_only/` still has the old block. Untested live.
+- Untested live.
+
+## 32. Link-only version retired (2026-12-24)
+
+- Booking on the call works on the platform, so the user retired `link_only/`. Its call prompt, PCA and README are
+  deleted (last in git at 0bfa135). `default/` and `pca/` are the only call agent.
+- Still used, so moved: `email_gen/` (with the message table in its README), the WhatsApp template screens to
+  `whatsapp/templates/`, and PRIOR_CONTEXT_GUIDE.md to `prior_context/`. Sections 29 to 31 name the old paths.
+- Open: no "your call is booked" message exists for callResult "booked".

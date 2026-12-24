@@ -127,7 +127,7 @@ Throughout the call, the visitor can switch languages at any time (#6). The agen
 **#4 Follow-up after the call**
 - WhatsApp and email go out right after the call.
 - Content: a thank-you, what their agent could do (from the PCA), and the demo-booking calendar link.
-- Reuse the Ruchika AI link-only flow: `vo/sales/appointment_agent/link_only/` (email_gen and WhatsApp templates) and `vo/sales/appointment_agent/whatsapp/`.
+- Reuse the Ruchika AI follow-up messages: `vo/sales/appointment_agent/email_gen/` (emails and WhatsApp template table) and `vo/sales/appointment_agent/whatsapp/`.
 
 **#6 Language challenge**
 - Signage: "Talk to it in any language. Try to break it."
@@ -163,7 +163,7 @@ Throughout the call, the visitor can switch languages at any time (#6). The agen
 **#15 Next-week follow-up call**
 - **Only** for visitors who said yes to a follow-up during the call.
 - Proposed window: 17 to 19 Dec.
-- Reuse the link-only Ruchika AI agent with `priorContext`, for example: `Earlier contact with them. Met at the TiE Global Summit in Indore on 14 Dec, tried a clinic receptionist demo, 300 calls a day, wants appointment booking.` This fits the existing priorContext pattern (`vo/sales/appointment_agent/link_only/PRIOR_CONTEXT_GUIDE.md`).
+- Reuse the Ruchika AI agent with `priorContext`, for example: `Earlier contact with them. Met at the TiE Global Summit in Indore on 14 Dec, tried a clinic receptionist demo, 300 calls a day, wants appointment booking.` This fits the existing priorContext pattern (`vo/sales/appointment_agent/link_only/PRIOR_CONTEXT_GUIDE.md`).
 - Hot leads are better handled by a founder in person.
 
 ---
@@ -246,10 +246,10 @@ BPO and call-centre owners and IT system integrators in MP and Central India cou
 | Need | Existing asset |
 |---|---|
 | Industry demos (#10) | `vo/sales/appointment_agent/industry_pitch.json` (11 industries with name aliases and pitch lines) |
-| Follow-up WhatsApp and email (#4) | `vo/sales/appointment_agent/link_only/email_gen/`, `vo/sales/appointment_agent/whatsapp/`, `vo/sales/appointment_agent/email/` |
+| Follow-up WhatsApp and email (#4) | `vo/sales/appointment_agent/email_gen/`, `vo/sales/appointment_agent/whatsapp/`, `vo/sales/appointment_agent/email/` |
 | Demo booking link (#4) | The Google Calendar booking page used by Ruchika AI link-only |
-| Post-call analysis and scoring (#3) | `vo/sales/appointment_agent/link_only/pca/` (base to extend with lead fields and score) |
-| Follow-up call (#15) | `vo/sales/appointment_agent/link_only/default/` with priorContext |
+| Post-call analysis and scoring (#3) | `vo/sales/appointment_agent/pca/` (base to extend with lead fields and score) |
+| Follow-up call (#15) | `vo/sales/appointment_agent/default/` with priorContext |
 | Multilingual behaviour (#6) | Language rules from our BPCL multilingual agents (industry described only, no client names) |
 | Live numbers (#8) | Call logs DB and Grafana |
 
