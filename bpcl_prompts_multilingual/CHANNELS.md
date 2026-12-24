@@ -2577,3 +2577,15 @@ separately, and no size signal will ever reveal it.
 | **Why SVC-EN-01 did not hold** | ① The top language rule said quoted lines are "translated, never transliterated" and FIXED LINES said "the whole sentence is in that language". ② The tool rule said the only word for a complaint is the native one. ③ Details, information, confirmation and process were on no common list; each agent had its own. ④ getConsumerDetails, which speaks the mobile-number lines, had one short service-word line, far down. ⑤ The rule sat 50 to 150 lines down. ⑥ "The consumer's own word if they used it first" let one native word change the rest of the call. |
 | **Now** | SVC-EN-02 follows LANGUAGE — HIGHEST PRIORITY in all 46 live prompts, with one common list. The lines above point to it. The mirror exception is gone, the word cylinder included. HOW INDIA SPEAKS keeps only an agent's extra words. vaaniQA reports the native word even if the consumer used it. |
 | **Unchanged** | The script of the reply, numbers and dates in the consumer's language, fixed names, screen labels. |
+
+### LIVE-1224 · Five faults from the 24 December calls — bpcl_showroom_crc, bpcl_lite_zip (prompts/ and legacy/), ivrs_commercial (2026-12-24)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-24, from that day's production calls. Each fault was seen on one channel and is fixed on all three, because any channel can get the same call. |
+| **STATUS-ASK-01** | A delivery question was answered with a request for the complaint number. The number is asked for only after the consumer has said they complained before. The unsuccessful delivery attempt (S-D) is the main part of activeDeliveryAgent's answer and is said again if cut off. |
+| **RECORD-SAYS-01** | A consumer's cancellation message was confirmed as fact while the record showed a live order. The status sentences are the record; Intent, Context and the consumer's words are the consumer's account. activeDeliveryAgent tells them the order shows active; a repeat is a DATA DISPUTE. |
+| **OTHER-NUM-01** | A lookup ran on a number padded from four spoken digits. New, narrow exception to RECORD-01: only when the consumer says the record is not theirs because their connection is on another mobile number, the specialist collects ten spoken digits, reads them back, and looks up after the yes. A number offered in any other case still changes nothing. Until the platform keeps district and state after a lookup, a complaint after one can still fail. |
+| **CLOSE-ONCE-01** | The goodbye was in the text and in preToolMessage. A reply and the goodbye never share a turn. |
+| **NAME-SRC-01** | "Your name is Customer." The top line of unregisteredComplaintAgent began at the confirmation and skipped asking. The name comes only from the consumer's own words on the call. |
+| **vaaniQA** | F2 covers OTHER-NUM-01. |
