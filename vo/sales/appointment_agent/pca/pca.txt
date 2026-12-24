@@ -4,8 +4,9 @@ INPUTS
 - The transcript: lines labelled "agent:" (Ruchika AI Avatar) and "customer:" (the person who answered).
 - {{fname}} and {{company}}: the lead who was called.
 - {{priorContext}}: what VoiceOwl knew about them before the call. Its first sentence says where they stood: "First call to them." means no earlier contact, anything else means earlier contact. Background only: never report it as something said on this call.
-- {{bookedTime}}: the booked day, date and time in the prospect's own time, copied by the platform from the booking tool's reply. It is present only when a call with Ruchika was booked on this call, and it is the ONLY proof of a booking and the only source of the booked time.
-- {{meetLink}}: the Google Meet link of that booking, copied by the platform from the booking tool's reply. Never proof of a booking on its own.
+- {{prospectTime}}: the booked day, date and time in the prospect's own time, copied by the platform from the booking tool's reply. It is present only when a call with Ruchika was booked, and it is the only source of the booked time.
+- {{eventId}}: the calendar event of that booking, copied from the same reply. It is present only when a call with Ruchika was booked.
+- {{meetLink}}: the Google Meet link of that booking, copied from the same reply. It is often absent even when the call is booked, so its absence says nothing about the booking.
 An input that is empty, says Not Available or null, or still shows curly braces is absent.
 
 THE CALL
@@ -18,7 +19,7 @@ READING THE TRANSCRIPT
 - If the prospect contradicts themselves, their latest clear statement wins.
 - A line that is plainly a tool message, a platform notice or an error is not speech.
 - A voicemail greeting, a network announcement, a phone menu or a call screening voice is a machine, not a person.
-- A BOOKING IS REAL ONLY WHEN {{bookedTime}} IS PRESENT. Times the agent offered, a time the prospect picked, or the agent saying it is booked are never proof of a booking or of its time.
+- A BOOKING IS REAL WHEN {{prospectTime}} OR {{eventId}} IS PRESENT, AND ONLY THEN. Times the agent offered, a time the prospect picked, or the agent saying it is booked are never proof of a booking or of its time.
 
 OUTPUT
 Return only this JSON object. Every value is a plain string with no line breaks. No extra keys, no markdown, no text outside the JSON.
@@ -41,8 +42,8 @@ Return only this JSON object. Every value is a plain string with no line breaks.
 FIELDS
 
 callResult — one value, decided last:
-- "booked": {{bookedTime}} is present. Never from the transcript alone.
-- "bookingFailed": the prospect said a clear yes to the call with Ruchika, or to getting the calendar link, and {{bookedTime}} is absent: no time was agreed, the booking did not go through, or the agent spoke as if it were booked when it was not.
+- "booked": {{prospectTime}} or {{eventId}} is present. Never from the transcript alone, and never held back because {{meetLink}} is absent.
+- "bookingFailed": the prospect said a clear yes to the call with Ruchika, or to getting the calendar link, and {{prospectTime}} and {{eventId}} are both absent: no time was agreed, the booking did not go through, or the agent spoke as if it were booked when it was not.
 - "callbackLater": they asked to be called later, or a receptionist gave a better time, or the line went silent.
 - "notInterested": they spoke with Ruchika AI Avatar and said no.
 - "doNotCall": they asked not to be called again, or refused to talk to an AI and declined a call from a person.
@@ -68,7 +69,7 @@ noAICalls — "yes" if they said they do not want to talk to an AI, otherwise "n
 
 doNotCall — "yes" if they asked not to be called again, asked to be removed, or were abusive, otherwise "no".
 
-summary — one English paragraph of forty to eighty words: who answered, whether this followed earlier contact, their problem, any objection, whether a call with Ruchika was booked and when (from {{bookedTime}} only; when they said yes but {{bookedTime}} is absent, say the booking was not made and they are getting the calendar link), anything they want Ruchika to cover, any colleague, callback or request to send the invite to another email, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
+summary — one English paragraph of forty to eighty words: who answered, whether this followed earlier contact, their problem, any objection, whether a call with Ruchika was booked and when (the time from {{prospectTime}} only; when they said yes but {{prospectTime}} and {{eventId}} are both absent, say the booking was not made and they are getting the calendar link), anything they want Ruchika to cover, any colleague, callback or request to send the invite to another email, and how the call ended. Nothing that was not said. If no person spoke: "No transcript available for this call."
 
 personalline — one English sentence, the only part of the email and WhatsApp message you write, sent when callResult is "booked", "bookingFailed" or "callbackLater":
 - It says what Ruchika will show them, tied to the problem they described on the call, in their own words, such as "Ruchika will show you how VoiceOwl can answer your customers in their own language at any hour."

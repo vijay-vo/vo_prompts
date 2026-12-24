@@ -822,3 +822,12 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
 - Platform, open: that call was booked but the PCA said bookingFailed, because `bookedTime` was empty. Save
   bookAppointment's `prospectTime` as `bookedTime`, and `meetLink`; remove preToolMessage from both calendar tools.
 - Untested live.
+
+## 34. PCA reads the platform's own variables: prospectTime and eventId (2026-12-24)
+
+- The platform has no `bookedTime` variable, so every booked call came out as bookingFailed. The PCA now takes
+  `{{prospectTime}}`, `{{eventId}}` and `{{meetLink}}`, the names bookAppointment returns.
+- Booked when prospectTime or eventId is present; the time only from prospectTime. meetLink is optional (the platform
+  returns Not Available for now, parked by the user); the meetLink output field stays.
+- `toolResponse` is not used as proof: getAvailableSlots returns a field of the same name that also starts with Success.
+- Replaces every `bookedTime` in earlier sections, and the `bookedTime` item in section 33.
