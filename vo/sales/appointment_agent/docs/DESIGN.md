@@ -788,3 +788,16 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
   callResult is "booked", else "none". `{{bookedTime}}` stays the only proof of a booking. Note: the platform's
   bookAppointment currently answers before Google attaches the Meet link (about 3 s after insert), so `meetLink` comes
   back Not Available although the event has one; the platform team is fixing the wait.
+
+## 31. Language block rebuilt on the BPCL one (2026-12-24)
+
+- Seen on a live call that day: the prospect spoke full English sentences, and after the second getAvailableSlots reply
+  she answered in Hinglish and stayed in it to the end. The live prompt was the same as the repo's.
+- Likely cause: the old block leaned towards Hindi (any Hindi word meant Hinglish, a long Hindi-only paragraph, Hinglish
+  again in LAST CHECK).
+- Now, in `default/default.txt` and `default_test.txt`: LANGUAGE is the first block. The last full sentence the prospect
+  spoke decides the language, also right after a toolResponse; a word or two never changes it; a language they ask for
+  holds until they ask for another.
+- The Hinglish paragraph is replaced by one principle and one test for every Indian language (BPCL SPEAK-01): the
+  sentence in their language, the words of the business in English. English words stay in English letters, as before.
+- `link_only/` still has the old block. Untested live.
