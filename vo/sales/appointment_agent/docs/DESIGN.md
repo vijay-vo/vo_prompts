@@ -831,3 +831,5 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
   returns Not Available for now, parked by the user); the meetLink output field stays.
 - `toolResponse` is not used as proof: getAvailableSlots returns a field of the same name that also starts with Success.
 - Replaces every `bookedTime` in earlier sections, and the `bookedTime` item in section 33.
+- Same day (user): meetLink removed from the PCA completely, both the input and the output field, and from the variables to
+  save. The prospect gets the Meet link in the Google invite.

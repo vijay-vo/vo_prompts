@@ -178,7 +178,7 @@ nothing was booked the last four are `Not Available`, so the call variables can 
 Platform field for this reply: **toolResponse** (changed 2026-11-27: the prompt reads only this field for both tools and ignores every other field, including Agent Message).
 
 **Save from this reply as call variables:** `prospectTime` and `eventId` under the same names (used by the PCA), `salesTime` →
-`salesTime` (for the CRM), and `meetLink` → `meetLink`. When nothing was booked, they stay `Not Available`.
+`salesTime` (for the CRM). `meetLink` is not saved or used (2026-12-24). When nothing was booked, they stay `Not Available`.
 
 Google shows the event in each person's own calendar timezone by itself. Nobody converts anything by hand.
 
@@ -200,13 +200,13 @@ Reply: `{"sent":true,"toolResponse":"Success: The email was sent.","messageId":"
 
 ## 6. After the call: PCA
 
-Inputs: the transcript, `{{fname}}`, `{{company}}`, `{{priorContext}}`, `{{prospectTime}}`, `{{eventId}}`, `{{meetLink}}`.
+Inputs: the transcript, `{{fname}}`, `{{company}}`, `{{priorContext}}`, `{{prospectTime}}`, `{{eventId}}`.
 
 ### Where each detail comes from
 
 | Detail | Most reliable source |
 |---|---|
-| Booked day and time, Meet link | bookAppointment reply (`prospectTime`, `eventId`, `meetLink`), saved as call variables, then given to the PCA |
+| Booked day and time | bookAppointment reply (`prospectTime`, `eventId`), saved as call variables, then given to the PCA |
 | Booked or not, slot taken, error | bookAppointment reply (`booked`, `reason`); the PCA's `callResult` agrees with it |
 | Invite accepted | not tracked by the PCA (removed 2026-11-25). Google's own accept status needs a later check by `eventId` (not built) |
 | Problem, objections, interest, callback time, colleague, do-not-call | the conversation (PCA) |
@@ -254,10 +254,9 @@ fixed missed-call template. notInterested and doNotCall get the platform's fixed
 
 | Link | Value | Used in | Comes from |
 |---|---|---|---|
-| Meet link | `{{meetLink}}`, e.g. `https://meet.google.com/abc-defg-hij` | booked message only | bookAppointment reply, one per booking |
 | Booking link | `https://calendar.app.google/QPAsAjq8fW6FPv9o6` | bookingFailed and callbackLater messages (PCA), missed-call template (platform) | Ruchika's own Google Calendar appointment schedule, fixed (set 2026-11-27). To change it: pca/pca.txt, email/email.txt, whatsapp/whatsapp.txt, the two platform templates below, and here |
 
-A message never carries both. A booked message without a Meet link says the link is in the invite; it never falls
+A message never carries both. A booked message says the Google Meet link is in the invite; it never falls
 back to the booking link. Ruchika AI never says a link on the call. To change the booking link: THE LINKS in pca/pca.txt
 and the platform's missed-call template.
 
@@ -288,7 +287,7 @@ wrongNumber: no message; the journey ends.
 2. Agent variables: fname, company, industry, industryPitch, priorContext. Nothing else. defaultLanguage is set on the platform as the first message's language and the ASR language hint.
 3. getAvailableSlots: timezone and email added by the platform; preferredDay and preferredTime from the model.
 4. bookAppointment: startTime (HH:MM) and appointmentNotes from the model; email, timezone, fname, lname, company added by the platform.
-5. Save bookAppointment's `prospectTime`, `salesTime`, `eventId` and `meetLink` as call variables of the same names.
+5. Save bookAppointment's `prospectTime`, `salesTime` and `eventId` as call variables of the same names.
 6. PCA inputs as in section 6 (bookedSlot, inviteAccepted, askedIfAI removed 2026-11-25); three message fields mapped; emailStatus and correctedEmail gone.
 7. sendGmail tool after the PCA: to, subject, body (section 5a). Token from `node auth.mjs` with the Gmail scopes.
 8. Server and ngrok running; test the URL from Postman first.
