@@ -260,6 +260,8 @@ A message never carries both. A booked message says the Google Meet link is in t
 back to the booking link. Ruchika AI never says a link on the call. To change the booking link: THE LINKS in pca/pca.txt
 and the platform's missed-call template.
 
+Ruchika's and Vivek's Calendly links, for use when the user asks for their calendar link: CALENDAR_LINKS.md.
+
 ### Platform missed-call template (gatekeeper, voicemail, disconnected, no answer, busy)
 
 WhatsApp body and email body:
