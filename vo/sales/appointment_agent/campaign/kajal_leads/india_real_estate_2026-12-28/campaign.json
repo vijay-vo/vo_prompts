@@ -1,0 +1,8 @@
+{
+  "name": "india_real_estate_2026-12-28",
+  "from": "ruchika@voiceowl.ai",
+  "list": "india_real_estate.csv",
+  "subject": "{{Subject}}",
+  "html": "email.html",
+  "text": "email.txt"
+}
