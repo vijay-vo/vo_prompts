@@ -1,0 +1,8 @@
+{
+  "name": "india_real_estate_vivek_2026-12-28",
+  "from": "SET-VIVEKS-ADDRESS",
+  "list": "india_real_estate_vivek.csv",
+  "subject": "{{Subject}}",
+  "html": "email.html",
+  "text": "email.txt"
+}
