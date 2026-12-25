@@ -1,1 +1,23 @@
-{{Body}}
+Hi {{First Name}},
+
+{{Opening}}
+
+I'm Ruchika, founder at VoiceOwl. I came across {{Project}} while reading about new developments in {{City}}, and it stayed with me. {{True Line}} It made me curious about how you look after buyers once they've booked.
+
+Builders like DLF, Godrej and Lodha have raised what buyers expect, and that means a lot more calls for any team. We can build AI agents that handle these calls and many more:
+
+- {{Point 1}}
+- {{Point 2}}
+- {{Point 3}}
+
+The House of Abhinandan Lodha used AI agents to sell its Naigaon homes.
+
+Shall I set up a demo made for {{Company}}, or send you a short recording first?
+
+Warm regards,
+
+Ruchika
+Founder, VoiceOwl
+voiceowl.ai
+
+P.S. New customers get 500K AI calling minutes at no cost if we speak before 31 December. Not relevant? Just tell me and I won't write again.
