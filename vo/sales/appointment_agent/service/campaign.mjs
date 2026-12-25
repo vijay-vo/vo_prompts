@@ -131,7 +131,7 @@ export function niceName(s) {
 }
 
 // ---------- one mail ----------
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r?\n/g, '<br>\n'); // a cell with line breaks, e.g. a whole {{Body}}, keeps them in every mail app
 // Template comments are notes for us, not for the prospect; Outlook conditional comments stay.
 const stripNotes = (html) => html.replace(/<!--(?!\[if|<!\[endif|>)[\s\S]*?-->\s*/g, '');
 const fill = (t, vals, enc = (s) => s) => t.replace(/\{\{([^}]+)\}\}/g, (m, k) => {
