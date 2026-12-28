@@ -250,6 +250,9 @@ BPCL promotional messages. Vaani does not know which menu a customer hears.
   2026-12-23, COMM-OPEN-01).
 - Vaani does not hold any customer's eligible number, and the period it covers (per day, per month)
   is not known.
+- Cancelling a refill: once it is booked, the customer cannot cancel it themselves and Vaani cannot
+  cancel it. The request goes through the distributor (User, 2026-12-28: the Showroom CRC cancellation
+  policy applies here too, CANCEL-02; BPCL has not confirmed it for commercial, BPCL_QUESTIONS.md 19).
 - How to withdraw consent for promotional messages is not known.
 - Vaani cannot pass the caller back to the IVRS menu. To book, or to use any other menu option, the
   customer ends the call with Vaani and calls the same number again.

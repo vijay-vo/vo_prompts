@@ -2660,10 +2660,21 @@ separately, and no size signal will ever reveal it.
 | **CONFIRM-01** | Default never decides for the consumer whether the confirmation message came. It asks again until they say so, and does not ask when they have already said it. |
 | **BOOK-STATUS-01** | IVRS commercial, bookingEligibleAgent: an order on record is always the first answer, with its date and time. "End the call and book again" is only for a consumer with no order. Another booking is always allowed. |
 | **OTP-MSG-01** | IVRS commercial: a confirmation message, O T P or code that did not come gets a reassurance, then one offer of a complaint, registered only on a yes. |
-| **CANCEL-02** | IVRS commercial: Vaani always says she cannot cancel a booking. COMMERCIAL_KB.md holds no way to cancel one, so she names none (BPCL_QUESTIONS.md, question 19, is open). |
+| **CANCEL-02** | IVRS commercial: Vaani always says she cannot cancel a booking. Updated the same day, see NONLPG-01 and CANCEL-02 below. |
 | **PIN-RETRY-01** | unregisteredComplaintAgent: three PIN code retries, then she says she is facing a technical issue. An error or timeout is retried without asking the consumer again. |
 | **MOB-ASK-01** | getConsumerDetails asks for the mobile number at most twice. |
 | **NOTICE-01** | CRC and Lite zip: for a notice about a connection, such as high income under Ujjwala, she says she does not have its details and offers a complaint. It routes to connectionServicesAgent. |
 | **Left as it was (user decision)** | Date comparison, senior team transfer, hold recordings, threats of self-harm, complaint reasons and Lite zip price answers. |
-| **To confirm** | MOB-ASK-01: with no valid number, two silent lookups end the stage. Whether the platform counts a lookup without a validated number as a failed one has not been seen. Not tested live. |
+| **To confirm** | MOB-ASK-01: with no valid number, two silent lookups end the stage. The user confirmed on 2026-12-28 that the platform counts two bpcl_fetch_all_api lookups without data and then switches to unregisteredComplaintAgent. Not tested live. |
 | **Not changed** | bpcl_contact_center (not live). |
+
+### NONLPG-01, CANCEL-02 · Non-LPG complaints refused, commercial cancellation as in CRC — bpcl_showroom_crc, ivrs_commercial, bpcl_lite_zip (prompts and legacy) (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-28, after call fc60ad3e, where a ticket fine was registered as a gas complaint. |
+| **NONLPG-01** | A complaint that is not about LPG is never registered. The old rule answered once and then registered it if the consumer asked again; that exception is removed in every agent. She gives the same answer each time. The Bharat Petroleum website line stays. |
+| **Unclear money problems** | unregisteredComplaintAgent and legacy Default judge from the consumer's own words. If it is not clear what the money was for, they ask before taking a name or switching. |
+| **CANCEL-02** | IVRS commercial now follows the CRC policy: Vaani cannot cancel a booking, and the request goes through the distributor. The "nearest Customer Relation Centre" part of the CRC line is left out, because commercial prompts hold no CRC office. |
+| **vaaniQA** | Registering a non-LPG complaint is now an error, not an escalation. |
+| **Not changed** | bpcl_contact_center (not live). CRC cancellation text. |
