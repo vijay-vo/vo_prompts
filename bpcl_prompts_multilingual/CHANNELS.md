@@ -2589,3 +2589,13 @@ separately, and no size signal will ever reveal it.
 | **CLOSE-ONCE-01** | The goodbye was in the text and in preToolMessage. A reply and the goodbye never share a turn. |
 | **NAME-SRC-01** | "Your name is Customer." The top line of unregisteredComplaintAgent began at the confirmation and skipped asking. The name comes only from the consumer's own words on the call. |
 | **vaaniQA** | F2 covers OTHER-NUM-01. |
+
+### TOOLS-BACK-01 · The YOU NEVER CALL list is back in the specialists; no lookup exception — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | User decision, 2026-12-28. On 25 and 26 December specialists ran bpcl_fetch_all_api again in 11 of the 16 CRC calls that had a fetch. |
+| **What** | In all 28 specialist prompts, THESE ARE ALL YOUR TOOLS (RECORD-01) is replaced by the five paragraphs it had replaced, word for word from before 45de378: YOU NEVER CALL, the whole-list line, STAY UNCALLED, NOT KNOWING SOMETHING and YOU NEVER ASK FOR THEIR MOBILE NUMBER. The matching line in §22 of connectionServicesAgent and subsidyAgent is back too. |
+| **Removed** | OTHER-NUM-01 (LIVE-1224), in the prompts and in vaaniQA F2: it let a specialist take another number and call bpcl_fetch_all_api. |
+| **Unchanged** | The RECORD-01 routine at the top (a cut-off answer is given again) and the rest of LIVE-1224. |
+| **Still open** | Platform: complaints also failed on calls where only getConsumerDetails had fetched (1ad815eb, 14ce567f), so this change alone is not expected to fix them. Not tested live. |
