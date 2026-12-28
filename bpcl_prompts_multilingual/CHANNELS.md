@@ -2648,3 +2648,22 @@ separately, and no size signal will ever reveal it.
 | **Status** | Spoken by the name the tool gives (New stays New) and never explained: BPCL has given no meanings. The comment follows when there is one. This replaces "say what the status means, never its English label". vaaniQA C30 says the same. |
 | **Not changed** | bpcl_fetch_all_api and its spoken line (user decision). bpcl_contact_center (not live). |
 | **Platform** | A tool that offers preToolMessage can still get one from the model. validatecomplaintno should not offer it, as validatecontactno does not appear to. |
+
+### CALLS-DEC28 · Fixes from the review of production calls, 24 to 28 December — bpcl_showroom_crc, ivrs_commercial, bpcl_lite_zip (prompts and legacy) (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | Review of all production calls of CRC, IVRS commercial and New Connection, 24 to 28 December 2026, and the user's decision on each finding. |
+| **CPL-30** | Complaint numbers were still invented, or said before the tool ran. The top rule of every agent that registers complaints is now one check before any sentence about a new complaint: is there a Result? No Result means the turn is the call; the number is copied only from the Result. |
+| **NAME-01** | Tool and agent names were spoken aloud. The naming rule now covers agent names and says what to do instead: delete the sentence and make the call. |
+| **LANG-01** | Hindi callers were answered in Marathi, and in English spelled in Devanagari. Language is decided by the words, not by the script or the greeting. In legacy Default the switch lines are described instead of quoted, so there is no English sentence to copy. |
+| **CONFIRM-01** | Default never decides for the consumer whether the confirmation message came. It asks again until they say so, and does not ask when they have already said it. |
+| **BOOK-STATUS-01** | IVRS commercial, bookingEligibleAgent: an order on record is always the first answer, with its date and time. "End the call and book again" is only for a consumer with no order. Another booking is always allowed. |
+| **OTP-MSG-01** | IVRS commercial: a confirmation message, O T P or code that did not come gets a reassurance, then one offer of a complaint, registered only on a yes. |
+| **CANCEL-02** | IVRS commercial: Vaani always says she cannot cancel a booking. COMMERCIAL_KB.md holds no way to cancel one, so she names none (BPCL_QUESTIONS.md, question 19, is open). |
+| **PIN-RETRY-01** | unregisteredComplaintAgent: three PIN code retries, then she says she is facing a technical issue. An error or timeout is retried without asking the consumer again. |
+| **MOB-ASK-01** | getConsumerDetails asks for the mobile number at most twice. |
+| **NOTICE-01** | CRC and Lite zip: for a notice about a connection, such as high income under Ujjwala, she says she does not have its details and offers a complaint. It routes to connectionServicesAgent. |
+| **Left as it was (user decision)** | Date comparison, senior team transfer, hold recordings, threats of self-harm, complaint reasons and Lite zip price answers. |
+| **To confirm** | MOB-ASK-01: with no valid number, two silent lookups end the stage. Whether the platform counts a lookup without a validated number as a failed one has not been seen. Not tested live. |
+| **Not changed** | bpcl_contact_center (not live). |
