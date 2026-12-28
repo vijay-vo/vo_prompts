@@ -2635,3 +2635,16 @@ separately, and no size signal will ever reveal it.
 | **Not changed** | bpcl_contact_center (not live). |
 | **Platform dependency** | validatecomplaintno must exist and be attached to each workflow BEFORE these prompts are published. On 2026-12-28 it was not in the CRC (v1.227) or IVRS commercial (v1.49) workflow. Published without it, no complaint status can be checked. |
 | **To confirm** | The prompts assume it behaves like validatecontactno: it keeps nothing between calls, and its Result carries a state and a Next field. Its state names and parameter name are not written in the prompts, because they have not been seen. Not tested live. |
+
+### CST-VAL-02 · Fixes from the first test call with validatecomplaintno — bpcl_lite_zip (prompts and legacy), bpcl_showroom_crc, ivrs_commercial (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | Lite zip legacy test call cc1cbe76 on 2026-12-28, and the user's decisions after it. |
+| **Seen** | Default asked for the complaint number and validated it before switching. A spoken line went out with the validation call and another after its Result. The status was explained with words that were not in the tool's message, and the turn ended with a question. |
+| **Default** | A rule near the top (EARLIER COMPLAINT — YOU SWITCH AT ONCE): switch on the turn an earlier complaint comes up, and never ask for, collect or validate its number. |
+| **Number** | The complaint agent always asks for the full number fresh. Digits and validation Results from before it became active do not count. |
+| **Validation** | No text and no preToolMessage with the call, then exactly one line after its Result, as getConsumerDetails does. The prompts now name the Results seen live, partial_complaint_number and complaint_number_captured, and the one key, complaintNumber. The invalid Result has not been seen, so it is described by meaning. |
+| **Status** | Spoken by the name the tool gives (New stays New) and never explained: BPCL has given no meanings. The comment follows when there is one. This replaces "say what the status means, never its English label". vaaniQA C30 says the same. |
+| **Not changed** | bpcl_fetch_all_api and its spoken line (user decision). bpcl_contact_center (not live). |
+| **Platform** | A tool that offers preToolMessage can still get one from the model. validatecomplaintno should not offer it, as validatecontactno does not appear to. |
