@@ -99,7 +99,7 @@ multi-district territory and many distributors, and it is **not** the consumer's
 ## Channel-specific inventory
 
 **Tools:** `switchagent`, `callhangup`, `bpcl_create_complaint`, `calltransfer`,
-`bpcl_complaint_status` (CST-PORT-01), `bpcl_create_unregistered_complaint`, `updateContact`,
+`validatecomplaintno` (CST-VAL-01), `bpcl_complaint_status` (CST-PORT-01), `bpcl_create_unregistered_complaint`, `updateContact`,
 `get_pincode_data`, `validatecontactno`, `bpcl_fetch_all_api`, plus `bpcl_get_subsidy_details`,
 `bpcl_get_refill_history`, `bpcl_get_consumer_details`, `bpcl_check_refill_status`.
 
@@ -132,8 +132,8 @@ breaks, start at its §4 checklist. What it means here:
 - **`bpcl_complaint_status` carries exactly `complaintNumber`** (CST-PORT-01): the 8 digits the consumer
   gave and confirmed, nothing else. Its answer fields (Comments, Complaint Status) are the platform's and
   are never filled. The turn is the call alone, and the status is spoken only from the tool's message.
-  At most three checks per call, each a different number and each its own call; a number of any
-  length other than eight is never read back, confirmed or sent (CST-PORT-02).
+  At most three checks per call, each a different number and each its own call; a number is read
+  back and sent only after `validatecomplaintno` has judged it complete (CST-VAL-01).
 - **No backticks** in a live prompt; the line-1 directive keeps the tool name without them.
 - **The complaint number** is all its digits in one turn, one digit word at a time in the
   consumer's language with `" - "` between them, never a whole number and never an amount (NUM-08,

@@ -2621,3 +2621,17 @@ separately, and no size signal will ever reveal it.
 | **Replaces** | Two COMM-TOOLS-01 decisions (2026-12-03): the repeated tool lists were removed as copies, and no line was added at the top of the prompts. |
 | **Commercial differences** | Four tools, no transfer, and no subsidy in the first line or the lists. |
 | **Unchanged** | Default, routingAgent, getConsumerDetails, emergencyAgent, newConnectionAgent, unregisteredComplaintAgent and genericInfoComplaintAgent_v2. |
+
+### CST-VAL-01 · validatecomplaintno judges the complaint number before a status check — bpcl_showroom_crc, bpcl_lite_zip, ivrs_commercial (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-28. bpcl_complaint_status kept failing because the agent sent a number that was not the right eight digits: the model cannot be trusted to count them. The same problem with the mobile number was solved by validatecontactno. |
+| **What** | In every agent that holds bpcl_complaint_status: each time the consumer gives digits, validatecomplaintno is called alone, with every digit so far. Its Result decides the next turn: ask for more, ask again, or read the number back. bpcl_complaint_status is called only after a complete Result and the consumer's yes. |
+| **Replaces** | CST-PORT-02's length gate, where the agent counted the eight digits itself. The PIN code gate in unregisteredComplaintAgent is unchanged. |
+| **Limits** | Validating uses up none of the three status checks. |
+| **Lists** | validatecomplaintno is in every tool list of the holders (unregisteredComplaintAgent now has eight tools in CRC, seven in the other two) and in YOU NEVER CALL of the agents that do not check a status. vaaniQA F10 and C23 know about it. |
+| **Also changed** | genericInfoComplaintAgent_v2 in all three channels and bpcl_lite_zip/legacy, kept level. |
+| **Not changed** | bpcl_contact_center (not live). |
+| **Platform dependency** | validatecomplaintno must exist and be attached to each workflow BEFORE these prompts are published. On 2026-12-28 it was not in the CRC (v1.227) or IVRS commercial (v1.49) workflow. Published without it, no complaint status can be checked. |
+| **To confirm** | The prompts assume it behaves like validatecontactno: it keeps nothing between calls, and its Result carries a state and a Next field. Its state names and parameter name are not written in the prompts, because they have not been seen. Not tested live. |
