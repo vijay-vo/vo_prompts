@@ -34,8 +34,8 @@ Bharat Gas Lite, Lite zip, complaint and complaint-status procedures — is the 
 
 - `Default`: `switchagent` (only `unregisteredComplaintAgent`), `callhangup`.
 - `unregisteredComplaintAgent`: `updateContact`, `get_pincode_data`, `bpcl_create_unregistered_complaint`,
-  `bpcl_complaint_status`, `switchagent` (only `Default`), `callhangup`. The platform must expose
-  `bpcl_complaint_status` to it.
+  `validatecomplaintno` (CST-VAL-01), `bpcl_complaint_status`, `switchagent` (only `Default`), `callhangup`.
+  The platform must expose `validatecomplaintno` and `bpcl_complaint_status` to it.
 
 Routing back to `Default` is deliberate: there is no `routingAgent`. `Default` reads the conversation
 history, not a handoff block, and never greets: the platform plays the greeting.
