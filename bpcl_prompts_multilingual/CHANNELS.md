@@ -2599,3 +2599,14 @@ separately, and no size signal will ever reveal it.
 | **Removed** | OTHER-NUM-01 (LIVE-1224), in the prompts and in vaaniQA F2: it let a specialist take another number and call bpcl_fetch_all_api. |
 | **Unchanged** | The RECORD-01 routine at the top (a cut-off answer is given again) and the rest of LIVE-1224. |
 | **Still open** | Platform: complaints also failed on calls where only getConsumerDetails had fetched (1ad815eb, 14ce567f), so this change alone is not expected to fix them. Not tested live. |
+
+### LOOKUP-DONE-01 · The lookup is finished before a specialist speaks — bpcl_showroom_crc (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-28. With TOOLS-BACK-01 live (v1.225), activeDeliveryAgent still ran the validation and lookup tools. Production logs show the same loop on 23 December on v1.216, which had the full YOU NEVER CALL block, so the list alone does not stop it. It mostly starts on the specialist's first turn. |
+| **Added** | A first line in the ten specialists that hold a record: the lookup is finished, the first turn comes straight from handoffSummary, the five tools they may call, and the lookup tools they never call. |
+| **Restored** | YOUR DATA IS ALREADY IN FRONT OF YOU, word for word from before 45de378, above RECORD-01. TOOLS-BACK-01 had left it out. |
+| **Corrected** | TOOL RECOVERY and the two "no Result" lines cover only the tools under YOU CAN CALL, and never a lookup from before the switch (only the two booking agents limited it before). SOURCE GATE now names handoffSummary as a source; it asked for "a tool Result you received on this turn". |
+| **Unchanged** | Flows, complaint rules, HANDOFF-01, RECORD-01. genericInfoComplaintAgent_v2 (test candidate, not deployed) is not changed. bpcl_lite_zip and ivrs_commercial are not changed: the user asked for CRC first. |
+| **Still open** | Platform: every agent is given every tool. Limiting specialists to their five tools is the full fix, with the tech team. |
