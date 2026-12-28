@@ -2611,3 +2611,13 @@ separately, and no size signal will ever reveal it.
 | **Corrected** | TOOL RECOVERY and the two "no Result" lines cover only the tools under YOU CAN CALL, and never a lookup from before the switch (only the two booking agents limited it before). SOURCE GATE now names handoffSummary as a source; it asked for "a tool Result you received on this turn". |
 | **Unchanged** | Flows, complaint rules, HANDOFF-01, RECORD-01. genericInfoComplaintAgent_v2 (test candidate, not deployed) is not changed. bpcl_lite_zip and ivrs_commercial are not changed: the user asked for CRC first. |
 | **Still open** | Platform: every agent is given every tool. Limiting specialists to their five tools is the full fix, with the tech team. |
+
+### COMM-LOOKUP-DONE-01 · LOOKUP-DONE-01 in the commercial channel — ivrs_commercial (2026-12-28)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-28, after a CRC test call on v1.227 answered without the repeat lookup. |
+| **What** | The nine specialists that hold a record get the same change as CRC: the first line THE LOOKUP IS FINISHED, YOUR DATA IS ALREADY IN FRONT OF YOU (word for word from before 45de378), [TOOL BLOCKER — MANDATORY] and FORBIDDEN TO YOU, BY NAME, ALWAYS (word for word from before 00fa3c9, one combined blocker in connectionServicesAgent), and TOOL RECOVERY, the "no Result" lines and SOURCE GATE limited to the agent's own tools and handoffSummary. |
+| **Replaces** | Two COMM-TOOLS-01 decisions (2026-12-03): the repeated tool lists were removed as copies, and no line was added at the top of the prompts. |
+| **Commercial differences** | Four tools, no transfer, and no subsidy in the first line or the lists. |
+| **Unchanged** | Default, routingAgent, getConsumerDetails, emergencyAgent, newConnectionAgent, unregisteredComplaintAgent and genericInfoComplaintAgent_v2. |
