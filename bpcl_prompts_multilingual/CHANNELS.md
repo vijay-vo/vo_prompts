@@ -2701,3 +2701,17 @@ separately, and no size signal will ever reveal it.
 | **Not changed** | Tools, never-call lists, variables, routing, complaint reasons, facts. |
 | **Tested** | Scripted calls on gpt-5.4 and gpt-6-luna: 12 agents, Hindi, Marathi, Bengali, Tamil, English. The last small wording change got only a few runs, because the model gateway failed. Not on deepseekv4.1-flash-1017 or gemini-3.1-flash-lite. |
 | **Live** | 2026-12-29, at the user's request: v1.236, journey 1.391. Fallback: v1.235, the CRC-SOP-01 text, git 731391b. |
+
+### CRC-GAPS-01 · CRC SOP prompts: what the long prompts had and the SOP prompts had lost — bpcl_showroom_crc/prompts_sop (2026-12-29)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-29: many things in the long prompts, and in the fixes made since go-live, may be missing from the SOP prompts; find them and add them in the SOP way. |
+| **How** | All 16 long prompts read against their SOP prompt. Ledger titles read, and the full rows for the later CRC fixes. Each gap went into the rule or step it belongs to; no new section. |
+| **Shared rules** | 3 SHORT: do not repeat their question, never ask again for what they told you, a repeat is shorter and simpler. 4 TRUE: unknown is not zero or none. 5 DOING: call the tool without saying the line twice. 7 NUMBERS: dates by month name, whole amounts with rupees, slower dictation, wrong digit count, digits in the language they count in. 8 NAMES: capital-letter records, long addresses, web addresses, finding a label. 9 HEARING: own echo, unfinished or unclear speech, the same question again, being interrupted, being asked to wait. |
+| **Shared steps** | R2 what you will write. P5 complaint and transfer both failed. T6 a caller who will leave for another company. V5 areas under this office. Lite zip: started in some cities, night orders, O T P and document at delivery, no confirming of prices. |
+| **Per agent** | connectionServicesAgent J4: NOTICE-01 (Default and routingAgent sent notices there, but only subsidyAgent had the step). activeDeliveryAgent: payment received, and Lite zip once on a later turn after the complaint. paymentAgent: cash asked after full online payment, no view of the bank account. Small additions in both booking agents, newConnectionAgent, genericInfoComplaintAgent, unregisteredComplaintAgent, getConsumerDetails and emergencyAgent. |
+| **Not changed** | Tools, never-call lists, variables, routing, complaint reasons. |
+| **Size** | About 9,500 to 32,700 characters each (before: 9,000 to 29,500). |
+| **Tested** | Scripted calls with 12 of the 16 agents on gpt-5.4, some also on gpt-6-luna. Not run: eligibleDeliveryAgent, notEligibleDeliveryAgent, routingAgent, unregisteredComplaintAgent. Not on deepseekv4.1-flash-1017, the live model. |
+| **Live** | No. Production still runs v1.236, the CRC-WARM-01 text, git dc69372. |
