@@ -2689,3 +2689,14 @@ separately, and no size signal will ever reveal it.
 | **Different on purpose** | Default sends a second cylinder to connectionServicesAgent. The live Default names two agents for it. emergencyAgent reads `{{handoffSummary}}` directly. For smoke or a hot cylinder, nobody is told to reach for the regulator. |
 | **Not carried over** | Worked examples, repeated reminders, and stories from past calls. |
 | **Live** | 2026-12-29, at the user's request: v1.234, journey 1.389. Not tested on any model or call before that. Fallback: v1.233, git 312d85d. |
+
+### CRC-WARM-01 · CRC SOP prompts: warmth and natural speech — bpcl_showroom_crc/prompts_sop (2026-12-29)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-29, after a live call on the SOP prompts: no warmth or condolence, and the speech is less natural than with the long prompts. |
+| **Cause** | The short rules lost the persona. "Start on the substance" and "say so once" removed the caring words, and R4 told the agent to say "noted" each time the consumer came back. |
+| **Corrected** | Rules 2 WORDS, 3 SHORT, 4 TRUE, 6 (KIND is now WARM) and 9 HEARING; the first-turn line in THE RECORD; R3, R4 and Z1; the final check. unregisteredComplaintAgent R9 and R10, newConnectionAgent P6 and activeDeliveryAgent A1 and A2 to match. |
+| **Not changed** | Tools, routing, complaint reasons, facts. emergencyAgent, getConsumerDetails and routingAgent do not carry rule 6; they get the speech rule, and HEARING where they share it. |
+| **Tested** | Old against new on gpt-5.4 and gpt-6-luna, scripted calls. Not on gemini-3.1-flash-lite or deepseekv4.1-flash-1017: no access from here. |
+| **Live** | No. Production (v1.235) still has the CRC-SOP-01 text. |

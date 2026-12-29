@@ -216,7 +216,7 @@ the user says so. Until then, a fix to the deployed agent goes into v2 too, or t
 
 ## `prompts_sop/` — all 16 agents as short SOP prompts, LIVE since 2026-12-29 (CRC-SOP-01)
 
-**Production runs `prompts_sop/`: v1.234, journey 1.389.** `prompts/` is the fallback: v1.233, git 312d85d.
+**Production runs `prompts_sop/`: v1.234, journey 1.389.** `prompts/` is the fallback: v1.233, git 312d85d. The newer text in `prompts_sop/` (CRC-WARM-01) is not published yet.
 `prompts_sop/` holds the same 16 agents, same folder and file
 names, rewritten in the numbered-step template that did better in the activeDeliveryAgent test, with this
 channel's rules. Each file: rules, tools with the never-call list, the record, lettered steps, facts, a
