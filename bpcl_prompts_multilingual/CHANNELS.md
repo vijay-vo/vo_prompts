@@ -2684,8 +2684,8 @@ separately, and no size signal will ever reveal it.
 | | |
 |---|---|
 | **Source** | User, 2026-12-29: write all CRC agents in a new folder, in the template of the activeDeliveryAgent SOP draft, with our rules. |
-| **What** | 16 prompts, 7,700 to 27,500 characters each, where the live ones are 33,700 to 189,100. The live `prompts/` are untouched and stay deployed. |
+| **What** | 16 prompts, 7,700 to 27,500 characters each, where the live ones are 33,700 to 189,100. `prompts/` is unchanged and is the fallback. |
 | **Kept** | Named never-call lists, complaint and status procedures, silent tool calls, validatecomplaintno, NONLPG-01, PIN-RETRY-01, MOB-ASK-01, NOTICE-01, CONFIRM-01, exact complaint reasons. |
 | **Different on purpose** | Default sends a second cylinder to connectionServicesAgent. The live Default names two agents for it. emergencyAgent reads `{{handoffSummary}}` directly. For smoke or a hot cylinder, nobody is told to reach for the regulator. |
 | **Not carried over** | Worked examples, repeated reminders, and stories from past calls. |
-| **To test** | Not tested on any model or call. Run it against the live prompts on fresh calls before publishing. |
+| **Live** | 2026-12-29, at the user's request: v1.234, journey 1.389. Not tested on any model or call before that. Fallback: v1.233, git 312d85d. |

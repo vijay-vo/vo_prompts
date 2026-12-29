@@ -36,8 +36,8 @@ shared truth that must stay identical across all three channels lives in [../CLA
 | Path | What it holds |
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | The channel contract — escalation, persona, tool inventory, open items |
-| [prompts/](prompts/) | The shipped `.txt` prompts, one folder per agent group |
-| [prompts_sop/](prompts_sop/) | The same 16 agents as short SOP prompts. **Test candidate, NOT deployed** (CRC-SOP-01) |
+| [prompts/](prompts/) | The long `.txt` prompts, one folder per agent group. Fallback, v1.233 |
+| [prompts_sop/](prompts_sop/) | The same 16 agents as short SOP prompts. **LIVE in production since 2026-12-29**, v1.234 (CRC-SOP-01) |
 | [docs/](docs/) | [ORCHESTRATION.md](docs/ORCHESTRATION.md) (routing spec, spec-only — not yet applied to the prompts), [FLOW.md](docs/FLOW.md), [Flow.mmd](docs/Flow.mmd), [CUSTOMER_STATUS_SPEC.md](docs/CUSTOMER_STATUS_SPEC.md) |
 
 ### prompts/ — folder to agent

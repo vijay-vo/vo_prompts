@@ -214,14 +214,15 @@ It keeps the CRC axes: the `{{crcOfficeCity}}` / `{{crcOfficeAddress}}` pair, `{
 failed complaint as T3. It uses the same injected variables as the deployed file. Deploy it only when
 the user says so. Until then, a fix to the deployed agent goes into v2 too, or the ledger says why not.
 
-## `prompts_sop/` — all 16 agents as short SOP prompts, a test candidate, NOT deployed (CRC-SOP-01, 2026-12-29)
+## `prompts_sop/` — all 16 agents as short SOP prompts, LIVE since 2026-12-29 (CRC-SOP-01)
 
-**`prompts/` stays deployed and unchanged.** `prompts_sop/` holds the same 16 agents, same folder and file
+**Production runs `prompts_sop/`: v1.234, journey 1.389.** `prompts/` is the fallback: v1.233, git 312d85d.
+`prompts_sop/` holds the same 16 agents, same folder and file
 names, rewritten in the numbered-step template that did better in the activeDeliveryAgent test, with this
 channel's rules. Each file: rules, tools with the never-call list, the record, lettered steps, facts, a
-last check. Not tested on calls yet.
+last check. It went live without test calls, so review the first calls.
 
-- A fix in `prompts/` is not carried over here on its own. Before a test, compare the two.
+- A fix for a live CRC call goes in `prompts_sop/`. A fix in `prompts/` is not carried over on its own.
 - To fix a behaviour here, correct the step that failed. Do not add a new rule next to it.
 - Sections R, S, P, V, Z and the common rules read the same in every specialist. Change them in all of them.
 - What differs from the live prompts on purpose is in [../CHANNELS.md](../CHANNELS.md), CRC-SOP-01.
