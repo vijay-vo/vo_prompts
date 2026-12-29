@@ -2714,4 +2714,4 @@ separately, and no size signal will ever reveal it.
 | **Not changed** | Tools, never-call lists, variables, routing, complaint reasons. |
 | **Size** | About 9,500 to 32,700 characters each (before: 9,000 to 29,500). |
 | **Tested** | Scripted calls with 12 of the 16 agents on gpt-5.4, some also on gpt-6-luna. Not run: eligibleDeliveryAgent, notEligibleDeliveryAgent, routingAgent, unregisteredComplaintAgent. Not on deepseekv4.1-flash-1017, the live model. |
-| **Live** | No. Production still runs v1.236, the CRC-WARM-01 text, git dc69372. |
+| **Live** | 2026-12-29, at the user's request: v1.237, journey 1.392. Fallback: v1.236, the CRC-WARM-01 text, git dc69372. |
