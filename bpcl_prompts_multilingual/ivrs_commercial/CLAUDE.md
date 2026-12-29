@@ -108,6 +108,14 @@ commerciallpg.in are never given.
   "including taxes and charges" only when asked. "What do I pay at delivery" is the cash-memo amount payable in
   handoffSummary, for the whole order. Never derive one from the other.
 
+## `prompts_sop/` — the 15 live-call agents as short SOP prompts, NOT deployed (COMM-SOP-01, 2026-12-29)
+
+Same folder and file names as `prompts/`, in the CRC SOP template
+([../CHANNELS.md](../CHANNELS.md) COMM-SOP-01). `prompts/` stays the deployed set and is unchanged.
+- Until the user picks one set, a behaviour fix goes in both.
+- Rules 1 to 9 and sections R, S, P, V and Z are shared: change them in every agent that has them.
+- Post-call analysis has no SOP version.
+
 ## `genericInfoComplaintAgent_v2.txt` — a test candidate, NOT deployed (2026-10-28)
 
 **`prompts/genericInfoComplaintAgent/genericInfoComplaintAgent.txt` stays deployed and unchanged.**

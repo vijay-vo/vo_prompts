@@ -13,6 +13,9 @@ unregisteredComplaintAgent.txt   registers complaints and checks earlier complai
 pcalitezip.txt                   post-call analysis (runs after the call, on the transcript)
 ```
 
+The two live-call agents also exist as short SOP prompts in [../legacy_sop/](../legacy_sop/), not
+deployed (LZ-SOP-01, 2026-12-29). Until the user picks one set, a behaviour fix goes in both.
+
 ## Where each file comes from
 
 | File | Source in `../prompts/` | What differs, and why |

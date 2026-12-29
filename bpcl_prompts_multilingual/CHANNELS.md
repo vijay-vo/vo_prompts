@@ -2715,3 +2715,15 @@ separately, and no size signal will ever reveal it.
 | **Size** | About 9,500 to 32,700 characters each (before: 9,000 to 29,500). |
 | **Tested** | Scripted calls with 12 of the 16 agents on gpt-5.4, some also on gpt-6-luna. Not run: eligibleDeliveryAgent, notEligibleDeliveryAgent, routingAgent, unregisteredComplaintAgent. Not on deepseekv4.1-flash-1017, the live model. |
 | **Live** | 2026-12-29, at the user's request: v1.237, journey 1.392. Fallback: v1.236, the CRC-WARM-01 text, git dc69372. |
+
+### COMM-SOP-01 / LZ-SOP-01 · SOP prompts for the commercial line and the Lite zip legacy design — ivrs_commercial/prompts_sop, bpcl_lite_zip/legacy_sop (2026-12-29)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-29: make the same SOP prompts for IVRS commercial and Lite zip legacy, push to Git, not to the console. |
+| **What** | 15 commercial prompts (10,000 to 34,900 characters, the long ones are 34,000 to 173,200) and 2 legacy prompts (31,900 and 35,500, the long ones 132,100 and 148,500). `ivrs_commercial/prompts/` and `bpcl_lite_zip/legacy/` are unchanged. |
+| **Shared with the CRC SOP set** | The template, the persona and turn frame (CRC-WARM-01), rules 1 to 9, never-call lists, and the complaint, earlier-complaint, person and ending steps. |
+| **Different from CRC on purpose** | Mumbai Headquarters office; no transfer and no official's number, so asking for a person ends in a registered complaint. Commercial: no domestic content, booking only on the commercial I V R S, business name not spoken unless asked, an open order never blocks a booking. Legacy: Default plays the first agent, one switch target, helpline only for the consumer's own record. |
+| **Different from the long prompts** | The commercial emergencyAgent reads `{{handoffSummary}}`, as the CRC one does. Commercial Default skips the greeting when the consumer has already said what they need. Asked whether L P G is cheaper than another fuel, genericInfoComplaintAgent and unregisteredComplaintAgent say it is not available. |
+| **Tested** | Structure checks on all 17. Scripted calls on gpt-5.4, gpt-6-luna and gpt-5.4-mini with simulated tools, every agent on at least one model. gpt-5.4-mini was weak: it read English lines aloud in Hindi calls and once registered a complaint before asking the name. Models often leave out the spoken line on a switch. No live call, and not on deepseekv4.1-flash-1017. |
+| **Live** | No. Not on the console. |

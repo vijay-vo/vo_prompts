@@ -13,6 +13,7 @@ Read [CLAUDE.md](CLAUDE.md) before editing anything here.
 | [docs/COMMERCIAL_KB.md](docs/COMMERCIAL_KB.md) | The only source of commercial facts, from official sources |
 | [BPCL_QUESTIONS.md](BPCL_QUESTIONS.md) | Open questions for BPCL |
 | [prompts/](prompts/) | The shipped `.txt` prompts, one folder per agent group |
+| [prompts_sop/](prompts_sop/) | The 15 live-call agents as short SOP prompts. **NOT DEPLOYED**, for testing (COMM-SOP-01) |
 | [docs/](docs/) | [ORCHESTRATION.md](docs/ORCHESTRATION.md), [FLOW.md](docs/FLOW.md), [Flow.mmd](docs/Flow.mmd) |
 
 | Folder | Agents |
