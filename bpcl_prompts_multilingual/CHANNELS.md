@@ -2678,3 +2678,14 @@ separately, and no size signal will ever reveal it.
 | **CANCEL-02** | IVRS commercial now follows the CRC policy: Vaani cannot cancel a booking, and the request goes through the distributor. The "nearest Customer Relation Centre" part of the CRC line is left out, because commercial prompts hold no CRC office. |
 | **vaaniQA** | Registering a non-LPG complaint is now an error, not an escalation. |
 | **Not changed** | bpcl_contact_center (not live). CRC cancellation text. |
+
+### CRC-SOP-01 · All CRC agents rewritten as short SOP prompts, for testing — bpcl_showroom_crc/prompts_sop (2026-12-29)
+
+| | |
+|---|---|
+| **Source** | User, 2026-12-29: write all CRC agents in a new folder, in the template of the activeDeliveryAgent SOP draft, with our rules. |
+| **What** | 16 prompts, 7,700 to 27,400 characters each, where the live ones are 33,700 to 189,100. The live `prompts/` are untouched and stay deployed. |
+| **Kept** | Named never-call lists, complaint and status procedures, silent tool calls, validatecomplaintno, NONLPG-01, PIN-RETRY-01, MOB-ASK-01, NOTICE-01, CONFIRM-01, exact complaint reasons. |
+| **Different on purpose** | Default sends a second cylinder to connectionServicesAgent. The live Default names two agents for it. emergencyAgent reads `{{handoffSummary}}` directly. For smoke or a hot cylinder, nobody is told to reach for the regulator. |
+| **Not carried over** | Worked examples, repeated reminders, and stories from past calls. |
+| **To test** | Not tested on any model or call. Run it against the live prompts on fresh calls before publishing. |

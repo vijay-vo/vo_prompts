@@ -214,6 +214,18 @@ It keeps the CRC axes: the `{{crcOfficeCity}}` / `{{crcOfficeAddress}}` pair, `{
 failed complaint as T3. It uses the same injected variables as the deployed file. Deploy it only when
 the user says so. Until then, a fix to the deployed agent goes into v2 too, or the ledger says why not.
 
+## `prompts_sop/` — all 16 agents as short SOP prompts, a test candidate, NOT deployed (CRC-SOP-01, 2026-12-29)
+
+**`prompts/` stays deployed and unchanged.** `prompts_sop/` holds the same 16 agents, same folder and file
+names, rewritten in the numbered-step template that did better in the activeDeliveryAgent test, with this
+channel's rules. Each file: rules, tools with the never-call list, the record, lettered steps, facts, a
+last check. Not tested on calls yet.
+
+- A fix in `prompts/` is not carried over here on its own. Before a test, compare the two.
+- To fix a behaviour here, correct the step that failed. Do not add a new rule next to it.
+- Sections R, S, P, V, Z and the common rules read the same in every specialist. Change them in all of them.
+- What differs from the live prompts on purpose is in [../CHANNELS.md](../CHANNELS.md), CRC-SOP-01.
+
 ## Bharat Gas Lite zip — `newConnectionAgent` owns it (2026-09-24)
 
 **Since 2026-12-16 (CRC-PROD-01) Bharat Gas Lite is open too, and this section is read with that:**
