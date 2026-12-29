@@ -2699,5 +2699,5 @@ separately, and no size signal will ever reveal it.
 | **Changed** | One shared WHO YOU ARE block at the top of all 16 prompts. In all but routingAgent, a shared EVERY TURN: listen, find the step, say it as yourself, wait. The step decides facts and actions; the persona decides how it is said. Rules 2 WORDS, 3 SHORT and 6 CARE rewritten to match, also R3, R4 and the final check. bookingNonEligibilityAgent no longer quotes its English opening phrase, which was read out in English. |
 | **Taken back** | The first version (5 edits shaped by one call), same day. |
 | **Not changed** | Tools, never-call lists, variables, routing, complaint reasons, facts. |
-| **Tested** | Scripted calls on gpt-5.4 and gpt-6-luna: 10 agents, Hindi, Marathi, Bengali, Tamil, English. The last small wording change got only a few runs, because the model gateway failed. Not on deepseekv4.1-flash-1017 or gemini-3.1-flash-lite. |
+| **Tested** | Scripted calls on gpt-5.4 and gpt-6-luna: 12 agents, Hindi, Marathi, Bengali, Tamil, English. The last small wording change got only a few runs, because the model gateway failed. Not on deepseekv4.1-flash-1017 or gemini-3.1-flash-lite. |
 | **Live** | No. Production (v1.235) still has the CRC-SOP-01 text. |
