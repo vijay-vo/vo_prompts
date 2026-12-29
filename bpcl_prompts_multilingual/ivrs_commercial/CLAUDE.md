@@ -108,11 +108,11 @@ commerciallpg.in are never given.
   "including taxes and charges" only when asked. "What do I pay at delivery" is the cash-memo amount payable in
   handoffSummary, for the whole order. Never derive one from the other.
 
-## `prompts_sop/` — the 15 live-call agents as short SOP prompts, NOT deployed (COMM-SOP-01, 2026-12-29)
+## `prompts_sop/` — the 15 live-call agents as short SOP prompts, LIVE since 2026-12-29 (COMM-SOP-01)
 
 Same folder and file names as `prompts/`, in the CRC SOP template
-([../CHANNELS.md](../CHANNELS.md) COMM-SOP-01). `prompts/` stays the deployed set and is unchanged.
-- Until the user picks one set, a behaviour fix goes in both.
+([../CHANNELS.md](../CHANNELS.md) COMM-SOP-01). Live as v1.58, journey 1.54; `prompts/` is the fallback (v1.56).
+- A fix for a live commercial call goes in `prompts_sop/`.
 - Rules 1 to 9 and sections R, S, P, V and Z are shared: change them in every agent that has them.
 - Post-call analysis has no SOP version.
 

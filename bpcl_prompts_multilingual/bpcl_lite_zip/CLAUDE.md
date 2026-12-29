@@ -58,7 +58,7 @@ It is two agents only, and every detail comes from `prompts/`:
 | `legacy/unregisteredComplaintAgent.txt` | `prompts/unregisteredComplaintAgent/unregisteredComplaintAgent.txt`, switch target `Default` instead of `routingAgent` |
 | `legacy/pcalitezip.txt` | Its own post-call analyser |
 | `legacy/CLAUDE.md` | Its channel contract |
-| `legacy_sop/` | The two agents as short SOP prompts, for testing, not deployed (LZ-SOP-01) |
+| `legacy_sop/` | The two agents as short SOP prompts, live since 2026-12-29 (LZ-SOP-01) |
 
 **A change to `newConnectionAgent`, to Default's knowledge, or to `unregisteredComplaintAgent`
 lands in `legacy/` too, in the same session.**

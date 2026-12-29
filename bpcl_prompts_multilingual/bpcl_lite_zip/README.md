@@ -14,4 +14,4 @@ See [CLAUDE.md](CLAUDE.md) for the channel contract and [../CHANNELS.md](../CHAN
 | [prompts/](prompts/) | The shipped `.txt` prompts. Same folders and agents as [IVRS's prompts/](../bpcl_contact_center/README.md#prompts--folder-to-agent) |
 | [docs/](docs/) | Copied from IVRS: [ORCHESTRATION.md](docs/ORCHESTRATION.md), [FLOW.md](docs/FLOW.md), [Flow.mmd](docs/Flow.mmd) |
 | [legacy/](legacy/) | The old two-agent Lite zip design. **NOT DEPLOYED**, kept for reference |
-| [legacy_sop/](legacy_sop/) | The two legacy agents as short SOP prompts. **NOT DEPLOYED**, for testing (LZ-SOP-01) |
+| [legacy_sop/](legacy_sop/) | The two legacy agents as short SOP prompts. **LIVE since 2026-12-29** on the New Connection journey, v1.33 (LZ-SOP-01) |
