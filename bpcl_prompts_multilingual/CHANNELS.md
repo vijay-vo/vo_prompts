@@ -2690,13 +2690,14 @@ separately, and no size signal will ever reveal it.
 | **Not carried over** | Worked examples, repeated reminders, and stories from past calls. |
 | **Live** | 2026-12-29, at the user's request: v1.234, journey 1.389. Not tested on any model or call before that. Fallback: v1.233, git 312d85d. |
 
-### CRC-WARM-01 · CRC SOP prompts: warmth and natural speech — bpcl_showroom_crc/prompts_sop (2026-12-29)
+### CRC-WARM-01 · CRC SOP prompts: Vaani's persona is back, in every agent — bpcl_showroom_crc/prompts_sop (2026-12-29)
 
 | | |
 |---|---|
-| **Source** | User, 2026-12-29, after a live call on the SOP prompts: no warmth or condolence, and the speech is less natural than with the long prompts. |
-| **Cause** | The short rules lost the persona. "Start on the substance" and "say so once" removed the caring words, and R4 told the agent to say "noted" each time the consumer came back. |
-| **Corrected** | Rules 2 WORDS, 3 SHORT, 4 TRUE, 6 (KIND is now WARM) and 9 HEARING; the first-turn line in THE RECORD; R3, R4 and Z1; the final check. unregisteredComplaintAgent R9 and R10, newConnectionAgent P6 and activeDeliveryAgent A1 and A2 to match. |
-| **Not changed** | Tools, routing, complaint reasons, facts. emergencyAgent, getConsumerDetails and routingAgent do not carry rule 6; they get the speech rule, and HEARING where they share it. |
-| **Tested** | Old against new on gpt-5.4 and gpt-6-luna, scripted calls. Not on gemini-3.1-flash-lite or deepseekv4.1-flash-1017: no access from here. |
+| **Source** | User, 2026-12-29: the SOP prompts sound cold and less natural than the long ones; fix the core issue, not one call. |
+| **Cause** | The long prompts opened with a persona (warm, calm, empathetic, not a script reader). The SOP prompts had none: "find the step, do that step only". |
+| **Changed** | One shared WHO YOU ARE block at the top of all 16 prompts. In all but routingAgent, a shared EVERY TURN: listen, find the step, say it as yourself, wait. The step decides facts and actions; the persona decides how it is said. Rules 2 WORDS, 3 SHORT and 6 CARE rewritten to match, also R3, R4 and the final check. bookingNonEligibilityAgent no longer quotes its English opening phrase, which was read out in English. |
+| **Taken back** | The first version (5 edits shaped by one call), same day. |
+| **Not changed** | Tools, never-call lists, variables, routing, complaint reasons, facts. |
+| **Tested** | Scripted calls on gpt-5.4 and gpt-6-luna: 10 agents, Hindi, Marathi, Bengali, Tamil, English. The last small wording change got only a few runs, because the model gateway failed. Not on deepseekv4.1-flash-1017 or gemini-3.1-flash-lite. |
 | **Live** | No. Production (v1.235) still has the CRC-SOP-01 text. |
