@@ -856,3 +856,14 @@ default_test.txt; the LANGUAGE and BOOKING blocks are unchanged.
   for a person or an unsupported language gets a human callback; closing line D wishes a good day.
 - Open: PCA has no "referral" outcome. Attempts, calling hours and the TRAI checklist are for the campaign setup.
 - Untested live.
+
+## 36. The call prompt as an SOP (2026-12-30, APPT-SOP-01)
+
+- New folder default_sop/ (default.txt with placeholders, default_test.txt with the test values), in the template of the
+  BPCL CRC and commercial SOP prompts: persona, EVERY TURN, numbered rules, tools, what we know, lettered steps, facts, final
+  check. Same behaviour as section 35, 18,905 characters instead of 26,995.
+- Instructions only, by the user's decision: no exact lines from the manager's script, and no quoted lines for her to say.
+- Steps: A who picked up, C the call, D time and booking, Q questions, O objections, Z ending. Each rule has one place; a
+  failed call is fixed in the step that failed.
+- default/ is unchanged and stays the fallback until the SOP version has done well on test calls. Fixes go in default_sop/.
+- Same variables, same three tools, same PCA. Not tested on any call or model, not published.
