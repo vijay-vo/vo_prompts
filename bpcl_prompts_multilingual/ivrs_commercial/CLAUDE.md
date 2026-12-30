@@ -111,7 +111,7 @@ commerciallpg.in are never given.
 ## `prompts_sop/` — the 15 live-call agents as short SOP prompts, LIVE since 2026-12-29 (COMM-SOP-01)
 
 Same folder and file names as `prompts/`, in the CRC SOP template
-([../CHANNELS.md](../CHANNELS.md) COMM-SOP-01). Live as v1.58, journey 1.54; `prompts/` is the fallback (v1.56).
+([../CHANNELS.md](../CHANNELS.md) COMM-SOP-01). Live as v1.62, journey 1.59 (SOP-SPEECH-01, 2026-12-30), fallback v1.60; the long prompts in `prompts/` are v1.56.
 - A fix for a live commercial call goes in `prompts_sop/`.
 - Rules 1 to 9 and sections R, S, P, V and Z are shared: change them in every agent that has them.
 - Post-call analysis has no SOP version.
