@@ -833,3 +833,24 @@ use getAvailableSlots and bookAppointment, with one short BOOKING block for the 
 - Replaces every `bookedTime` in earlier sections, and the `bookedTime` item in section 33.
 - Same day (user): meetLink removed from the PCA completely, both the input and the output field, and from the variables to
   save. The prospect gets the Meet link in the Google invite.
+
+## 35. Conversation rebuilt on the manager's cold-call scripts (2026-12-30, SCRIPT-01)
+
+Source: "VoiceOwl cold-call scripts for India" (29 Dec 2026). Talk first, pitch second. Changed in default.txt and
+default_test.txt; the LANGUAGE and BOOKING blocks are unchanged.
+
+- Steps: HELLO (how is your day), BEING OPEN (not spoken before, AI agent, half a minute), THEIR WORK (one true fact, one
+  question), THEIR ANSWER (their words, one more question), VOICE AI, THE ASK, then THE TIME and THE BOOKING as before.
+- One prompt holds both scripts: new leads (founders, sales heads) and existing customers (CX, collections, operations).
+  The role or need in priorContext decides; then industryPitch; otherwise new leads.
+- She now says she is an AI agent on every call. This replaces "disclose only when asked".
+- Objections: answer, ask for the meeting again, close after the second no. Price, AI and vendor answers carry the ask.
+- BEING OPEN and VOICE AI may take two short sentences and a question (exception to section 27).
+- Knowledge base: VoiceOwl looks after the whole customer relationship, including follow-ups, reminders, payments, support.
+- Adapted: Riya stays Ruchika AI Avatar; {{specialist}} is Ruchika; {{personal_note}} and {{data_source}} come from
+  priorContext; {{slot_1}} and {{slot_2}} come from getAvailableSlots after the yes, not inside the ask.
+- Left out because she cannot do it: asking for an email (the invite goes to the one we hold), a WhatsApp reminder, a live
+  transfer, removing a number during the call (she says they will not be called again).
+- Open: "How's your day going?" could move into the platform greeting, saving a turn; the prompt handles both.
+- Open: PCA has no "referral" outcome. Attempts, calling hours and the TRAI checklist are for the campaign setup.
+- Untested live.

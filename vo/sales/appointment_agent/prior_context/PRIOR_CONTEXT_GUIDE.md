@@ -28,8 +28,10 @@ where the lead stands, so it is never left out.
 
 ## What the agent does with it
 
-- First call: she says she knows they were not expecting the call, mentions their interest only when the line gives one,
-  and never says "we spoke".
+- First call: she says they have not spoken before and never says "we spoke". She mentions one true fact from the line as
+  what made her curious, such as "hiring for their sales team in Pune", so add one recent fact when you have it.
+- Their role decides what she asks about: new leads for founders and sales heads, existing customers for heads of customer
+  experience, support, collections or operations. Add the role whenever you know it.
 - Earlier contact: she follows up on the last thing that happened and what is still open.
 - "Where did you get my number": she gives the source when the line names it; otherwise she says they showed interest
   in voice AI, and if asked more, that it most likely came from a form in one of our marketing campaigns.
