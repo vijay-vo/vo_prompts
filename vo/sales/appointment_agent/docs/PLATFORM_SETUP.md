@@ -60,7 +60,7 @@ own clock, which can be a different day from the prospect's (a call to New York 
 Monday there). So Ruchika AI passes a day as a word ("tomorrow", "wednesday") and the service works out the date in the
 prospect's own timezone.
 
-Greeting (first message): `Hi {{fname}}, this is Ruchika AI from VoiceOwl, on a recorded line.`, played after the prospect says hello, in
+Greeting (first message): `Hi {{fname}}, this is Ruchika AI Avatar from VoiceOwl, on a recorded line. How's your day going?`, played after the prospect says hello, in
 `{{defaultLanguage}}`.
 
 ---

@@ -851,6 +851,8 @@ default_test.txt; the LANGUAGE and BOOKING blocks are unchanged.
   priorContext; {{slot_1}} and {{slot_2}} come from getAvailableSlots after the yes, not inside the ask.
 - Left out because she cannot do it: asking for an email (the invite goes to the one we hold), a WhatsApp reminder, a live
   transfer, removing a number during the call (she says they will not be called again).
-- Open: "How's your day going?" could move into the platform greeting, saving a turn; the prompt handles both.
+- Greeting now ends with "How's your day going?" (prompt and PLATFORM_SETUP.md); it must also be set on the platform.
+- Same day, second pass: existing customers get their own way in (good listener, a question about their customers); a request
+  for a person or an unsupported language gets a human callback; closing line D wishes a good day.
 - Open: PCA has no "referral" outcome. Attempts, calling hours and the TRAI checklist are for the campaign setup.
 - Untested live.
