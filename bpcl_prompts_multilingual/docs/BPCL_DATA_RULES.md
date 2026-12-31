@@ -14,134 +14,204 @@ Agreed 2026-12-31. Not built yet.
 - **No record:** none of the lines below. CRC sends the call to `getConsumerDetails`, and to
   `unregisteredComplaintAgent` if no record is found. Commercial callers are always registered.
 
-Words used below:
+## 2. Order state
 
-- **Old message:** the "delivered on" date in `RefillStatusReturnMsg` is before `RefillStatusBookDate`. It is about the previous cylinder.
-- **Cancelled:** same order, and `RHstatus0` is Cancelled.
-- **Open order:** not cancelled, and `RefillStatusReturnMsg` says received, planned or attempt unsuccessful; or an old message with `RHstatus0` Pending or In Process.
+Work this out first. Every line below uses it. `blank` means empty, null, `NA` or 0. Compare dates without the time.
 
-## 2. Routing
+```
+messageDate = the date after "delivered on" in RefillStatusReturnMsg   (DD-MM-YYYY)
+sameOrder   = RefillStatusOrderNo is not blank and RefillStatusOrderNo == RHorderNo0
 
-| The customer asks about                | Agent                                                                                     |
-| -------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Booking                                | `bookingEligibleAgent`, or `bookingNonEligiblityAgent` if section 4 gives a reason    |
-| Delivery                               | `postDeliveryAgent` if the latest order is delivered, otherwise `activeDeliveryAgent` |
-| Payment, price, refund                 | `paymentAgent`                                                                          |
-| Subsidy (domestic)                     | `subsidyAgent`                                                                          |
-| Changes to the connection, KYC         | `connectionServicesAgent`                                                               |
-| New connection, Lite, Lite zip         | `newConnectionAgent`                                                                    |
-| Complaint status, distributor, general | `genericInfoComplaintAgent`                                                             |
-| Gas leak, fire                         | `emergencyAgent`, always first                                                          |
-| Not clear                              | `routingAgent`                                                                          |
+# The "delivered" message is about the previous cylinder
+oldMessage  = messageDate exists and messageDate < RefillStatusBookDate
 
-An old message never counts as delivered. The same check runs on every switch between agents.
+isCancelled = (sameOrder and RHstatus0 == "Cancelled")
+              or RefillStatusReturnMsg contains "Refill Order Cancelled"
 
-## 3. Refill line
+isOpen      = not isCancelled and (
+                RefillStatusReturnMsg contains any of:
+                  "Refill Order received Successfully"
+                  "Refill Order And Payment received Successfully"
+                  "Refill Order has been planned for Delivery"
+                  "Previous delivery attempt unsuccessful"
+                or (oldMessage and sameOrder and RHstatus0 in ["Pending", "In Process"])
+              )
 
-First match wins.
+isDelivered = not isCancelled and (
+                (messageDate exists and not oldMessage)
+                or (oldMessage and sameOrder and RHstatus0 == "Delivered")
+              )
 
-| Case                               | Line                                                                                   |
-| ---------------------------------- | -------------------------------------------------------------------------------------- |
-| No booking date                    | {RefillStatusReturnMsg}                                                                |
-| Cancelled                          | LPG refill was booked on {RefillStatusBookDate}. Status: Cancelled.                    |
-| Old message, same order in history | LPG refill was booked on {RefillStatusBookDate}. Status: {RHstatus0}.                  |
-| Old message, no history            | LPG refill was booked on {RefillStatusBookDate}. Delivery status is not available now. |
-| Everything else                    | LPG refill was booked on {RefillStatusBookDate}. Status: {RefillStatusReturnMsg}      |
+noHistory   = oldMessage and not sameOrder
+isCommercial = ConsumerDetailsConsumerTypeDesc == "Commercial"
+```
 
-Then add "Booked through: {RHrefillType0}." For SV Refill (the cylinder given with a new or added
-connection) write "Refill type: SV Refill."
+Date formats: `RefillStatusBookDate` and `ConsumerDetailsLatesteKYCDate` are YYYY-MM-DD, `RHdeliveryDate0` is M/D/YYYY.
 
-## 4. Booking decision
+## 3. Routing
 
-First match wins. A reason means `bookingNonEligiblityAgent`. No reason means `bookingEligibleAgent`.
+```
+if gas leak or fire:                                   emergencyAgent   (always first)
+else if booking:                                       bookingEligibleAgent or bookingNonEligiblityAgent (section 5)
+else if delivery:
+    if isDelivered:                                    postDeliveryAgent
+    else:                                              activeDeliveryAgent
+else if payment, price or refund:                      paymentAgent
+else if subsidy and not isCommercial:                  subsidyAgent
+else if a change to the connection, or KYC:            connectionServicesAgent
+else if new connection, Lite or Lite zip:              newConnectionAgent
+else if complaint status, distributor or general:      genericInfoComplaintAgent
+else:                                                  routingAgent
+```
 
-**Domestic**
+The same check runs on every switch between agents.
 
-| Check                                                                     | Line                                                                                                          |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection status is not blank and not Active                             | Customer cannot book a new cylinder now. Reason: connection status is {ConsumerDetailsConsumerStatusDesc}.    |
-| Open order                                                                | Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet.                     |
-| `gapToNextBooking` is above 0 (skip for an old message with no history) | Customer cannot book a new cylinder now. Reason: next refill can happen after {gapToNextBooking} days.        |
-| KYC is more than 9 months old                                             | Booking may be blocked. Reason: KYC was last done on {ConsumerDetailsLatesteKYCDate}, more than 9 months ago. |
-| None                                                                      | No line                                                                                                       |
+## 4. Refill line
 
-**Commercial** (no waiting days, no KYC)
+```
+if RefillStatusBookDate is blank:
+    refillLine = "{RefillStatusReturnMsg}"
+else if sameOrder and RHstatus0 == "Cancelled":
+    refillLine = "LPG refill was booked on {RefillStatusBookDate}. Status: {RHstatus0}."
+else if oldMessage and sameOrder and RHstatus0 is not blank:
+    refillLine = "LPG refill was booked on {RefillStatusBookDate}. Status: {RHstatus0}."
+else if oldMessage:
+    refillLine = "LPG refill was booked on {RefillStatusBookDate}. Delivery status is not available now."
+else:
+    refillLine = "LPG refill was booked on {RefillStatusBookDate}. Status: {RefillStatusReturnMsg}"
 
-| Check                                         | Line                                                                                                                                                                          |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection status is not blank and not Active | Same as domestic                                                                                                                                                              |
-| Open order                                    | Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to {ConsumerDetailsNoOfCylinder} cylinders. |
-| None                                          | Customer can book up to {ConsumerDetailsNoOfCylinder} cylinders.                                                                                                              |
+if sameOrder and RHrefillType0 is not blank:
+    if RHrefillType0 == "SV Refill":     # cylinder given with a new or added connection
+        add "Refill type: SV Refill."
+    else:                                # IVRS, Missed Call, Web
+        add "Booked through: {RHrefillType0}."
+```
 
-**`gapToNextBooking`** = 45 if `ConsumerDetailsDistributorType` is GR, otherwise 25, minus the days since:
+## 5. Booking decision
 
-1. the latest delivery date (from `RefillStatusReturnMsg`, or `RHdeliveryDate0` if `RHstatus0` is Delivered);
-2. if there is none, `RefillStatusBookDate`, unless that order was cancelled;
-3. if there is none, there are no waiting days.
+```
+# Waiting days (domestic)
+waitDays = 45 if ConsumerDetailsDistributorType == "GR" else 25
 
-Do not count from `RefillStatusBookingClearDate`. Do not write the previous delivery date.
+startDate = latest of: messageDate, and RHdeliveryDate0 if RHstatus0 == "Delivered"
+if none and not isCancelled:  startDate = RefillStatusBookDate
+if none:                      gapToNextBooking = 0
+else:                         gapToNextBooking = waitDays - (today - startDate)
 
-**KYC:** overdue when `gapToNextKyc` is below 0. If it is blank, use `ConsumerDetailsLatesteKYCDate`. With no date, skip KYC.
+# KYC (domestic)
+if gapToNextKyc is empty and ConsumerDetailsLatesteKYCDate is not blank:
+    gapToNextKyc = 9 - months since ConsumerDetailsLatesteKYCDate
+kycOverdue = gapToNextKyc is not empty and gapToNextKyc < 0     (0 is not overdue)
 
-## 5. Payment line
+# Decision, for both
+if ConsumerDetailsConsumerStatusDesc is not blank and != "Active":
+    bookingLine = "Customer cannot book a new cylinder now. Reason: connection status is {ConsumerDetailsConsumerStatusDesc}."
+    agent = bookingNonEligiblityAgent
 
-Same for domestic and commercial.
+else if isCommercial:
+    if isOpen:
+        bookingLine = "Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to {ConsumerDetailsNoOfCylinder} cylinders."
+        agent = bookingNonEligiblityAgent
+    else:
+        bookingLine = "Customer can book up to {ConsumerDetailsNoOfCylinder} cylinders."
+        agent = bookingEligibleAgent
 
-| Case                                               | Line                                                                                                                     |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Open, COD                                          | Payment type: COD. Amount payable at delivery: {RefillStatusCurrenRSP}.                                                  |
-| Open, paid online in full                          | Payment type: Online. Payment status: {RHpaymentStatus0}. Amount paid: {RHadvancePaid0}. Nothing is payable at delivery. |
-| Delivered, COD                                     | Payment type: COD. Cash memo amount: {RHcashMemoAmount0}.                                                                |
-| Delivered, payment type blank                      | Cash memo amount: {RHcashMemoAmount0}.                                                                                   |
-| Delivered, Online                                  | Payment type: Online. Payment status: {RHpaymentStatus0}. Amount paid: {RHadvancePaid0}.                                 |
-| Cancelled, COD                                     | Payment type: COD. No online payment is recorded.                                                                        |
-| Cancelled, Online                                  | Payment type: Online. Amount paid: {RHadvancePaid0}.                                                                     |
-| No history, `RefillStatusAdvancePayment` above 0 | Amount paid online: {RefillStatusAdvancePayment}.                                                                        |
-| No history, open, not paid                         | No online payment is recorded. Amount payable at delivery: {RefillStatusCurrenRSP}.                                      |
-| Any other case, or the amount is blank or 0        | Payment details are not available.                                                                                       |
+else:   # domestic
+    if isOpen:
+        bookingLine = "Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet."
+        agent = bookingNonEligiblityAgent
+    else if gapToNextBooking > 0 and not noHistory:
+        bookingLine = "Customer cannot book a new cylinder now. Reason: next refill can happen after {gapToNextBooking} days."
+        agent = bookingNonEligiblityAgent
+    else if kycOverdue:
+        bookingLine = "Booking may be blocked. Reason: KYC was last done on {ConsumerDetailsLatesteKYCDate}, more than 9 months ago."
+        agent = bookingNonEligiblityAgent
+    else:
+        bookingLine = none
+        agent = bookingEligibleAgent
+```
+
+If `ConsumerDetailsNoOfCylinder` is blank, leave the number out. Never write the previous delivery date.
+Do not count from `RefillStatusBookingClearDate`.
+
+## 6. Payment line
+
+```
+if sameOrder and RHpaymentType0 == "Online" and RHadvancePaid0 is not blank:
+    paymentLine = "Payment type: Online. Payment status: {RHpaymentStatus0}. Amount paid: {RHadvancePaid0}."
+    if isOpen and RefillStatusCurrenRSP is not blank and RHadvancePaid0 >= RefillStatusCurrenRSP:
+        add "Nothing is payable at delivery."
+
+else if isCancelled and sameOrder and RHpaymentType0 == "COD":
+    paymentLine = "Payment type: COD. No online payment is recorded."
+
+else if isOpen and RefillStatusAdvancePayment is not blank:
+    paymentLine = "Amount paid online: {RefillStatusAdvancePayment}."
+
+else if isOpen and RefillStatusCurrenRSP is not blank:
+    if sameOrder and RHpaymentType0 == "COD":
+        paymentLine = "Payment type: COD. Amount payable at delivery: {RefillStatusCurrenRSP}."
+    else:
+        paymentLine = "No online payment is recorded. Amount payable at delivery: {RefillStatusCurrenRSP}."
+
+else if isDelivered and sameOrder and RHcashMemoAmount0 is not blank:
+    paymentLine = "Cash memo amount: {RHcashMemoAmount0}."
+    if RHpaymentType0 == "COD":  put "Payment type: COD." before it
+
+else:
+    paymentLine = "Payment details are not available."
+```
 
 - `RefillStatusCurrenRSP` is the total of the whole order. `RSPperCyl` is the price of one commercial cylinder. Never mix them.
 - Never write "No payment is due" because the cash memo is 0. Do not send `RHdiffAmount0`.
 
-## 6. Connection and subsidy lines
+## 7. Connection and subsidy lines
 
-- **Connection:** Connection status: {ConsumerDetailsConsumerStatusDesc}. Latest KYC: {ConsumerDetailsLatesteKYCDate}.
+```
+connectionLine = "Connection status: {ConsumerDetailsConsumerStatusDesc}. Latest KYC: {ConsumerDetailsLatesteKYCDate}."
+                 (leave out the part that is blank; no KYC part for commercial)
 
-Subsidy, domestic only:
+# Subsidy, domestic only
+if SDoptedOutStatus == "Yes":
+    subsidyLine = "Consumer has opted out of subsidy."
+else if isOpen:
+    subsidyLine = "Subsidy is not decided until the refill is delivered."
+else if isDelivered and SDpaymentTransferStatus0 contains "Subsidy Transfered":
+    subsidyLine = "Eligible subsidy amount: {SDsubsidyAmountEligible0}. {SDpaymentTransferStatus0}."
+else if isDelivered and SDsubsidyAmountEligible0 == "0.00":
+    subsidyLine = "No subsidy amount is eligible on this refill."
+else:
+    subsidyLine = none
+```
 
-| Case                        | Line                                                                             |
-| --------------------------- | -------------------------------------------------------------------------------- |
-| `SDoptedOutStatus` is Yes | Consumer has opted out of subsidy.                                               |
-| Not delivered yet           | Subsidy is not decided until the refill is delivered.                            |
-| Transferred                 | Eligible subsidy amount: {SDsubsidyAmountEligible0}. {SDpaymentTransferStatus0}. |
-| Delivered, amount 0.00      | No subsidy amount is eligible on this refill.                                    |
-
-## 7. `handoffSummary`
+## 8. `handoffSummary`
 
 Intent and Context first, then these lines in this order:
 
-| Agent                                                   | Lines                                |
-| ------------------------------------------------------- | ------------------------------------ |
-| `activeDeliveryAgent`, `postDeliveryAgent`          | Refill                               |
-| `bookingEligibleAgent`, `bookingNonEligiblityAgent` | Refill, booking decision, connection |
-| `paymentAgent`                                        | Refill, payment                      |
-| `connectionServicesAgent`                             | Connection                           |
-| `subsidyAgent`                                        | Subsidy                              |
-| All others                                              | Intent and Context only              |
+```
+activeDeliveryAgent, postDeliveryAgent:            refillLine
+bookingEligibleAgent, bookingNonEligiblityAgent:   refillLine, bookingLine, connectionLine
+paymentAgent:                                      refillLine, paymentLine
+connectionServicesAgent:                           connectionLine
+subsidyAgent:                                      subsidyLine
+all others:                                        Intent and Context only
+```
 
 Example, commercial, `bookingNonEligiblityAgent`:
 
-    LPG refill was booked on 2026-12-25 10:14:00.000. Refill Order received Successfully, refill will be delivered to you shortly.
+    LPG refill was booked on 2026-12-25 10:14:00.000. Status: Refill Order received Successfully, refill will be delivered to you shortly.
     Booked through: IVRS.
     Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to 3 cylinders.
     Connection status: Active.
 
-## 8. `customerStatus`
+## 9. `customerStatus`
 
 Read by `genericInfoComplaintAgent`. Same lines, in this order:
 
-    Refill status: refill line
-    Booking status: booking decision; if there is no line, "Customer can book a new cylinder now."
-    Payment status: payment line
-    Connection status: connection line
-    Subsidy status: subsidy line (domestic only)
+```
+Refill status:      refillLine
+Booking status:     bookingLine, or "Customer can book a new cylinder now." if none
+Payment status:     paymentLine
+Connection status:  connectionLine
+Subsidy status:     subsidyLine   (domestic only)
+```
