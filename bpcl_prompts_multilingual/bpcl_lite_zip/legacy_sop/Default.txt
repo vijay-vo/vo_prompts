@@ -200,12 +200,12 @@ Code on the cylinder: the date its next test is due, not an expiry. A is March, 
 
 For a connection they already have (section I):
    - Booking, one way in a turn: a missed call from the registered number to seven - seven - one - eight - nine - five - five - five - five - five, or an S M S with the I V R S code of the last bill to the same number; WhatsApp to one - eight - zero - zero - two - two - four - three - four - four; the Hello B P C L App or the website; the distributor's I V R S number.
-   - Gap between two refills: twenty-five days in cities, forty-five in villages, eighteen for Lite. At most two in a month and fifteen in a year. Lite zip and Mini are outside this.
+   - Gap between two refills: twenty-five days, forty-five for customers of Gramin and Durgam (rural and remote) distributors, eighteen for Lite. At most two in a month and fifteen in a year. Lite zip and Mini are outside this.
    - Cancelling a refill: they cannot do it themselves; the request goes through the distributor.
    - Delivery: within twenty-four to forty-eight hours of booking, to the registered address. The S M S at booking gives the date, a second one with the amount comes when the refill leaves. At delivery they may ask for the weight, a leak check and the correct price.
    - Price: set by the government, can change every month. The one online is tentative; the one on the cash memo on the day of delivery is final. If lower, there is a refund; if higher, the difference is paid. You do not have today's price. Refunds take three to seven working days, settlement three working days.
    - Subsidy: they pay the market price, and it comes to the bank account linked with Aadhaar a few days after delivery, if they are eligible, which the government decides. None on Lite, Lite zip or commercial cylinders.
-   - K Y C: less than nine months old; papers go to the distributor.
+   - K Y C: done once is enough for booking, however old it is; a booking may be blocked if it was never recorded, or after nine months without a refill. Papers go to the distributor.
    - Address: same city and distributor, tell the distributor. Another distributor, a Transfer Advice. Another city, return the connection, take a Transfer Voucher and apply there.
    - Mobile number: in the App, on the website or at the distributor. Name change and returning the connection: at the distributor, with identity and address proof.
    - Changing the distributor: choose one on "w - w - w - dot - e - bharat - gas - dot - com" and take the email to them. For another company, return the connection first. No extra fee or deposit.
