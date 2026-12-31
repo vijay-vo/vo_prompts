@@ -38,6 +38,8 @@ Do not use:
 - `RefillStatusRefillStatusCode`: it is sometimes blank.
 - `RefillStatusBookingClearDate` for waiting days: it is often earlier than the booking itself.
 - `RHdeliveryDate0` as a delivery date when `RHstatus0` is Cancelled.
+- `expectedDeliveryDate` and `gapToDeliver`: the date is 1899-12-30 or the booking date itself. There is no real
+  expected delivery date, so the agent says it does not have one.
 - `RHdiffAmount0`: on a delivered online order it is the paid amount with a minus sign, and reads like a refund.
 
 ## 3. Types of users
@@ -137,6 +139,17 @@ bookings accepted.
   probably the cylinders left over from the first booking. Vaani still follows BPCL's rule.
 - This replaces COMM-OPEN-01, where an open order never blocked a commercial booking.
 
+### An open order when they only ask about their booking
+
+Domestic and commercial. "Did my booking go through?" or "the message did not come", with an open order,
+also reaches `bookingNonEligiblityAgent`. The agent first says that the booking is done, with its status.
+It says that they cannot book a new cylinder only if they want another one. It never tells them to book again.
+
+### A late order
+
+Say what BPCL's record says, however old the booking is. Nothing is added about the number of days since
+the booking. If the consumer wants a complaint, it is registered.
+
 ## 7. Payment line
 
 The same for domestic and commercial.
@@ -199,6 +212,15 @@ Subsidy line, domestic only:
 Removed: "Customer remains on the active delivery flow.", "Refill has been delivered.", "KYC gap is
 unavailable.", "Customer is eligible for refill booking.", "No payment is due.", "credited on ." with no date.
 
+### Distributor's phone numbers
+
+Separate variables in the prompts, not part of `handoffSummary`. In this order, skipping a blank one:
+1. `ConsumerDetailsDistMobileNumber1`
+2. `ConsumerDetailsDistMobileNumber2` (blank in every CRC call checked)
+3. `ConsumerDetailsDistLandLineNumber1` (new; some commercial values are incomplete, and an incomplete number is not given)
+
+Give the first one. Give the next when they say that number does not work or is not answered.
+
 ### Examples
 
 Domestic, `bookingNonEligiblityAgent`, order open:
@@ -243,6 +265,12 @@ Prompts (not changed yet):
 - `bookingNonEligiblityAgent`: the softer KYC wording, a cancelled order with days left, a connection status that is not Active.
 - `paymentAgent`: "Payment details are not available."
 - Commercial `bookingEligibleAgent`: it still says "Yes, you can book another one" while an order is on its way.
+- Both `bookingNonEligiblityAgent` prompts: a question about the booking is answered first ("your booking is done").
+- All agents that give the distributor's number: add `ConsumerDetailsDistLandLineNumber1`.
+- All agents that say dates: say the date exactly as in the record, day and month only. Agents have said a
+  wrong year, day or month although the summary was right. A simpler date format may come later.
+- All agents that register complaints: give a complaint number only from the tool Result, digit by digit.
+  Agents have given made-up numbers.
 - Commercial booking agents: up to `ConsumerDetailsNoOfCylinder`, and not knowing how many were booked.
 
 The commercial check and the commercial prompts must go live together. Otherwise the two contradict
