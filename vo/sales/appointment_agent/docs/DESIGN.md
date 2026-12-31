@@ -883,3 +883,6 @@ the step it belongs to; no new rules.
 - D1 and D3: the platform adds their email and timezone, so she never asks for them.
 
 Compared by reading only, not tested on calls.
+
+LIVE since 2026-12-31: workflow v1.81, journey 1.107, prompt equal to default_sop/default.txt at git 9295769. The version
+before it, v1.80 / journey 1.106, ran the 24 December default/default.txt (git d191627) and is the fallback on the platform.
