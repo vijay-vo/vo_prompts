@@ -9,7 +9,8 @@ Agreed 2026-12-31.
 - Talk about the latest booking only.
 - Leave out anything blank, `NA` or 0. Only missing payment details are mentioned.
 - Use refill history (`RH...0`) only if `RHorderNo0` = `RefillStatusOrderNo`.
-- **Commercial** = `ConsumerDetailsConsumerTypeDesc` is Commercial. Every other type, or blank, is **domestic**.
+- **Commercial** = `ConsumerDetailsConsumerTypeDesc` is Commercial. Every other type is **domestic**.
+  If it is blank: Commercial on the commercial line, domestic on CRC.
 - **No record:** none of the lines below. CRC sends the call to `getConsumerDetails`, and to
   `unregisteredComplaintAgent` if no record is found. Commercial callers are always registered.
 
@@ -43,6 +44,7 @@ isDelivered = not isCancelled and (
 
 noHistory   = oldMessage and not sameOrder
 isCommercial = ConsumerDetailsConsumerTypeDesc == "Commercial"
+               or (ConsumerDetailsConsumerTypeDesc is blank and the call is on the commercial line)
 ```
 
 Date formats: `RefillStatusBookDate` and `ConsumerDetailsLatesteKYCDate` are YYYY-MM-DD, `RHdeliveryDate0` is M/D/YYYY.
@@ -54,7 +56,7 @@ if gas leak or fire:                                   emergencyAgent   (always 
 else if booking:                                       bookingEligibleAgent or bookingNonEligiblityAgent (section 5)
 else if delivery:
     if isDelivered:                                    postDeliveryAgent
-    else:                                              activeDeliveryAgent
+    else:                                              activeDeliveryAgent   (also for "No refill found for the consumer")
 else if payment, price or refund:                      paymentAgent
 else if subsidy and not isCommercial:                  subsidyAgent
 else if a change to the connection, or KYC:            connectionServicesAgent
@@ -63,7 +65,7 @@ else if complaint status, distributor or general:      genericInfoComplaintAgent
 else:                                                  routingAgent
 ```
 
-The same check runs on every switch between agents.
+The same check runs on every switch between agents. `eligibleDeliveryAgent` and `notEligibleDeliveryAgent` are not used.
 
 ## 4. Refill line
 
@@ -109,7 +111,7 @@ if ConsumerDetailsConsumerTypeDesc starts with "Dom":
         kycReason = "no refill was taken in the last 9 months, so KYC is needed again"
 
 # Decision, for both
-if ConsumerDetailsConsumerStatusDesc is not blank and != "Active":
+if ConsumerDetailsConsumerStatusDesc is not blank and != "Active":     (any letter case)
     bookingLine = "Customer cannot book a new cylinder now. Reason: connection status is {ConsumerDetailsConsumerStatusDesc}."
     agent = bookingNonEligiblityAgent
 
