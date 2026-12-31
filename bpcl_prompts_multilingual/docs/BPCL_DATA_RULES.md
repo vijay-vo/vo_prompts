@@ -97,10 +97,16 @@ if none and not isCancelled:  startDate = RefillStatusBookDate
 if none:                      gapToNextBooking = 0
 else:                         gapToNextBooking = waitDays - (today - startDate)
 
-# KYC (domestic)
-if gapToNextKyc is empty and ConsumerDetailsLatesteKYCDate is not blank:
-    gapToNextKyc = 9 - months since ConsumerDetailsLatesteKYCDate
-kycOverdue = gapToNextKyc is not empty and gapToNextKyc < 0     (0 is not overdue)
+# KYC, only for "Dom PMUY NonRet" (Ujjwala) and "Dom NPMUY NonRet"
+lastDelivery = latest of: messageDate, and RHdeliveryDate0 if RHstatus0 == "Delivered"
+
+kycReason = none
+if ConsumerDetailsConsumerTypeDesc starts with "Dom":
+    if ConsumerDetailsLatesteKYCDate is blank:
+        kycReason = "KYC date is not available"
+    else if lastDelivery exists and is more than 9 months ago
+            and ConsumerDetailsLatesteKYCDate is more than 9 months ago:
+        kycReason = "no refill was taken in the last 9 months, so KYC is needed again"
 
 # Decision, for both
 if ConsumerDetailsConsumerStatusDesc is not blank and != "Active":
@@ -122,8 +128,8 @@ else:   # domestic
     else if gapToNextBooking > 0 and not noHistory:
         bookingLine = "Customer cannot book a new cylinder now. Reason: next refill can happen after {gapToNextBooking} days."
         agent = bookingNonEligiblityAgent
-    else if kycOverdue:
-        bookingLine = "Booking may be blocked. Reason: KYC was last done on {ConsumerDetailsLatesteKYCDate}, more than 9 months ago."
+    else if kycReason exists:
+        bookingLine = "Booking may be blocked. Reason: {kycReason}."
         agent = bookingNonEligiblityAgent
     else:
         bookingLine = none
@@ -132,6 +138,7 @@ else:   # domestic
 
 If `ConsumerDetailsNoOfCylinder` is blank, leave the number out. Never write the previous delivery date.
 Do not count from `RefillStatusBookingClearDate`.
+An old KYC date alone never blocks booking. Do not use `gapToNextKyc`.
 
 ## 6. Payment line
 
