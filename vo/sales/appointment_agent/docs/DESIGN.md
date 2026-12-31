@@ -867,3 +867,19 @@ default_test.txt; the LANGUAGE and BOOKING blocks are unchanged.
   failed call is fixed in the step that failed.
 - default/ is unchanged and stays the fallback until the SOP version has done well on test calls. Fixes go in default_sop/.
 - Same variables, same three tools, same PCA. Not tested on any call or model, not published.
+
+## 37. Nine details brought back into the SOP (2026-12-31, APPT-SOP-02)
+
+A side-by-side read of default/ and default_sop/ found nine details the SOP had dropped or weakened. Each is corrected in
+the step it belongs to; no new rules.
+
+- D3 and check 5: the booking is finished after a Success, or once she has told them it is booked.
+- TOOLS: a goodbye or closing thank-you is only ever said in callhangup's preToolMessage.
+- C1: asked who she is or why she is calling, she goes straight to being open.
+- C6: offering times again after they turned some down counts towards the three asks.
+- D3: another email they want the invite on goes into appointmentNotes.
+- O4: if she has already asked for the meeting, she answers "are you an AI" without asking again.
+- Rule 2: names are never translated, and when she is unsure of a word she uses the English one.
+- D1 and D3: the platform adds their email and timezone, so she never asks for them.
+
+Compared by reading only, not tested on calls.
