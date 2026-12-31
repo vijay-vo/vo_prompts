@@ -4,7 +4,7 @@ How the platform turns the BPCL API data into the text the agents read, and how
 it picks the agent. Agreed 2026-12-31 from the CRC and IVRS commercial calls of 24 to 31 December 2026 (347 and 213 calls).
 
 **Status: agreed design, not built.** The platform (Aryan) has to change the calculation and the
-lines. The prompts still follow the old behaviour. What is still to be confirmed is in section 10.
+lines. The prompts still follow the old behaviour. The work left is in section 10.
 
 ## 1. General rules
 
@@ -26,7 +26,7 @@ Others may exist. All can be blank.
 | `ConsumerDetailsConsumerTypeDesc` | Dom NPMUY NonRet, Dom PMUY NonRet, Exempted, Commercial |
 | `ConsumerDetailsDistributorType` | GR (45 days); RD, RG, SH, PJ, CM, RU (25 days) |
 | `ConsumerDetailsNoOfCylinder` | Cylinders on the connection: 1 to 30 on commercial |
-| `RefillStatusCurrenRSP` | Amount of the latest order, while it is open |
+| `RefillStatusCurrenRSP` | Total amount of the latest order, while it is open |
 | `RSPperCyl` | Commercial: today's price of one cylinder |
 | `RefillStatusReturnMsg` | order received; order and payment received; planned for delivery; previous attempt unsuccessful; delivered on (date); No refill found |
 | `RHstatus0` | Pending, In Process, Delivered, Cancelled |
@@ -85,7 +85,12 @@ it describes the previous cylinder.
 | Old message, no history for that order | LPG refill was booked on {RefillStatusBookDate}. Delivery status is not available now. |
 | Everything else | LPG refill was booked on {RefillStatusBookDate}. {RefillStatusReturnMsg} |
 
-After it, if there is a value: "Booked through: {RHrefillType0}."
+After it, if there is a value: "Booked through: {RHrefillType0}." The one exception is SV Refill, which is
+not a way of booking: write "Refill type: SV Refill."
+
+SV Refill is the filled cylinder that comes with a Subscription Voucher: the first cylinder of a new
+connection, or the added cylinder when one more is taken on the connection. The customer did not book it
+as a normal refill, so the agent never says "you booked it through SV Refill". All other rules stay the same.
 
 ## 6. Booking decision
 
@@ -166,7 +171,7 @@ them.
 | How much must I pay for my order? | `RefillStatusCurrenRSP` |
 | What is the price of one cylinder? | `RSPperCyl` |
 
-`RefillStatusCurrenRSP` looks like the total of the order: 5814.00 (2 cylinders on the connection) and
+`RefillStatusCurrenRSP` is the total of the whole order (confirmed 2026-12-31): 5814.00 (2 cylinders on the connection) and
 8569.50 (3 cylinders) are two and three times the price of one.
 
 ## 8. What each agent gets, after Intent and Context
@@ -189,7 +194,7 @@ Subsidy line, domestic only:
 - Opted out: "Consumer has opted out of subsidy."
 - Transferred: the amount, the bank and the date, as BPCL sends them.
 - Delivered with 0.00: "No subsidy amount is eligible on this refill."
-- Not delivered yet: "Subsidy is not decided until the refill is delivered." (to confirm with BPCL)
+- Not delivered yet: "Subsidy is not decided until the refill is delivered." (confirmed 2026-12-31)
 
 Removed: "Customer remains on the active delivery flow.", "Refill has been delivered.", "KYC gap is
 unavailable.", "Customer is eligible for refill booking.", "No payment is due.", "credited on ." with no date.
@@ -229,11 +234,6 @@ Read by `genericInfoComplaintAgent`. The sections, in this order, with the same 
     Subsidy status: subsidy line (domestic only)
 
 ## 10. What is left
-
-To confirm with BPCL:
-- `RefillStatusCurrenRSP` is the total of the order, not the price of one cylinder.
-- Subsidy is decided only after delivery.
-- The meaning of SV Refill (probably the first cylinder with a new connection).
 
 Platform (Aryan): the waiting days, the KYC calculation, all the lines, `customerStatus`, and the
 commercial open order check.
