@@ -1,17 +1,17 @@
-# BPCL data rules: `handoffSummary` and `customerStatus`
+# BPCL data rules: `handoffSummary`, `customerStatus` and routing
 
-How the platform turns the BPCL API data into the text the agents read. Agreed 2026-12-31 from the
-CRC and IVRS commercial calls of 24 to 31 December 2026 (347 and 213 calls).
+How the platform turns the BPCL API data into the text the agents read, and how
+it picks the agent. Agreed 2026-12-31 from the CRC and IVRS commercial calls of 24 to 31 December 2026 (347 and 213 calls).
 
 **Status: agreed design, not built.** The platform (Aryan) has to change the calculation and the
-lines. The prompts still follow the old behaviour. Points marked OPEN are not decided.
+lines. The prompts still follow the old behaviour. What is still to be confirmed is in section 10.
 
 ## 1. General rules
 
 1. Use BPCL's exact values: dates, amounts and status words are never converted or reworded.
 2. Talk about the latest booking only, never the previous cylinder.
 3. If a value is blank, `NA`, or an amount of 0, leave that part out. The one exception is payment
-   (section 5), where the agent must know that the details are missing.
+   (section 7), where the agent must know that the details are missing.
 4. Use refill history (`RH...0`) only when `RHorderNo0` equals `RefillStatusOrderNo`.
 5. Never write the order number in either text.
 6. Order of the facts: booking and delivery, payment, connection, subsidy.
@@ -26,6 +26,8 @@ Others may exist. All can be blank.
 | `ConsumerDetailsConsumerTypeDesc` | Dom NPMUY NonRet, Dom PMUY NonRet, Exempted, Commercial |
 | `ConsumerDetailsDistributorType` | GR (45 days); RD, RG, SH, PJ, CM, RU (25 days) |
 | `ConsumerDetailsNoOfCylinder` | Cylinders on the connection: 1 to 30 on commercial |
+| `RefillStatusCurrenRSP` | Amount of the latest order, while it is open |
+| `RSPperCyl` | Commercial: today's price of one cylinder |
 | `RefillStatusReturnMsg` | order received; order and payment received; planned for delivery; previous attempt unsuccessful; delivered on (date); No refill found |
 | `RHstatus0` | Pending, In Process, Delivered, Cancelled |
 | `RHrefillType0` | IVRS, Missed Call, Web, SV Refill |
@@ -38,13 +40,46 @@ Do not use:
 - `RHdeliveryDate0` as a delivery date when `RHstatus0` is Cancelled.
 - `RHdiffAmount0`: on a delivered online order it is the paid amount with a minus sign, and reads like a refund.
 
-## 3. Refill line
+## 3. Types of users
+
+First match wins.
+
+| User | How to know | Rules |
+|---|---|---|
+| No record | `ConsumerDetailsReturnMsg` is not Success, or the consumer details are blank | No refill, booking, payment, connection or subsidy line. CRC: `getConsumerDetails` looks the customer up by the registered number. Found: the lines are built from the new record and the call goes to the right agent. Not found: `unregisteredComplaintAgent`. Commercial: every caller is registered, so there is no lookup path. |
+| Commercial | `ConsumerDetailsConsumerTypeDesc` is Commercial | Commercial rules. No waiting days, no KYC check, no subsidy. |
+| Domestic | Every other type: Dom NPMUY NonRet, Dom PMUY NonRet, Exempted, or blank | Domestic rules. The same for Ujjwala (PMUY) and other customers. |
+
+## 4. Routing: which agent gets the call
+
+Default picks an agent from what the customer wants. For booking and delivery the platform then checks
+the record and may change it.
+
+| The customer wants | Default sends to | The platform changes it to |
+|---|---|---|
+| To book, booking failed, booking not confirmed | `bookingEligibleAgent` | `bookingNonEligiblityAgent` when section 6 gives a reason |
+| Delivery status, or a problem with one delivery | `activeDeliveryAgent` | `postDeliveryAgent` when the latest order is delivered |
+| Price, amount, payment, refund, extra money asked | `paymentAgent` | No change |
+| Subsidy (domestic) | `subsidyAgent` | No change |
+| Address, name, mobile number, KYC, extra cylinder on the connection, blocked connection | `connectionServicesAgent` | No change |
+| New connection, Lite, Lite zip | `newConnectionAgent` | No change |
+| Earlier complaint, distributor, mechanic, general question | `genericInfoComplaintAgent` | No change |
+| Gas leak, fire | `emergencyAgent` | No change, whatever the record says |
+| Not clear, or not about LPG | `routingAgent` | No change |
+
+Delivery, by the latest order: open, cancelled and "not available now" stay with `activeDeliveryAgent`.
+Only a real delivery of the latest order goes to `postDeliveryAgent`, never an old message.
+
+The same check runs on every switch, also from one specialist agent to another.
+
+## 5. Refill line
 
 "Old message" means the "delivered on" date in `RefillStatusReturnMsg` is before `RefillStatusBookDate`:
 it describes the previous cylinder.
 
 | Case, first match wins | Line |
 |---|---|
+| `RefillStatusBookDate` is blank (no refill found) | {RefillStatusReturnMsg} |
 | Same order, `RHstatus0` is Cancelled | LPG refill was booked on {RefillStatusBookDate}. Status: Cancelled. |
 | Old message, same order, any other `RHstatus0` | LPG refill was booked on {RefillStatusBookDate}. Status: {RHstatus0}. |
 | Old message, no history for that order | LPG refill was booked on {RefillStatusBookDate}. Delivery status is not available now. |
@@ -52,10 +87,7 @@ it describes the previous cylinder.
 
 After it, if there is a value: "Booked through: {RHrefillType0}."
 
-A delivery request goes to `postDeliveryAgent` when the latest order is delivered. Open, cancelled and
-"not available now" go to `activeDeliveryAgent`.
-
-## 4. Booking decision
+## 6. Booking decision
 
 ### Domestic, first match wins
 
@@ -80,23 +112,29 @@ blank, work it out from `ConsumerDetailsLatesteKYCDate`. With no date, leave KYC
 "may be blocked" because BPCL does not enforce it strictly: customers with an overdue KYC still get
 bookings accepted.
 
-### Commercial
+### Commercial, first match wins
 
-- No waiting days and no KYC check. A connection that is not Active blocks a booking.
-- New rule (Vijay, 2026-12-31): there is no other limit on how often they book, even twice in a day,
-  but the previous order must be delivered first. While it is open they cannot book a new one.
-- They can book up to `ConsumerDetailsNoOfCylinder` cylinders, or fewer.
-- This replaces the earlier rule that an open order never blocks a commercial booking. The live
-  commercial prompts still say "Yes, you can book another one".
+| Check | Line | Agent |
+|---|---|---|
+| Connection status is not blank and not Active | Customer cannot book a new cylinder now. Reason: connection status is {ConsumerDetailsConsumerStatusDesc}. | `bookingNonEligiblityAgent` |
+| Latest order is open (same meaning as in domestic) | Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to {ConsumerDetailsNoOfCylinder} cylinders. | `bookingNonEligiblityAgent` |
+| Neither | Customer can book up to {ConsumerDetailsNoOfCylinder} cylinders. | `bookingEligibleAgent` |
 
-OPEN, to discuss before building:
-- BPCL accepted second bookings minutes after the first, with different order numbers: 10:14 and 10:19
-  on 25 December (3 cylinders on the connection), 11:19 and 11:42 on 26 December (2 cylinders).
-  Can a customer with 3 cylinders who booked 1 still book the other 2 while the first order is open?
-- The refill status shows only the latest order, and no field gives the number of cylinders booked.
-- A cancelled previous order should not block a new booking. To confirm.
+- BPCL's rule: the next booking is possible only after the previous order is delivered. There is no
+  other limit: no waiting days, no KYC check, and a second booking on the same day is fine once the
+  first is delivered.
+- They can book `ConsumerDetailsNoOfCylinder` cylinders or fewer. If it is blank, leave the number out.
+- A cancelled order, or an old message with no history, is not an open order and does not block.
+- The record does not show how many cylinders were booked. If the customer asks, the agent says they can
+  book up to that number, and that it does not know exactly how many they have booked. It never says how
+  many are left.
+- BPCL did accept a second booking while the first was open, for customers with 2 and 3 cylinders:
+  probably the cylinders left over from the first booking. Vaani still follows BPCL's rule.
+- This replaces COMM-OPEN-01, where an open order never blocked a commercial booking.
 
-## 5. Payment line
+## 7. Payment line
+
+The same for domestic and commercial.
 
 | Case | Line |
 |---|---|
@@ -108,7 +146,7 @@ OPEN, to discuss before building:
 | Cancelled, Online (not seen yet) | Payment type: Online. Amount paid: {RHadvancePaid0}. |
 | No history, `RefillStatusAdvancePayment` above 0 | Amount paid online: {RefillStatusAdvancePayment}. |
 | No history, open, advance is 0.00 | No online payment is recorded. Amount payable at delivery: {RefillStatusCurrenRSP}. |
-| No amount in any of these | Payment details are not available. |
+| Any other case, or the amount for an open or delivered order is blank or 0 | Payment details are not available. |
 
 - The amount payable comes only from `RefillStatusCurrenRSP`. The cash memo is 0 until delivery is
   planned, and the old "No payment is due." came from reading that 0.
@@ -120,23 +158,32 @@ OPEN, to discuss before building:
 - The customer says they paid online and the record shows COD: no online payment is recorded yet.
   Never "you did not pay".
 
-OPEN: is `RefillStatusCurrenRSP` the price of one cylinder or of the whole order? On commercial it was
-mostly one cylinder's price, but 5814.00 and 8569.50 also appeared.
+**Two different prices on commercial.** Never use one in place of the other, and never multiply or divide
+them.
 
-## 6. What each agent gets, after Intent and Context
+| Question | Variable |
+|---|---|
+| How much must I pay for my order? | `RefillStatusCurrenRSP` |
+| What is the price of one cylinder? | `RSPperCyl` |
+
+`RefillStatusCurrenRSP` looks like the total of the order: 5814.00 (2 cylinders on the connection) and
+8569.50 (3 cylinders) are two and three times the price of one.
+
+## 8. What each agent gets, after Intent and Context
 
 | Agent | `handoffSummary` |
 |---|---|
 | `activeDeliveryAgent`, `postDeliveryAgent` | Refill line, Booked through |
-| `bookingEligibleAgent` | Refill line, Booked through, Connection status, Latest KYC |
+| `bookingEligibleAgent` | Refill line, Booked through, on commercial the number they can book, Connection status, Latest KYC |
 | `bookingNonEligiblityAgent` | Refill line, Booked through, booking decision, Connection status, Latest KYC |
-| `paymentAgent` | Refill line, Booked through, payment line |
+| `paymentAgent` | Refill line, Booked through, payment line. `RSPperCyl` stays a separate variable in its prompt |
 | `connectionServicesAgent` | Connection status, Latest KYC |
 | `subsidyAgent` | Subsidy line |
 | `genericInfoComplaintAgent` | Intent and Context only; it reads `customerStatus` |
 | Emergency, new connection, routing, `getConsumerDetails` | Intent and Context only |
 
 Connection line: "Connection status: {ConsumerDetailsConsumerStatusDesc}. Latest KYC: {ConsumerDetailsLatesteKYCDate}."
+On commercial the KYC date is usually blank: leave it out.
 
 Subsidy line, domestic only:
 - Opted out: "Consumer has opted out of subsidy."
@@ -147,19 +194,56 @@ Subsidy line, domestic only:
 Removed: "Customer remains on the active delivery flow.", "Refill has been delivered.", "KYC gap is
 unavailable.", "Customer is eligible for refill booking.", "No payment is due.", "credited on ." with no date.
 
-## 7. `customerStatus`
+### Examples
 
-Five sections in this order, with the same lines as above:
+Domestic, `bookingNonEligiblityAgent`, order open:
+
+    LPG refill was booked on 2026-12-29 12:18:00.000. Refill Order has been planned for Delivery.
+    Booked through: Web.
+    Customer cannot book a new cylinder now. Reason: this order is still open.
+    Connection status: Active. Latest KYC: 2026-11-14 15:20:54.000.
+
+Commercial, `bookingNonEligiblityAgent`, order open:
+
+    LPG refill was booked on 2026-12-25 10:14:00.000. Refill Order received Successfully, refill will be delivered to you shortly.
+    Booked through: IVRS.
+    Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to 3 cylinders.
+    Connection status: Active.
+
+Commercial, `paymentAgent`:
+
+    LPG refill was booked on 2026-12-25 14:49:00.000. Refill Order received Successfully, refill will be delivered to you shortly.
+    Booked through: IVRS.
+    Payment type: COD. Amount payable at delivery: 2926.50.
+
+The examples show the format; some join values from different calls.
+
+## 9. `customerStatus`
+
+Read by `genericInfoComplaintAgent`. The sections, in this order, with the same lines as above:
 
     Refill status: refill line, Booked through
-    Booking status: booking decision, or "Customer can book a new cylinder now."
+    Booking status: booking decision; domestic with no reason: "Customer can book a new cylinder now."
     Payment status: payment line
     Connection status: connection status, latest KYC
     Subsidy status: subsidy line (domestic only)
 
-## 8. Prompt changes that follow (not made yet)
+## 10. What is left
 
+To confirm with BPCL:
+- `RefillStatusCurrenRSP` is the total of the order, not the price of one cylinder.
+- Subsidy is decided only after delivery.
+- The meaning of SV Refill (probably the first cylinder with a new connection).
+
+Platform (Aryan): the waiting days, the KYC calculation, all the lines, `customerStatus`, and the
+commercial open order check.
+
+Prompts (not changed yet):
 - `genericInfoComplaintAgent`: the section names. It still expects Customer, Booking, Delivery, Payment, Subsidy.
 - `bookingNonEligiblityAgent`: the softer KYC wording, a cancelled order with days left, a connection status that is not Active.
 - `paymentAgent`: "Payment details are not available."
-- Commercial booking agents: the open order rule, once it is settled.
+- Commercial `bookingEligibleAgent`: it still says "Yes, you can book another one" while an order is on its way.
+- Commercial booking agents: up to `ConsumerDetailsNoOfCylinder`, and not knowing how many were booked.
+
+The commercial check and the commercial prompts must go live together. Otherwise the two contradict
+each other on the call.
