@@ -1,7 +1,7 @@
 # BPCL data rules
 
 How BPCL's data becomes `handoffSummary` and `customerStatus`, and which agent gets the call.
-Agreed 2026-12-31. Not built yet.
+Agreed 2026-12-31.
 
 ## 1. Basic rules
 
@@ -9,7 +9,6 @@ Agreed 2026-12-31. Not built yet.
 - Talk about the latest booking only.
 - Leave out anything blank, `NA` or 0. Only missing payment details are mentioned.
 - Use refill history (`RH...0`) only if `RHorderNo0` = `RefillStatusOrderNo`.
-- Never write the order number.
 - **Commercial** = `ConsumerDetailsConsumerTypeDesc` is Commercial. Every other type, or blank, is **domestic**.
 - **No record:** none of the lines below. CRC sends the call to `getConsumerDetails`, and to
   `unregisteredComplaintAgent` if no record is found. Commercial callers are always registered.
@@ -199,10 +198,7 @@ all others:                                        Intent and Context only
 
 Example, commercial, `bookingNonEligiblityAgent`:
 
-    LPG refill was booked on 2026-12-25 10:14:00.000. Status: Refill Order received Successfully, refill will be delivered to you shortly.
-    Booked through: IVRS.
-    Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to 3 cylinders.
-    Connection status: Active.
+LPG refill was booked on 2026-12-25 10:14:00.000. Status: Refill Order received Successfully, refill will be delivered to you shortly. Booked through: IVRS. Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet. They can book after it is delivered, up to 3 cylinders. Connection status: Active.
 
 ## 9. `customerStatus`
 
