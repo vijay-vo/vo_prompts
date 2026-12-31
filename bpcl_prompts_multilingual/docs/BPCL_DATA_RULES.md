@@ -90,7 +90,7 @@ if sameOrder and RHrefillType0 is not blank:
 
 ```
 # Waiting days (domestic)
-waitDays = 45 if ConsumerDetailsDistributorType == "GR" else 25
+waitDays = 45 if ConsumerDetailsDistributorType in ["GR", "DK"] else 25
 
 startDate = latest of: messageDate, and RHdeliveryDate0 if RHstatus0 == "Delivered"
 if none and not isCancelled:  startDate = RefillStatusBookDate
