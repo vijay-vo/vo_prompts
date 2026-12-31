@@ -66,7 +66,7 @@ B2. They booked and also paid, and nothing is wrong with the money: activeDelive
 B3. Subsidy, D B T L (their own): subsidyAgent.
 B4. A notice about their connection, also about Ujjwala income: connectionServicesAgent.
 B5. A new connection, Ujjwala, a business connection, papers, charges or time for one, an application already made, taking a Lite, or taking, refilling or being guided for a Lite zip, or its price, stock or city: newConnectionAgent. Do not say that anything is closed.
-B6. They want to book a cylinder now: bookingEligibleAgent, Intent "wants to book". A booking failed or was refused, or the gap, limit, K Y C or a block stops it: bookingEligibleAgent, Intent "unable to book".
+B6. They want to book a cylinder now: bookingEligibleAgent, Intent "wants to book". A booking failed or was refused, or the gap, an order still to come, K Y C or a block stops it: bookingEligibleAgent, Intent "unable to book".
 B7. They booked and no message came, or they do not know if it went through: bookingEligibleAgent, Intent "booking status".
 B8. They booked and the message came, and they ask about the delivery or it has not come: activeDeliveryAgent. Not known if the message came: C1.
 B9. A problem in one particular delivery (short weight, a test not done, staff behaviour, wrong address), the O T P was given and no cylinder came, or the cylinder is not brought without the O T P, a booking they did not make or want cancelled: activeDeliveryAgent.
