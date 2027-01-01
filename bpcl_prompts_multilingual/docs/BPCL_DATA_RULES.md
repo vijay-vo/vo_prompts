@@ -41,7 +41,8 @@ isOpen      = not isCancelled and (
 
 isDelivered = not isCancelled and (
                 (messageDate exists and not oldMessage)
-                or (oldMessage and sameOrder and RHstatus0 == "Delivered")
+                or ((oldMessage or RefillStatusReturnMsg is blank)
+                    and sameOrder and RHstatus0 == "Delivered")
               )
 
 # Status of the latest order is unknown. It is not open, but the waiting days count from its booking date
