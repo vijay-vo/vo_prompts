@@ -1,14 +1,15 @@
 # BPCL data rules
 
 How BPCL's data becomes `handoffSummary` and `customerStatus`, and which agent gets the call.
-Agreed 2026-12-31.
+Agreed 2026-12-31, updated 2027-01-01.
 
 ## 1. Basic rules
 
 - Use BPCL's exact values. Do not convert or reword them.
 - Talk about the latest booking only.
 - Leave out anything blank, `NA` or 0. Only missing payment details are mentioned.
-- Use refill history (`RH...0`) only if `RHorderNo0` = `RefillStatusOrderNo`.
+- Use refill history (`RH...0`) only if `RHorderNo0` = `RefillStatusOrderNo`. One exception: in section 5 any
+  "Delivered" history record gives a delivery date, even for another order.
 - **Commercial** = `ConsumerDetailsConsumerTypeDesc` is Commercial. Every other type is **domestic**.
   If it is blank: Commercial on the commercial line, domestic on CRC.
 - **No record:** none of the lines below. CRC sends the call to `getConsumerDetails`, and to
@@ -34,7 +35,8 @@ isOpen      = not isCancelled and (
                   "Refill Order And Payment received Successfully"
                   "Refill Order has been planned for Delivery"
                   "Previous delivery attempt unsuccessful"
-                or (oldMessage and sameOrder and RHstatus0 in ["Pending", "In Process"])
+                or ((oldMessage or RefillStatusReturnMsg is blank)
+                    and sameOrder and RHstatus0 in ["Pending", "In Process"])
               )
 
 isDelivered = not isCancelled and (
@@ -42,6 +44,7 @@ isDelivered = not isCancelled and (
                 or (oldMessage and sameOrder and RHstatus0 == "Delivered")
               )
 
+# Status of the latest order is unknown. It is not open, but the waiting days count from its booking date
 noHistory   = oldMessage and not sameOrder
 isCommercial = ConsumerDetailsConsumerTypeDesc == "Commercial"
                or (ConsumerDetailsConsumerTypeDesc is blank and the call is on the commercial line)
@@ -74,7 +77,7 @@ if RefillStatusBookDate is blank:
     refillLine = "{RefillStatusReturnMsg}"
 else if sameOrder and RHstatus0 == "Cancelled":
     refillLine = "LPG refill was booked on {RefillStatusBookDate}. Status: {RHstatus0}."
-else if oldMessage and sameOrder and RHstatus0 is not blank:
+else if (oldMessage or RefillStatusReturnMsg is blank) and sameOrder and RHstatus0 is not blank:
     refillLine = "LPG refill was booked on {RefillStatusBookDate}. Status: {RHstatus0}."
 else if oldMessage:
     refillLine = "LPG refill was booked on {RefillStatusBookDate}. Delivery status is not available now."
@@ -94,12 +97,13 @@ if sameOrder and RHrefillType0 is not blank:
 # Waiting days (domestic)
 waitDays = 45 if ConsumerDetailsDistributorType in ["GR", "DK"] else 25
 
-startDate = latest of: messageDate, and RHdeliveryDate0 if RHstatus0 == "Delivered"
+startDate = latest of: messageDate, RHdeliveryDate0 if RHstatus0 == "Delivered",
+            and RefillStatusBookDate if noHistory
 if none and not isCancelled:  startDate = RefillStatusBookDate
 if none:                      gapToNextBooking = 0
 else:                         gapToNextBooking = waitDays - (today - startDate)
 
-# KYC, only for "Dom PMUY NonRet" (Ujjwala) and "Dom NPMUY NonRet"
+# KYC, for every type that starts with "Dom"
 lastDelivery = latest of: messageDate, and RHdeliveryDate0 if RHstatus0 == "Delivered"
 
 kycReason = none
@@ -127,7 +131,7 @@ else:   # domestic
     if isOpen:
         bookingLine = "Customer cannot book a new cylinder now. Reason: the previous order is not delivered yet."
         agent = bookingNonEligiblityAgent
-    else if gapToNextBooking > 0 and not noHistory:
+    else if gapToNextBooking > 0:
         bookingLine = "Customer cannot book a new cylinder now. Reason: next refill can happen after {gapToNextBooking} days."
         agent = bookingNonEligiblityAgent
     else if kycReason exists:
@@ -140,6 +144,7 @@ else:   # domestic
 
 If `ConsumerDetailsNoOfCylinder` is blank, leave the number out. Never write the previous delivery date.
 Do not count from `RefillStatusBookingClearDate`.
+For the two KYC reasons always write "Booking may be blocked", never "cannot book": BPCL has delivered such bookings.
 An old KYC date alone never blocks booking. Do not use `gapToNextKyc`.
 
 ## 6. Payment line
